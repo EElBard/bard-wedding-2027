@@ -61,8 +61,11 @@ function mergeGuestPatch(existing, body) {
   const merged = {
     slug: existing.slug,
     name: existing.name,
+    members: Array.isArray(existing.members) ? existing.members : [],
     email: existing.email,
     phone: existing.phone,
+    address: existing.address || '',
+    invite_sent: Boolean(existing.invite_sent),
     party_group: existing.party_group,
     wedding_invited: Boolean(existing.wedding_invited),
     wedding_plus_one: Boolean(existing.wedding_plus_one),
@@ -73,12 +76,20 @@ function mergeGuestPatch(existing, body) {
 
   if (Object.hasOwn(body, 'name')) merged.name = body.name;
 
+  if (Object.hasOwn(body, 'members')) merged.members = body.members;
+  else if (Object.hasOwn(body, 'party_members')) merged.members = body.party_members;
+  else if (Object.hasOwn(body, 'partyMembers')) merged.members = body.partyMembers;
+
   if (Object.hasOwn(body, 'slug')) merged.slug = body.slug;
   else if (Object.hasOwn(body, 'guest_slug')) merged.slug = body.guest_slug;
   else if (Object.hasOwn(body, 'guestSlug')) merged.slug = body.guestSlug;
 
   if (Object.hasOwn(body, 'email')) merged.email = body.email;
   if (Object.hasOwn(body, 'phone')) merged.phone = body.phone;
+  if (Object.hasOwn(body, 'address')) merged.address = body.address;
+
+  if (Object.hasOwn(body, 'invite_sent')) merged.invite_sent = body.invite_sent;
+  else if (Object.hasOwn(body, 'inviteSent')) merged.invite_sent = body.inviteSent;
 
   if (Object.hasOwn(body, 'party_group')) merged.party_group = body.party_group;
   else if (Object.hasOwn(body, 'partyGroup')) merged.party_group = body.partyGroup;
@@ -144,7 +155,8 @@ export function createGuestsHandlers({
             guest: {
               slug: row.slug,
               name: row.name,
-              plusOne: eventParam === 'bach' ? Boolean(row.bach_plus_one) : Boolean(row.wedding_plus_one)
+              plusOne: eventParam === 'bach' ? Boolean(row.bach_plus_one) : Boolean(row.wedding_plus_one),
+              members: Array.isArray(row.members) ? row.members : []
             }
           });
         }

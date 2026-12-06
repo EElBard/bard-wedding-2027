@@ -14,13 +14,28 @@ import {
   resolveSelectedStops
 } from '../lib/quest-stops.js';
 import { INITIAL_GUESTS } from '../lib/seed-guests.js';
-import { ValidationError, normalizeGuestPayload, normalizeRsvpPayload, slugifyGuestName } from '../lib/validation.js';
+import {
+  ValidationError,
+  formatPartyDisplayName,
+  normalizeGuestPayload,
+  normalizeRsvpPayload,
+  slugifyGuestName
+} from '../lib/validation.js';
 
 function createInMemorySql(initialRows = [], initialGuests = []) {
   let nextId = initialRows.reduce((max, r) => Math.max(max, r.id), 0) + 1;
   let nextGuestId = initialGuests.reduce((max, g) => Math.max(max, g.id), 0) + 1;
-  const rows = initialRows.map((r) => ({ ...r }));
-  const guestRows = initialGuests.map((g) => ({ ...g }));
+  const rows = initialRows.map((r) => ({
+    attending_members: null,
+    declined_members: null,
+    ...r
+  }));
+  const guestRows = initialGuests.map((g) => ({
+    members: [],
+    address: '',
+    invite_sent: false,
+    ...g
+  }));
   const meta = new Map();
 
   function sql(strings, ...values) {
@@ -30,6 +45,7 @@ function createInMemorySql(initialRows = [], initialGuests = []) {
       query.startsWith('CREATE TABLE IF NOT EXISTS rsvps') ||
       query.startsWith('ALTER TABLE rsvps') ||
       query.startsWith('CREATE TABLE IF NOT EXISTS guests') ||
+      query.startsWith('ALTER TABLE guests') ||
       query.startsWith('CREATE TABLE IF NOT EXISTS app_meta')
     ) {
       return Promise.resolve([]);
@@ -53,8 +69,11 @@ function createInMemorySql(initialRows = [], initialGuests = []) {
             id: nextGuestId++,
             slug: rec.slug,
             name: rec.name,
+            members: [],
             email: '',
             phone: '',
+            address: '',
+            invite_sent: false,
             party_group: '',
             wedding_invited: Boolean(rec.wedding_invited),
             wedding_plus_one: Boolean(rec.wedding_plus_one),
@@ -96,6 +115,8 @@ function createInMemorySql(initialRows = [], initialGuests = []) {
         plus_one,
         plus_one_name,
         solo_ack,
+        attending_members,
+        declined_members,
         arrive_idx,
         depart_idx,
         selected_stops,
@@ -116,6 +137,8 @@ function createInMemorySql(initialRows = [], initialGuests = []) {
           plus_one,
           plus_one_name,
           solo_ack,
+          attending_members,
+          declined_members,
           arrive_idx,
           depart_idx,
           selected_stops,
@@ -139,6 +162,8 @@ function createInMemorySql(initialRows = [], initialGuests = []) {
         plus_one,
         plus_one_name,
         solo_ack,
+        attending_members,
+        declined_members,
         arrive_idx,
         depart_idx,
         selected_stops,
@@ -179,6 +204,8 @@ function createInMemorySql(initialRows = [], initialGuests = []) {
         plus_one,
         plus_one_name,
         solo_ack,
+        attending_members,
+        declined_members,
         arrive_idx,
         depart_idx,
         selected_stops,
@@ -209,6 +236,8 @@ function createInMemorySql(initialRows = [], initialGuests = []) {
         plus_one,
         plus_one_name,
         solo_ack,
+        attending_members,
+        declined_members,
         arrive_idx,
         depart_idx,
         selected_stops,
@@ -271,8 +300,11 @@ function createInMemorySql(initialRows = [], initialGuests = []) {
       const [
         slug,
         name,
+        members,
         email,
         phone,
+        address,
+        invite_sent,
         party_group,
         wedding_invited,
         wedding_plus_one,
@@ -292,8 +324,11 @@ function createInMemorySql(initialRows = [], initialGuests = []) {
         id: nextGuestId++,
         slug,
         name,
+        members: Array.isArray(members) ? [...members] : [],
         email,
         phone,
+        address,
+        invite_sent: Boolean(invite_sent),
         party_group,
         wedding_invited,
         wedding_plus_one,
@@ -311,8 +346,11 @@ function createInMemorySql(initialRows = [], initialGuests = []) {
       const [
         slug,
         name,
+        members,
         email,
         phone,
+        address,
+        invite_sent,
         party_group,
         wedding_invited,
         wedding_plus_one,
@@ -334,8 +372,11 @@ function createInMemorySql(initialRows = [], initialGuests = []) {
       Object.assign(target, {
         slug,
         name,
+        members: Array.isArray(members) ? [...members] : [],
         email,
         phone,
+        address,
+        invite_sent: Boolean(invite_sent),
         party_group,
         wedding_invited,
         wedding_plus_one,
@@ -834,9 +875,11 @@ test('vercel.json configures rewrites for /admin, /rsvp/:guest, and /bach/:guest
   ]);
 });
 
-test('normalizeGuestPayload validates slugs, emails, defaults, and +1 coupling', () => {
+test('normalizeGuestPayload validates slugs, emails, defaults, address, invite_sent, and +1 coupling', () => {
   const minimal = normalizeGuestPayload({ name: "A'Mari Metoyer" });
   assert.equal(minimal.slug, 'amari-metoyer');
+  assert.equal(minimal.address, '');
+  assert.equal(minimal.invite_sent, false);
   assert.equal(minimal.wedding_invited, true);
   assert.equal(minimal.wedding_plus_one, false);
   assert.equal(minimal.bach_invited, false);
@@ -847,6 +890,8 @@ test('normalizeGuestPayload validates slugs, emails, defaults, and +1 coupling',
     slug: 'test_guest-1',
     email: 'test@example.com',
     phone: '555-0100',
+    address: '  123 Royal Way\nLas Vegas, NV 89101  ',
+    inviteSent: true,
     partyGroup: 'Friends',
     weddingInvited: false,
     weddingPlusOne: true,
@@ -854,11 +899,21 @@ test('normalizeGuestPayload validates slugs, emails, defaults, and +1 coupling',
     bachPlusOne: true,
     notes: 'VIP'
   });
+  assert.equal(clearedPlusOnes.address, '123 Royal Way\nLas Vegas, NV 89101');
+  assert.equal(clearedPlusOnes.invite_sent, true);
   assert.equal(clearedPlusOnes.wedding_invited, false);
   assert.equal(clearedPlusOnes.wedding_plus_one, false);
   assert.equal(clearedPlusOnes.bach_invited, false);
   assert.equal(clearedPlusOnes.bach_plus_one, false);
   assert.equal(clearedPlusOnes.party_group, 'Friends');
+
+  const longAddress = normalizeGuestPayload({
+    name: 'Long Address Guest',
+    address: 'A'.repeat(600),
+    invite_sent: 'no'
+  });
+  assert.equal(longAddress.address.length, 500);
+  assert.equal(longAddress.invite_sent, false);
 
   const bachDefaultPlusOne = normalizeGuestPayload({
     name: 'Bach Pal',
@@ -878,6 +933,10 @@ test('normalizeGuestPayload validates slugs, emails, defaults, and +1 coupling',
   );
   assert.throws(
     () => normalizeGuestPayload({ name: 'Bad Flag', wedding_invited: 'maybe' }),
+    ValidationError
+  );
+  assert.throws(
+    () => normalizeGuestPayload({ name: 'Bad Sent Flag', invite_sent: 'pending' }),
     ValidationError
   );
 });
@@ -993,6 +1052,8 @@ test('Guests API supports full CRUD, event filtering, public privacy, PATCH defa
         name: 'Tori Watson',
         email: 'tori-private@example.com',
         phone: '555-9999',
+        address: '412 Silverwood Ave\nLas Vegas, NV 89101',
+        invite_sent: true,
         party_group: 'College',
         wedding_invited: true,
         wedding_plus_one: true,
@@ -1008,6 +1069,8 @@ test('Guests API supports full CRUD, event filtering, public privacy, PATCH defa
         name: 'Olivia El Bard',
         email: 'olivia@example.com',
         phone: '',
+        address: '',
+        invite_sent: false,
         party_group: 'Family',
         wedding_invited: true,
         wedding_plus_one: false,
@@ -1047,9 +1110,11 @@ test('Guests API supports full CRUD, event filtering, public privacy, PATCH defa
   const publicLookup = await GET(new Request('http://localhost/api/guests?event=wedding&guest=tori-watson'));
   assert.equal(publicLookup.status, 200);
   const publicData = await publicLookup.json();
-  assert.deepEqual(publicData.guest, { slug: 'tori-watson', name: 'Tori Watson', plusOne: true });
+  assert.deepEqual(publicData.guest, { slug: 'tori-watson', name: 'Tori Watson', plusOne: true, members: [] });
   assert.equal(publicData.guest.email, undefined);
   assert.equal(publicData.guest.phone, undefined);
+  assert.equal(publicData.guest.address, undefined);
+  assert.equal(publicData.guest.invite_sent, undefined);
   assert.equal(publicData.guest.notes, undefined);
   assert.equal(publicData.guest.party_group, undefined);
 
@@ -1065,6 +1130,7 @@ test('Guests API supports full CRUD, event filtering, public privacy, PATCH defa
         name: 'Alice Smith',
         email: 'alice@example.com',
         phone: '555-1234',
+        address: '100 Maple St\nAustin, TX 78701',
         party_group: 'Friends',
         wedding_invited: true,
         wedding_plus_one: false,
@@ -1076,6 +1142,8 @@ test('Guests API supports full CRUD, event filtering, public privacy, PATCH defa
   assert.equal(createRes.status, 201);
   const created = (await createRes.json()).guest;
   assert.equal(created.slug, 'alice-smith');
+  assert.equal(created.address, '100 Maple St\nAustin, TX 78701');
+  assert.equal(created.invite_sent, false);
   assert.equal(created.party_group, 'Friends');
 
   const dupRes = await POST(
@@ -1087,18 +1155,20 @@ test('Guests API supports full CRUD, event filtering, public privacy, PATCH defa
   );
   assert.equal(dupRes.status, 409);
 
-  // 4. PATCH toggles bach_invited -> auto-enables bach_plus_one unless specified
+  // 4. PATCH toggles bach_invited -> auto-enables bach_plus_one, and toggles invite_sent while preserving address
   const patchRes = await PATCH(
     new Request('http://localhost/api/guests', {
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ id: created.id, bach_invited: true })
+      body: JSON.stringify({ id: created.id, bach_invited: true, invite_sent: true })
     })
   );
   assert.equal(patchRes.status, 200);
   const patched = (await patchRes.json()).guest;
   assert.equal(patched.bach_invited, true);
   assert.equal(patched.bach_plus_one, true);
+  assert.equal(patched.invite_sent, true);
+  assert.equal(patched.address, '100 Maple St\nAustin, TX 78701');
 
   // 5. PUT updates guest + cascades slug rename safely (updates non-colliding bach RSVP, preserves colliding wedding RSVP)
   const putRes = await PUT(
@@ -1111,6 +1181,8 @@ test('Guests API supports full CRUD, event filtering, public privacy, PATCH defa
         name: 'Alice New',
         email: 'alice.new@example.com',
         phone: '555-5678',
+        address: '200 Oak Ave, Apt 4B\nLas Vegas, NV 89109',
+        invite_sent: false,
         party_group: 'VIP',
         wedding_invited: true,
         wedding_plus_one: true,
@@ -1124,6 +1196,8 @@ test('Guests API supports full CRUD, event filtering, public privacy, PATCH defa
   const putData = await putRes.json();
   assert.equal(putData.slugChanged, true);
   assert.equal(putData.guest.slug, 'alice-new');
+  assert.equal(putData.guest.address, '200 Oak Ave, Apt 4B\nLas Vegas, NV 89109');
+  assert.equal(putData.guest.invite_sent, false);
   assert.equal(putData.guest.bach_plus_one, false);
 
   const rsvpsAfterRename = (await (await rsvpHandlers.GET(new Request('http://localhost/api/rsvps'))).json()).rsvps;
@@ -1180,4 +1254,282 @@ test('Default Guests GET returns 503 DB_NOT_CONFIGURED when DATABASE_URL is miss
     if (prevDbUrl !== undefined) process.env.DATABASE_URL = prevDbUrl;
     if (prevPgUrl !== undefined) process.env.POSTGRES_URL = prevPgUrl;
   }
+});
+
+test('formatPartyDisplayName formats couples and groups with shared or distinct surnames', () => {
+  assert.equal(formatPartyDisplayName(['Jeff Giammalva', 'Lisa Giammalva']), 'Jeff & Lisa Giammalva');
+  assert.equal(
+    formatPartyDisplayName(['Jeff Giammalva', 'Lisa Giammalva', 'Jessica Giammalva']),
+    'Jeff, Lisa & Jessica Giammalva'
+  );
+  assert.equal(formatPartyDisplayName(['Alice Smith', 'Bob Jones']), 'Alice Smith & Bob Jones');
+  assert.equal(formatPartyDisplayName(['Jeremy', 'Naty']), 'Jeremy & Naty');
+  assert.equal(formatPartyDisplayName(['A', 'B', 'C']), 'A, B & C');
+});
+
+test('normalizeGuestPayload validates couple/group members, auto-name, and errors', () => {
+  const couple = normalizeGuestPayload({
+    members: ['  Jeff Giammalva ', 'Lisa Giammalva', '']
+  });
+  assert.equal(couple.name, 'Jeff & Lisa Giammalva');
+  assert.equal(couple.slug, 'jeff-lisa-giammalva');
+  assert.deepEqual(couple.members, ['Jeff Giammalva', 'Lisa Giammalva']);
+
+  const customGroup = normalizeGuestPayload({
+    name: 'The Dahlke Family',
+    slug: 'dahlke-family',
+    members: ['Hristo Dahlke', 'Jason Dahlke', 'Gwenyth Dahlke', 'Charity Dahlke']
+  });
+  assert.equal(customGroup.name, 'The Dahlke Family');
+  assert.equal(customGroup.slug, 'dahlke-family');
+  assert.equal(customGroup.members.length, 4);
+
+  assert.throws(
+    () => normalizeGuestPayload({ name: 'Solo', members: ['Only One'] }),
+    ValidationError
+  );
+  assert.throws(
+    () => normalizeGuestPayload({ name: 'Dupes', members: ['Alice', 'alice'] }),
+    ValidationError
+  );
+  assert.throws(
+    () => normalizeGuestPayload({ name: 'Not Array', members: 'Alice & Bob' }),
+    ValidationError
+  );
+  assert.throws(
+    () => normalizeGuestPayload({ name: 'Too Big', members: Array.from({ length: 21 }, (_, i) => `Guest ${i + 1}`) }),
+    ValidationError
+  );
+});
+
+test('normalizeRsvpPayload supports all couple/group attendance combinations (both, one, other, neither)', () => {
+  const bothComing = normalizeRsvpPayload({
+    event: 'wedding',
+    guest: 'jeff-lisa-giammalva',
+    name: 'Jeff & Lisa Giammalva',
+    email: 'jeff@example.com',
+    attendingMembers: ['Jeff Giammalva', 'Lisa Giammalva'],
+    declinedMembers: []
+  });
+  assert.equal(bothComing.attending, 'yes');
+  assert.deepEqual(bothComing.attending_members, ['Jeff Giammalva', 'Lisa Giammalva']);
+  assert.deepEqual(bothComing.declined_members, []);
+
+  const firstOnly = normalizeRsvpPayload({
+    event: 'wedding',
+    guest: 'jeff-lisa-giammalva',
+    name: 'Jeff & Lisa Giammalva',
+    email: 'jeff@example.com',
+    attending: 'yes',
+    attendingMembers: ['Jeff Giammalva'],
+    declinedMembers: ['Lisa Giammalva'],
+    soloAck: true
+  });
+  assert.equal(firstOnly.attending, 'yes');
+  assert.deepEqual(firstOnly.attending_members, ['Jeff Giammalva']);
+  assert.deepEqual(firstOnly.declined_members, ['Lisa Giammalva']);
+  assert.equal(firstOnly.solo_ack, true);
+
+  const secondOnly = normalizeRsvpPayload({
+    event: 'wedding',
+    guest: 'jeff-lisa-giammalva',
+    name: 'Jeff & Lisa Giammalva',
+    email: 'lisa@example.com',
+    attending: 'yes',
+    attendingMembers: ['Lisa Giammalva'],
+    declinedMembers: ['Jeff Giammalva']
+  });
+  assert.equal(secondOnly.attending, 'yes');
+  assert.deepEqual(secondOnly.attending_members, ['Lisa Giammalva']);
+  assert.deepEqual(secondOnly.declined_members, ['Jeff Giammalva']);
+
+  const neitherComing = normalizeRsvpPayload({
+    event: 'wedding',
+    guest: 'jeff-lisa-giammalva',
+    name: 'Jeff & Lisa Giammalva',
+    email: 'jeff@example.com',
+    attendingMembers: [],
+    declinedMembers: ['Jeff Giammalva', 'Lisa Giammalva'],
+    plusOne: 'yes',
+    plusOneName: 'Ignored',
+    soloAck: true
+  });
+  assert.equal(neitherComing.attending, 'no');
+  assert.deepEqual(neitherComing.attending_members, []);
+  assert.deepEqual(neitherComing.declined_members, ['Jeff Giammalva', 'Lisa Giammalva']);
+  assert.equal(neitherComing.plus_one, false);
+  assert.equal(neitherComing.plus_one_name, '');
+  assert.equal(neitherComing.solo_ack, false);
+
+  // Contradictory attending flag or overlapping names must fail
+  assert.throws(
+    () =>
+      normalizeRsvpPayload({
+        event: 'wedding',
+        guest: 'jeff-lisa-giammalva',
+        name: 'Jeff & Lisa Giammalva',
+        email: 'jeff@example.com',
+        attending: 'yes',
+        attendingMembers: [],
+        declinedMembers: ['Jeff Giammalva', 'Lisa Giammalva']
+      }),
+    ValidationError
+  );
+  assert.throws(
+    () =>
+      normalizeRsvpPayload({
+        event: 'wedding',
+        guest: 'jeff-lisa-giammalva',
+        name: 'Jeff & Lisa Giammalva',
+        email: 'jeff@example.com',
+        attending: 'no',
+        attendingMembers: ['Jeff Giammalva'],
+        declinedMembers: ['Lisa Giammalva']
+      }),
+    ValidationError
+  );
+  assert.throws(
+    () =>
+      normalizeRsvpPayload({
+        event: 'wedding',
+        guest: 'jeff-lisa-giammalva',
+        name: 'Jeff & Lisa Giammalva',
+        email: 'jeff@example.com',
+        attendingMembers: ['Jeff Giammalva'],
+        declinedMembers: ['jeff giammalva']
+      }),
+    ValidationError
+  );
+  assert.throws(
+    () =>
+      normalizeRsvpPayload({
+        event: 'wedding',
+        guest: 'jeff-lisa-giammalva',
+        name: 'Jeff & Lisa Giammalva',
+        email: 'jeff@example.com',
+        attendingMembers: [],
+        declinedMembers: []
+      }),
+    ValidationError
+  );
+});
+
+test('Guests and RSVPs APIs support end-to-end couple/group invite creation, lookup, and RSVP updates', async () => {
+  const sql = createInMemorySql();
+  const guestsApi = createGuestsHandlers({ getSql: () => sql, ensureSchema: async () => {} });
+  const rsvpsApi = createRsvpsHandlers({ getSql: () => sql, ensureSchema: async () => {} });
+
+  // 1. Create a couple invite with one shared slug
+  const createRes = await guestsApi.POST(
+    new Request('http://localhost/api/guests', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        members: ['Jeremy', 'Naty'],
+        email: 'jeremy@example.com',
+        party_group: 'Friends',
+        wedding_invited: true,
+        wedding_plus_one: false,
+        bach_invited: true,
+        bach_plus_one: false
+      })
+    })
+  );
+  assert.equal(createRes.status, 201);
+  const couple = (await createRes.json()).guest;
+  assert.equal(couple.name, 'Jeremy & Naty');
+  assert.equal(couple.slug, 'jeremy-naty');
+  assert.deepEqual(couple.members, ['Jeremy', 'Naty']);
+
+  // 2. Public invite lookup exposes members while hiding private fields
+  const lookupRes = await guestsApi.GET(new Request('http://localhost/api/guests?event=wedding&guest=jeremy-naty'));
+  assert.equal(lookupRes.status, 200);
+  const lookupData = await lookupRes.json();
+  assert.deepEqual(lookupData.guest, {
+    slug: 'jeremy-naty',
+    name: 'Jeremy & Naty',
+    plusOne: false,
+    members: ['Jeremy', 'Naty']
+  });
+  assert.equal(lookupData.guest.email, undefined);
+
+  // 3. PATCH preserves members when updating other fields
+  const patchRes = await guestsApi.PATCH(
+    new Request('http://localhost/api/guests', {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id: couple.id, notes: 'Close friends' })
+    })
+  );
+  assert.equal(patchRes.status, 200);
+  assert.deepEqual((await patchRes.json()).guest.members, ['Jeremy', 'Naty']);
+
+  // 4. Couple submits wedding RSVP with only Jeremy coming
+  const rsvpOneRes = await rsvpsApi.POST(
+    new Request('http://localhost/api/rsvps', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        event: 'wedding',
+        guest: 'jeremy-naty',
+        name: 'Jeremy & Naty',
+        email: 'jeremy@example.com',
+        attending: 'yes',
+        attendingMembers: ['Jeremy'],
+        declinedMembers: ['Naty'],
+        soloAck: true,
+        notes: 'Naty is working'
+      })
+    })
+  );
+  assert.equal(rsvpOneRes.status, 200);
+  const rsvpOne = (await rsvpOneRes.json()).rsvp;
+  assert.equal(rsvpOne.attending, 'yes');
+  assert.deepEqual(rsvpOne.attending_members, ['Jeremy']);
+  assert.deepEqual(rsvpOne.declined_members, ['Naty']);
+
+  // 5. Couple updates wedding RSVP to neither coming (upsert in place)
+  const rsvpNeitherRes = await rsvpsApi.POST(
+    new Request('http://localhost/api/rsvps', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        event: 'wedding',
+        guest: 'jeremy-naty',
+        name: 'Jeremy & Naty',
+        email: 'jeremy@example.com',
+        attending: 'no',
+        attendingMembers: [],
+        declinedMembers: ['Jeremy', 'Naty']
+      })
+    })
+  );
+  assert.equal(rsvpNeitherRes.status, 200);
+  const rsvpNeither = (await rsvpNeitherRes.json()).rsvp;
+  assert.equal(rsvpNeither.id, rsvpOne.id);
+  assert.equal(rsvpNeither.attending, 'no');
+  assert.deepEqual(rsvpNeither.attending_members, []);
+  assert.deepEqual(rsvpNeither.declined_members, ['Jeremy', 'Naty']);
+
+  // 6. Couple submits Bach Weekend RSVP with both coming for specific events
+  const bachRes = await rsvpsApi.POST(
+    new Request('http://localhost/api/rsvps', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        event: 'bach',
+        guest: 'jeremy-naty',
+        name: 'Jeremy & Naty',
+        email: 'jeremy@example.com',
+        attending: 'yes',
+        attendingMembers: ['Jeremy', 'Naty'],
+        declinedMembers: [],
+        selectedStops: [2, 3, 4]
+      })
+    })
+  );
+  assert.equal(bachRes.status, 200);
+  const bachRsvp = (await bachRes.json()).rsvp;
+  assert.deepEqual(bachRsvp.attending_members, ['Jeremy', 'Naty']);
+  assert.deepEqual(bachRsvp.selected_stops, [2, 3, 4]);
 });

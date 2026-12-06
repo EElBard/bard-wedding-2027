@@ -178,6 +178,211 @@
 
   .form-field textarea { min-height: 90px; resize: vertical; }
 
+  [hidden] { display: none !important; }
+
+  /* ---- PARTY / COUPLE ATTENDANCE ---- */
+  .party-members-field {
+    border: none;
+    padding: 0;
+    margin: 0;
+    min-inline-size: 0;
+  }
+
+  .party-members-field legend {
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+    padding: 0;
+  }
+
+  .party-card {
+    background: rgba(253,246,236,0.9);
+    border: 1px solid var(--border-gold);
+    border-radius: 2px;
+    padding: 1rem;
+  }
+
+  .party-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 0.75rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.85rem;
+  }
+
+  .party-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-family: 'Cinzel', serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: #7c5412;
+    background: rgba(200,151,58,0.14);
+    border: 1px solid rgba(200,151,58,0.45);
+    border-radius: 2px;
+    padding: 0.22rem 0.6rem;
+  }
+
+  .party-status.is-yes {
+    color: #2f512c;
+    background: rgba(168,197,160,0.28);
+    border-color: rgba(126,168,122,0.55);
+  }
+
+  .party-status.is-no {
+    color: #843647;
+    background: rgba(242,196,206,0.34);
+    border-color: rgba(200,115,134,0.65);
+  }
+
+  .party-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+
+  .party-action-btn {
+    background: transparent;
+    border: none;
+    font-family: 'Cinzel', serif;
+    font-size: 0.58rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #7a5819;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+    padding: 0.25rem 0.15rem;
+    min-block-size: 32px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .party-action-btn:hover { color: var(--ink); }
+  .party-action-btn:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  .party-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+
+  .party-member-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem 0.85rem;
+    flex-wrap: wrap;
+    padding: 0.65rem 0.8rem;
+    border-radius: 2px;
+    border: 1px solid rgba(212,168,85,0.45);
+    background: rgba(253,246,236,0.75);
+    transition: background-color 0.18s ease, border-color 0.18s ease;
+  }
+
+  .party-member-row.is-yes {
+    background: rgba(168,197,160,0.16);
+    border-color: rgba(90,132,86,0.6);
+  }
+
+  .party-member-row.is-no {
+    background: rgba(242,196,206,0.18);
+    border-color: rgba(200,115,134,0.58);
+  }
+
+  .party-member-row.is-missing {
+    border-color: #c2566e;
+    box-shadow: 0 0 0 2px rgba(242,196,206,0.45);
+  }
+
+  .party-member-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.08rem;
+    font-weight: 600;
+    color: var(--ink);
+    flex: 1 1 150px;
+  }
+
+  .party-choice-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+  }
+
+  .party-choice {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-block-size: 38px;
+    padding: 0.35rem 0.75rem;
+    border-radius: 2px;
+    border: 1px solid rgba(212,168,85,0.55);
+    background: var(--cream);
+    font-family: 'Cinzel', serif !important;
+    font-size: 0.58rem !important;
+    letter-spacing: 0.1em !important;
+    text-transform: uppercase !important;
+    color: var(--ink) !important;
+    cursor: pointer;
+    user-select: none;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  }
+
+  .party-choice input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    pointer-events: none;
+  }
+
+  .party-choice:hover {
+    border-color: var(--gold);
+  }
+
+  .party-choice:focus-within {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+  }
+
+  .party-choice--yes.is-selected {
+    background: rgba(168,197,160,0.38);
+    border-color: #4e7a4a;
+    color: #2f512c !important;
+    font-weight: 600;
+  }
+
+  .party-choice--no.is-selected {
+    background: rgba(242,196,206,0.45);
+    border-color: #b56578;
+    color: #843647 !important;
+    font-weight: 600;
+  }
+
+  .party-error {
+    margin-top: 0.7rem;
+    padding: 0.55rem 0.75rem;
+    border-radius: 2px;
+    background: rgba(242,196,206,0.38);
+    border: 1px solid var(--blush-deep);
+    color: #843647;
+    font-size: 0.92rem;
+    line-height: 1.45;
+  }
+
   #plus-one-field { display: none; }
   #plus-one-field.visible { display: flex; }
 
@@ -301,18 +506,18 @@
 
   <form class="rsvp-form" id="rsvp-form" onsubmit="handleSubmit(event)" style="display:none;">
 
-    <div class="form-field">
-      <label>Your Name</label>
+    <div class="form-field" id="single-name-field">
+      <label for="field-name">Your Name</label>
       <input type="text" id="field-name" placeholder="Your full name..." required>
     </div>
 
     <div class="form-field">
-      <label>Email</label>
+      <label for="field-email">Email</label>
       <input type="email" id="field-email" placeholder="your@email.com" required>
     </div>
 
-    <div class="form-field">
-      <label>Will you attend?</label>
+    <div class="form-field" id="single-attending-field">
+      <label for="field-attending">Will you attend?</label>
       <select id="field-attending" required onchange="handleAttendingChange()">
         <option value="">— Choose your fate —</option>
         <option value="yes">Huzzah! I shall attend!</option>
@@ -320,9 +525,25 @@
       </select>
     </div>
 
+    <!-- Couple / Group per-member attendance selector -->
+    <fieldset class="party-members-field" id="party-members-field" hidden>
+      <legend>Who in your party will attend?</legend>
+      <div class="party-card">
+        <div class="party-header">
+          <span class="party-status" id="party-status" aria-live="polite">Choose for each guest</span>
+          <div class="party-actions">
+            <button type="button" class="party-action-btn" id="party-all-yes">All Attending</button>
+            <button type="button" class="party-action-btn" id="party-all-no">None Attending</button>
+          </div>
+        </div>
+        <div class="party-list" id="party-list"></div>
+        <p class="party-error" id="party-error" role="alert" hidden>Please select Attending or Can't Make It for each guest above.</p>
+      </div>
+    </fieldset>
+
     <!-- +1 section — only shown to guests with plusOne: true AND who said yes -->
     <div class="form-field" id="plus-one-field">
-      <label>Will you be bringing a guest? (+1)</label>
+      <label for="field-plusone" id="plus-one-label">Will you be bringing a guest? (+1)</label>
       <select id="field-plusone">
         <option value="no">Just me</option>
         <option value="yes">Yes, I'll bring a guest</option>
@@ -330,22 +551,22 @@
     </div>
 
     <div class="form-field" id="plusone-name-field" style="display:none;">
-      <label>Guest's Name</label>
+      <label for="field-plusone-name">Guest's Name</label>
       <input type="text" id="field-plusone-name" placeholder="Their name...">
     </div>
 
-    <!-- Solo invite acknowledgment — shown to guests WITHOUT a +1 who said yes -->
+    <!-- Solo / named-party invite acknowledgment — shown when WITHOUT a +1 and attending -->
     <div class="form-field checkbox-row" id="solo-invite-field">
       <input type="checkbox" id="field-solo-ack" required>
-      <label class="checkbox-label" for="field-solo-ack">I understand this invitation is for me only and does not include a plus-one.</label>
+      <label class="checkbox-label" id="solo-ack-label" for="field-solo-ack">I understand this invitation is for me only and does not include a plus-one.</label>
     </div>
 
     <div class="form-field">
-      <label>Dietary requirements or a note to Ethan & Holly</label>
+      <label for="field-notes">Dietary requirements or a note to Ethan & Holly</label>
       <textarea id="field-notes" placeholder="Any allergies, dietary restrictions, or a message for the happy couple..."></textarea>
     </div>
 
-    <button type="submit" class="btn-primary">Send My Reply ✦</button>
+    <button type="submit" class="btn-primary" id="submit-btn">Send My Reply ✦</button>
   </form>
 
   <div id="no-code">
@@ -362,15 +583,29 @@
 
 <script>
   // --- DOM refs (all declared before anything runs) ---
-  const greetingEl       = document.getElementById('greeting');
-  const formEl           = document.getElementById('rsvp-form');
-  const unknownEl        = document.getElementById('unknown-guest');
-  const noCodeEl         = document.getElementById('no-code');
-  const plusOneField     = document.getElementById('plus-one-field');
-  const plusOneNameField = document.getElementById('plusone-name-field');
-  const soloInviteField  = document.getElementById('solo-invite-field');
-  const soloAckCheckbox  = document.getElementById('field-solo-ack');
-  const nameInput        = document.getElementById('field-name');
+  const greetingEl          = document.getElementById('greeting');
+  const formEl              = document.getElementById('rsvp-form');
+  const unknownEl           = document.getElementById('unknown-guest');
+  const noCodeEl            = document.getElementById('no-code');
+  const singleNameField     = document.getElementById('single-name-field');
+  const singleAttendingField = document.getElementById('single-attending-field');
+  const attendingSelect     = document.getElementById('field-attending');
+  const partyMembersField   = document.getElementById('party-members-field');
+  const partyListEl         = document.getElementById('party-list');
+  const partyStatusEl       = document.getElementById('party-status');
+  const partyErrorEl        = document.getElementById('party-error');
+  const partyAllYesBtn      = document.getElementById('party-all-yes');
+  const partyAllNoBtn       = document.getElementById('party-all-no');
+  const plusOneField        = document.getElementById('plus-one-field');
+  const plusOneLabel        = document.getElementById('plus-one-label');
+  const plusOneSelect       = document.getElementById('field-plusone');
+  const plusOneNameField    = document.getElementById('plusone-name-field');
+  const soloInviteField     = document.getElementById('solo-invite-field');
+  const soloAckCheckbox     = document.getElementById('field-solo-ack');
+  const soloAckLabel        = document.getElementById('solo-ack-label');
+  const nameInput           = document.getElementById('field-name');
+  const notesInput          = document.getElementById('field-notes');
+  const submitBtn           = document.getElementById('submit-btn');
 
   function resolveGuestSlug() {
     const params = new URLSearchParams(window.location.search);
@@ -391,8 +626,139 @@
     }
   }
 
+  function formatNameList(names) {
+    if (!names || names.length === 0) return '';
+    if (names.length === 1) return names[0];
+    if (names.length === 2) return `${names[0]} & ${names[1]}`;
+    return `${names.slice(0, -1).join(', ')} & ${names[names.length - 1]}`;
+  }
+
   const guestSlug = resolveGuestSlug();
   let guest       = null;
+  let isParty     = false;
+
+  function getPartyResponses() {
+    const rows = [...partyListEl.querySelectorAll('.party-member-row')];
+    const attendingMembers = [];
+    const declinedMembers = [];
+    const unansweredRows = [];
+
+    for (const row of rows) {
+      const memberName = row.dataset.memberName;
+      const checked = row.querySelector('input[type="radio"]:checked');
+      if (!checked) {
+        unansweredRows.push(row);
+      } else if (checked.value === 'yes') {
+        attendingMembers.push(memberName);
+      } else {
+        declinedMembers.push(memberName);
+      }
+    }
+
+    return { attendingMembers, declinedMembers, unansweredRows, total: rows.length };
+  }
+
+  function buildPartyMembersUi(members) {
+    const frag = document.createDocumentFragment();
+    members.forEach((memberName, idx) => {
+      const row = document.createElement('div');
+      row.className = 'party-member-row';
+      row.dataset.memberName = memberName;
+
+      const nameEl = document.createElement('span');
+      nameEl.className = 'party-member-name';
+      nameEl.id = `party-member-label-${idx}`;
+      nameEl.textContent = memberName;
+
+      const group = document.createElement('div');
+      group.className = 'party-choice-group';
+      group.setAttribute('role', 'radiogroup');
+      group.setAttribute('aria-labelledby', nameEl.id);
+
+      const makeChoice = (value, text, modifier) => {
+        const label = document.createElement('label');
+        label.className = `party-choice party-choice--${modifier}`;
+
+        const input = document.createElement('input');
+        input.type = 'radio';
+        input.name = `party-member-${idx}`;
+        input.value = value;
+        input.addEventListener('change', () => {
+          row.classList.remove('is-missing');
+          syncPartyMembersUi();
+        });
+
+        const span = document.createElement('span');
+        span.textContent = text;
+
+        label.append(input, span);
+        return label;
+      };
+
+      group.append(
+        makeChoice('yes', '✓ Attending', 'yes'),
+        makeChoice('no', "✕ Can't Make It", 'no')
+      );
+
+      row.append(nameEl, group);
+      frag.appendChild(row);
+    });
+
+    partyListEl.replaceChildren(frag);
+    syncPartyMembersUi();
+  }
+
+  function setAllPartyMembers(value) {
+    for (const row of partyListEl.querySelectorAll('.party-member-row')) {
+      const target = row.querySelector(`input[type="radio"][value="${value}"]`);
+      if (target) target.checked = true;
+      row.classList.remove('is-missing');
+    }
+    syncPartyMembersUi();
+  }
+
+  partyAllYesBtn.addEventListener('click', () => setAllPartyMembers('yes'));
+  partyAllNoBtn.addEventListener('click', () => setAllPartyMembers('no'));
+
+  function syncPartyMembersUi() {
+    if (!isParty) return;
+    const rows = [...partyListEl.querySelectorAll('.party-member-row')];
+    for (const row of rows) {
+      const yesInput = row.querySelector('input[value="yes"]');
+      const noInput = row.querySelector('input[value="no"]');
+      const yesLabel = yesInput?.closest('.party-choice');
+      const noLabel = noInput?.closest('.party-choice');
+
+      row.classList.toggle('is-yes', Boolean(yesInput?.checked));
+      row.classList.toggle('is-no', Boolean(noInput?.checked));
+      yesLabel?.classList.toggle('is-selected', Boolean(yesInput?.checked));
+      noLabel?.classList.toggle('is-selected', Boolean(noInput?.checked));
+    }
+
+    const { attendingMembers, declinedMembers, unansweredRows, total } = getPartyResponses();
+    partyStatusEl.classList.remove('is-yes', 'is-no');
+
+    if (unansweredRows.length === total) {
+      partyStatusEl.textContent = 'Choose for each guest';
+    } else if (unansweredRows.length > 0) {
+      partyStatusEl.textContent = `${total - unansweredRows.length} of ${total} selected`;
+    } else if (attendingMembers.length === total) {
+      partyStatusEl.textContent = total === 2 ? '🌸 Both Attending (2 of 2)' : `🌸 All ${total} Attending`;
+      partyStatusEl.classList.add('is-yes');
+    } else if (attendingMembers.length === 0) {
+      partyStatusEl.textContent = total === 2 ? '🍷 Neither Attending (0 of 2)' : `🍷 None Attending (0 of ${total})`;
+      partyStatusEl.classList.add('is-no');
+    } else {
+      partyStatusEl.textContent = `✦ ${attendingMembers.length} of ${total} Attending`;
+      partyStatusEl.classList.add('is-yes');
+    }
+
+    if (unansweredRows.length === 0) {
+      partyErrorEl.hidden = true;
+    }
+
+    handleAttendingChange();
+  }
 
   // --- Load live guest setup strictly from the database ---
   async function fetchLiveGuest(slug) {
@@ -438,8 +804,28 @@
       return;
     }
 
+    isParty = Array.isArray(guest.members) && guest.members.length >= 2;
     greetingEl.textContent = `Welcome, ${guest.name}! We're so glad you're here.`;
     nameInput.value = guest.name;
+
+    if (isParty) {
+      singleNameField.style.display = 'none';
+      singleAttendingField.style.display = 'none';
+      nameInput.required = false;
+      attendingSelect.required = false;
+
+      partyMembersField.hidden = false;
+      buildPartyMembersUi(guest.members);
+
+      plusOneLabel.textContent = 'Will you be bringing an additional guest? (+1)';
+      plusOneSelect.options[0].textContent = 'Just our listed party';
+      soloAckLabel.textContent = 'I understand this invitation is reserved for the guests listed above and does not include additional plus-ones.';
+      notesInput.placeholder = 'Any allergies, dietary restrictions (let us know for whom), or a message for Ethan & Holly...';
+      submitBtn.textContent = 'Send Our Reply ✦';
+    } else {
+      soloAckCheckbox.required = false;
+    }
+
     formEl.style.display = 'flex';
   }
 
@@ -447,29 +833,37 @@
 
   // --- Show/hide +1 or solo-ack based on attendance + eligibility ---
   function handleAttendingChange() {
-    const attending = document.getElementById('field-attending').value;
-    if (guest && guest.plusOne && attending === 'yes') {
+    let anyoneAttending = false;
+    if (isParty) {
+      anyoneAttending = getPartyResponses().attendingMembers.length > 0;
+    } else {
+      anyoneAttending = attendingSelect.value === 'yes';
+    }
+
+    if (guest && guest.plusOne && anyoneAttending) {
       plusOneField.classList.add('visible');
       soloInviteField.classList.remove('visible');
       soloAckCheckbox.required = false;
       soloAckCheckbox.checked = false;
-    } else if (guest && !guest.plusOne && attending === 'yes') {
+    } else if (guest && !guest.plusOne && anyoneAttending) {
       plusOneField.classList.remove('visible');
       plusOneNameField.style.display = 'none';
-      document.getElementById('field-plusone').value = 'no';
+      plusOneSelect.value = 'no';
+      document.getElementById('field-plusone-name').value = '';
       soloInviteField.classList.add('visible');
       soloAckCheckbox.required = true;
     } else {
       plusOneField.classList.remove('visible');
       plusOneNameField.style.display = 'none';
-      document.getElementById('field-plusone').value = 'no';
+      plusOneSelect.value = 'no';
+      document.getElementById('field-plusone-name').value = '';
       soloInviteField.classList.remove('visible');
       soloAckCheckbox.required = false;
       soloAckCheckbox.checked = false;
     }
   }
 
-  document.getElementById('field-plusone').addEventListener('change', function () {
+  plusOneSelect.addEventListener('change', function () {
     plusOneNameField.style.display = this.value === 'yes' ? 'flex' : 'none';
     if (this.value !== 'yes') document.getElementById('field-plusone-name').value = '';
   });
@@ -478,42 +872,69 @@
   async function handleSubmit(e) {
     e.preventDefault();
 
-    const attending   = document.getElementById('field-attending').value;
-    const name        = document.getElementById('field-name').value;
-    const email       = document.getElementById('field-email').value;
-    const notes       = document.getElementById('field-notes').value;
-    const plusOne     = document.getElementById('field-plusone').value || 'no';
-    const plusOneName = document.getElementById('field-plusone-name').value || '';
-    const soloAck    = soloAckCheckbox.checked;
+    let attending;
+    let name;
+    let attendingMembers = null;
+    let declinedMembers = null;
 
-    const btn = formEl.querySelector('.btn-primary');
-    btn.textContent = 'Sending...';
-    btn.disabled = true;
+    if (isParty) {
+      const party = getPartyResponses();
+      if (party.unansweredRows.length > 0) {
+        partyErrorEl.hidden = false;
+        for (const row of party.unansweredRows) {
+          row.classList.add('is-missing');
+        }
+        party.unansweredRows[0].querySelector('input[type="radio"]')?.focus();
+        return;
+      }
+      attendingMembers = party.attendingMembers;
+      declinedMembers = party.declinedMembers;
+      attending = attendingMembers.length > 0 ? 'yes' : 'no';
+      name = guest.name;
+    } else {
+      attending = attendingSelect.value;
+      name = nameInput.value;
+    }
+
+    const email       = document.getElementById('field-email').value;
+    const notes       = notesInput.value;
+    const plusOne     = plusOneSelect.value || 'no';
+    const plusOneName = document.getElementById('field-plusone-name').value || '';
+    const soloAck     = soloAckCheckbox.checked;
+
+    submitBtn.textContent = 'Sending...';
+    submitBtn.disabled = true;
+
+    const payload = {
+      event: 'wedding',
+      guest: guest?.slug || (guestSlug ? guestSlug.toLowerCase() : ''),
+      name,
+      email,
+      attending,
+      plusOne,
+      plusOneName,
+      soloAck,
+      notes,
+      source: 'form'
+    };
+    if (isParty) {
+      payload.attendingMembers = attendingMembers;
+      payload.declinedMembers = declinedMembers;
+    }
 
     try {
       const res = await fetch('/api/rsvps', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          event: 'wedding',
-          guest: guest?.slug || (guestSlug ? guestSlug.toLowerCase() : ''),
-          name,
-          email,
-          attending,
-          plusOne,
-          plusOneName,
-          soloAck,
-          notes,
-          source: 'form'
-        })
+        body: JSON.stringify(payload)
       });
       if (!res.ok) {
         const data = await res.json().catch(() => ({}));
         throw new Error(data.error || 'Unable to save your RSVP right now.');
       }
     } catch (err) {
-      btn.textContent = 'Send My Reply ✦';
-      btn.disabled = false;
+      submitBtn.textContent = isParty ? 'Send Our Reply ✦' : 'Send My Reply ✦';
+      submitBtn.disabled = false;
       alert(err.message || "It seems you're offline or something went wrong. Please check your connection and try again, or contact Ethan & Holly directly.");
       return;
     }
@@ -522,8 +943,26 @@
     greetingEl.style.display = 'none';
     document.getElementById('success-message').style.display = 'block';
 
+    const successHeading = document.querySelector('#success-message h3');
+    const successIcon = document.querySelector('#success-message .success-icon');
     const successText = document.getElementById('success-text');
-    if (attending === 'yes') {
+    if (attending === 'no') {
+      if (successIcon) successIcon.textContent = '🍷';
+      if (successHeading) successHeading.textContent = 'Thank you for letting us know';
+    } else {
+      if (successIcon) successIcon.textContent = '🌸';
+      if (successHeading) successHeading.textContent = 'The court rejoices!';
+    }
+
+    if (isParty) {
+      if (attendingMembers.length > 0 && declinedMembers.length === 0) {
+        successText.textContent = `We received your RSVP for ${formatNameList(attendingMembers)}! We cannot wait to celebrate with you at the faire. 🌸`;
+      } else if (attendingMembers.length > 0 && declinedMembers.length > 0) {
+        successText.textContent = `We received your RSVP! We cannot wait to celebrate with ${formatNameList(attendingMembers)} at the faire — and we'll raise a goblet to ${formatNameList(declinedMembers)}! 🌸`;
+      } else {
+        successText.textContent = `We received your reply for ${name}. You'll be missed — we'll raise a goblet in your honour! 🍷`;
+      }
+    } else if (attending === 'yes') {
       successText.textContent = `We received your RSVP, ${name.split(' ')[0]}! We cannot wait to celebrate with you at the faire. 🌸`;
     } else {
       successText.textContent = `We received your reply, ${name.split(' ')[0]}. You'll be missed — we'll raise a goblet in your honour! 🍷`;

@@ -1155,6 +1155,7 @@
 
   .field input[type="text"],
   .field input[type="email"],
+  .field input[type="tel"],
   .field select,
   .field textarea {
     width: 100%;
@@ -1178,6 +1179,16 @@
   .field textarea {
     min-height: 82px;
     resize: vertical;
+  }
+
+  .field textarea.compact-textarea {
+    min-height: 60px;
+  }
+
+  .address-line {
+    white-space: pre-line;
+    line-height: 1.4;
+    margin-bottom: 0.2rem;
   }
 
   .field-hint {
@@ -1433,7 +1444,19 @@
   .switch-stack {
     display: flex;
     flex-direction: column;
+    align-items: flex-start;
     gap: 0.35rem;
+  }
+
+  #guests-table th,
+  #guests-table th > button,
+  #guests-table td {
+    padding-inline: 0.65rem;
+  }
+
+  #guests-table .row-actions {
+    flex-wrap: wrap;
+    max-width: 148px;
   }
 
   .switch-inline {
@@ -1524,6 +1547,170 @@
     flex-direction: column;
     gap: 0.28rem;
     align-items: flex-start;
+  }
+
+  /* ---- COUPLE / GROUP BUILDER & PARTY ATTENDANCE ---- */
+  .invite-type-toggle {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.45rem;
+    padding: 0.25rem;
+    background: var(--parchment-soft);
+    border: 1px solid var(--border-soft);
+    border-radius: 3px;
+  }
+
+  .invite-type-btn {
+    min-height: 36px;
+    padding: 0.4rem 0.75rem;
+    border: 1px solid transparent;
+    border-radius: 2px;
+    background: transparent;
+    color: var(--ink-muted);
+    font-family: 'Cinzel', serif;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+  }
+
+  .invite-type-btn:hover {
+    color: var(--ink);
+  }
+
+  .invite-type-btn[aria-pressed="true"] {
+    background: #fffdf9;
+    border-color: var(--border-gold);
+    color: var(--ink);
+    box-shadow: 0 1px 4px rgba(58, 42, 26, 0.08);
+  }
+
+  .invite-type-btn:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+  }
+
+  .party-members-box {
+    background: var(--parchment-soft);
+    border: 1px solid var(--border-soft);
+    border-radius: 3px;
+    padding: 0.85rem 0.95rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .party-members-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+
+  .party-members-title {
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold-ink);
+  }
+
+  .party-members-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .party-member-input-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .party-member-input-row input {
+    flex: 1;
+    min-width: 0;
+    padding: 0.5rem 0.65rem;
+    border: 1px solid var(--border-gold);
+    border-radius: 3px;
+    background: #fffdf9;
+    color: var(--ink);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.86rem;
+  }
+
+  .party-member-input-row input:focus {
+    outline: none;
+    border-color: var(--lavender-deep);
+    box-shadow: 0 0 0 3px rgba(201, 184, 232, 0.25);
+  }
+
+  .party-member-num {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--ink-muted);
+    min-width: 20px;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .modal-party-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .modal-party-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+    padding: 0.5rem 0.7rem;
+    border: 1px solid var(--border-soft);
+    border-radius: 3px;
+    background: #fffdf9;
+    cursor: pointer;
+    transition: background-color 0.15s, border-color 0.15s;
+  }
+
+  .modal-party-item.is-checked {
+    background: rgba(168, 197, 160, 0.18);
+    border-color: rgba(126, 168, 122, 0.65);
+  }
+
+  .modal-party-item-left {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .modal-party-item input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: #4e7a4a;
+    cursor: pointer;
+  }
+
+  .party-breakdown-line {
+    font-size: 0.75rem;
+    line-height: 1.4;
+    margin-top: 0.12rem;
+    white-space: normal;
+  }
+
+  .party-breakdown-line--yes {
+    color: var(--sage-ink);
+  }
+
+  .party-breakdown-line--no {
+    color: var(--rose-ink);
+    opacity: 0.85;
   }
 
   .modal-footer {
@@ -1681,7 +1868,7 @@
     <div class="topbar-actions">
       <button type="button" id="btn-exit-preview" class="btn" hidden>Exit Preview</button>
       <button type="button" id="btn-refresh" class="btn">↻ Refresh</button>
-      <button type="button" id="btn-add-guest" class="btn btn-primary">+ Add Guest</button>
+      <button type="button" id="btn-add-guest" class="btn btn-primary">+ Add Guest / Party</button>
       <button type="button" id="btn-add-rsvp" class="btn">+ Add RSVP</button>
       <button type="button" id="btn-export-csv" class="btn">⬇ Export CSV</button>
       <a href="/" class="btn">← Wedding Site</a>
@@ -1908,9 +2095,13 @@
           <div class="section-card">
             <div class="toolbar">
               <div class="toolbar-left">
-                <input type="search" id="guests-search" class="search-input" placeholder="Search name, slug, group, email, phone, or notes..." aria-label="Search guest setup">
+                <input type="search" id="guests-search" class="search-input" placeholder="Search name, slug, group, address, email, phone, or notes..." aria-label="Search guest setup">
                 <div class="chip-group" id="guests-filters" role="group" aria-label="Filter guests">
                   <button type="button" class="filter-chip" data-filter="all" aria-pressed="true">All</button>
+                  <button type="button" class="filter-chip" data-filter="group" aria-pressed="false">Couples / Groups</button>
+                  <button type="button" class="filter-chip" data-filter="not-sent" aria-pressed="false">Not Sent</button>
+                  <button type="button" class="filter-chip" data-filter="sent" aria-pressed="false">Sent</button>
+                  <button type="button" class="filter-chip" data-filter="missing-address" aria-pressed="false">Needs Address</button>
                   <button type="button" class="filter-chip" data-filter="wedding" aria-pressed="false">Wedding</button>
                   <button type="button" class="filter-chip" data-filter="wedding-plusone" aria-pressed="false">Wedding +1</button>
                   <button type="button" class="filter-chip" data-filter="bach" aria-pressed="false">Bach Weekend</button>
@@ -1919,7 +2110,7 @@
                 </div>
               </div>
               <div class="toolbar-right">
-                <button type="button" id="btn-panel-add-guest" class="btn btn-sm btn-primary">+ Add Guest</button>
+                <button type="button" id="btn-panel-add-guest" class="btn btn-sm btn-primary">+ Add Guest / Party</button>
                 <button type="button" id="btn-export-guests-csv" class="btn btn-sm">⬇ Export Guests CSV</button>
               </div>
             </div>
@@ -1941,6 +2132,11 @@
                     </th>
                     <th scope="col" data-type="number">
                       <button type="button" commandfor="guests-table" command="--sort">
+                        <span>Invite Status</span><span class="sort-icon" aria-hidden="true"></span>
+                      </button>
+                    </th>
+                    <th scope="col" data-type="number">
+                      <button type="button" commandfor="guests-table" command="--sort">
                         <span>Wedding</span><span class="sort-icon" aria-hidden="true"></span>
                       </button>
                     </th>
@@ -1951,7 +2147,7 @@
                     </th>
                     <th scope="col" data-type="text">
                       <button type="button" commandfor="guests-table" command="--sort">
-                        <span>Contact &amp; Notes</span><span class="sort-icon" aria-hidden="true"></span>
+                        <span>Address &amp; Contact</span><span class="sort-icon" aria-hidden="true"></span>
                       </button>
                     </th>
                     <th scope="col" data-type="number">
@@ -2109,7 +2305,7 @@
           <label for="modal-email">Email (optional for admin)</label>
           <input type="email" id="modal-email" maxlength="200" placeholder="guest@email.com">
         </div>
-        <div class="field">
+        <div class="field" id="modal-attending-wrap">
           <label for="modal-attending">Attendance</label>
           <select id="modal-attending" required>
             <option value="yes">Attending (Yes)</option>
@@ -2117,6 +2313,18 @@
           </select>
         </div>
       </div>
+
+      <fieldset class="modal-events-fieldset" id="modal-party-section" hidden>
+        <legend>Party Member Attendance</legend>
+        <div class="modal-events-bar">
+          <span class="field-hint" id="modal-party-summary">Select who is attending</span>
+          <div class="modal-events-actions">
+            <button type="button" class="btn btn-sm" id="modal-party-all-yes">All Attending</button>
+            <button type="button" class="btn btn-sm" id="modal-party-all-no">None Attending</button>
+          </div>
+        </div>
+        <div class="modal-party-list" id="modal-party-list"></div>
+      </fieldset>
 
       <div class="form-grid-2" id="modal-plusone-row">
         <div class="field">
@@ -2191,9 +2399,26 @@
       <div id="guest-modal-error" class="modal-error" hidden></div>
       <input type="hidden" id="guest-modal-id">
 
+      <div class="field">
+        <label>Invitation Type</label>
+        <div class="invite-type-toggle" role="group" aria-label="Invitation type">
+          <button type="button" class="invite-type-btn" id="guest-type-single" aria-pressed="true">Single Guest</button>
+          <button type="button" class="invite-type-btn" id="guest-type-party" aria-pressed="false">Couple / Group</button>
+        </div>
+      </div>
+
+      <div class="party-members-box" id="guest-members-section" hidden>
+        <div class="party-members-head">
+          <span class="party-members-title">People on This Invitation</span>
+          <button type="button" class="btn btn-sm" id="btn-add-party-member">+ Add Person</button>
+        </div>
+        <div class="party-members-list" id="guest-members-list"></div>
+        <span class="field-hint">Everyone listed shares one invite link and can RSVP individually (one, the other, both/all, or none coming).</span>
+      </div>
+
       <div class="form-grid-2">
         <div class="field">
-          <label for="guest-modal-name">Full Name</label>
+          <label for="guest-modal-name" id="guest-modal-name-label">Full Name</label>
           <input
             type="text"
             id="guest-modal-name"
@@ -2263,6 +2488,26 @@
         </div>
       </div>
 
+      <div class="field">
+        <label for="guest-modal-address">Mailing Address</label>
+        <span class="field-hint field-hint--above">Optional street address, city, state &amp; ZIP for sending invitations</span>
+        <textarea
+          id="guest-modal-address"
+          class="compact-textarea"
+          rows="2"
+          maxlength="500"
+          placeholder="123 Faire Lane&#10;Las Vegas, NV 89101"
+        ></textarea>
+      </div>
+
+      <div class="guest-event-box">
+        <div class="guest-event-box-title">Invite Delivery Status</div>
+        <label class="switch-inline" for="guest-modal-invite-sent">
+          <input type="checkbox" switch id="guest-modal-invite-sent">
+          <span id="guest-modal-invite-sent-text">Invite Not Sent Yet</span>
+        </label>
+      </div>
+
       <div class="form-grid-2">
         <div class="guest-event-box">
           <div class="guest-event-box-title">Wedding Invitation</div>
@@ -2293,7 +2538,7 @@
 
       <div class="field">
         <label for="guest-modal-notes">Setup Notes</label>
-        <textarea id="guest-modal-notes" maxlength="2000" placeholder="Household details, mailing address, relationship, or seating notes..."></textarea>
+        <textarea id="guest-modal-notes" maxlength="2000" placeholder="Household details, relationship, or seating notes..."></textarea>
       </div>
     </div>
 
@@ -2365,9 +2610,12 @@
     modalMode: 'add',
     modalTargetId: null,
     modalSlugEdited: false,
+    modalPartyMembers: [],
     pendingDeleteRsvp: null,
     guestModalMode: 'add',
     guestModalTargetId: null,
+    guestModalType: 'single',
+    guestModalNameEdited: false,
     guestModalSlugEdited: false,
     pendingDeleteGuest: null,
     nextSampleId: 100,
@@ -2410,7 +2658,13 @@
   const modalName       = document.getElementById('modal-name');
   const modalSlug       = document.getElementById('modal-slug');
   const modalEmail      = document.getElementById('modal-email');
+  const modalAttendingWrap = document.getElementById('modal-attending-wrap');
   const modalAttending  = document.getElementById('modal-attending');
+  const modalPartySection = document.getElementById('modal-party-section');
+  const modalPartySummary = document.getElementById('modal-party-summary');
+  const modalPartyAllYes  = document.getElementById('modal-party-all-yes');
+  const modalPartyAllNo   = document.getElementById('modal-party-all-no');
+  const modalPartyList    = document.getElementById('modal-party-list');
   const modalPlusOneRow = document.getElementById('modal-plusone-row');
   const modalPlusOne    = document.getElementById('modal-plusone');
   const modalPlusOneHint = document.getElementById('modal-plusone-hint');
@@ -2435,6 +2689,12 @@
   const guestModalForm             = document.getElementById('guest-modal-form');
   const guestModalError            = document.getElementById('guest-modal-error');
   const guestModalId               = document.getElementById('guest-modal-id');
+  const guestTypeSingleBtn         = document.getElementById('guest-type-single');
+  const guestTypePartyBtn          = document.getElementById('guest-type-party');
+  const guestMembersSection        = document.getElementById('guest-members-section');
+  const guestMembersList           = document.getElementById('guest-members-list');
+  const btnAddPartyMember          = document.getElementById('btn-add-party-member');
+  const guestModalNameLabel        = document.getElementById('guest-modal-name-label');
   const guestModalName             = document.getElementById('guest-modal-name');
   const guestModalGroup            = document.getElementById('guest-modal-group');
   const guestGroupOptions          = document.getElementById('guest-group-options');
@@ -2442,6 +2702,9 @@
   const guestSlugEditNote          = document.getElementById('guest-slug-edit-note');
   const guestModalEmail            = document.getElementById('guest-modal-email');
   const guestModalPhone            = document.getElementById('guest-modal-phone');
+  const guestModalAddress          = document.getElementById('guest-modal-address');
+  const guestModalInviteSent       = document.getElementById('guest-modal-invite-sent');
+  const guestModalInviteSentText   = document.getElementById('guest-modal-invite-sent-text');
   const guestModalWedding          = document.getElementById('guest-modal-wedding');
   const guestModalWeddingPlusOne   = document.getElementById('guest-modal-wedding-plusone');
   const guestModalWeddingPlusLabel = document.getElementById('guest-modal-wedding-plusone-label');
@@ -2483,6 +2746,110 @@
       .replace(/[^a-z0-9]+/g, '-')
       .replace(/^-+|-+$/g, '')
       .slice(0, 100);
+  }
+
+  function formatPartyDisplayName(members) {
+    const list = (Array.isArray(members) ? members : [])
+      .map((m) => String(m || '').trim())
+      .filter(Boolean);
+    if (list.length === 0) return '';
+    if (list.length === 1) return list[0].slice(0, 120);
+
+    const splitNames = list.map((full) => full.split(/\s+/));
+    if (splitNames.every((parts) => parts.length >= 2)) {
+      const sharedLast = splitNames[0][splitNames[0].length - 1];
+      if (splitNames.every((parts) => parts[parts.length - 1].toLowerCase() === sharedLast.toLowerCase())) {
+        const firsts = splitNames.map((parts) => parts.slice(0, -1).join(' '));
+        const joinedFirsts = firsts.length === 2
+          ? `${firsts[0]} & ${firsts[1]}`
+          : `${firsts.slice(0, -1).join(', ')} & ${firsts[firsts.length - 1]}`;
+        return `${joinedFirsts} ${sharedLast}`.slice(0, 120);
+      }
+    }
+
+    if (list.length === 2) return `${list[0]} & ${list[1]}`.slice(0, 120);
+    return `${list.slice(0, -1).join(', ')} & ${list[list.length - 1]}`.slice(0, 120);
+  }
+
+  function getGuestMembers(guest) {
+    return Array.isArray(guest?.members) && guest.members.length >= 2 ? guest.members : [];
+  }
+
+  function isPartyGuest(guest) {
+    return getGuestMembers(guest).length >= 2;
+  }
+
+  function getPartyBadgeLabel(members) {
+    if (!Array.isArray(members) || members.length < 2) return '';
+    return members.length === 2 ? 'Couple (2)' : `Group (${members.length})`;
+  }
+
+  function getInvitedSeatCount(guest) {
+    const members = getGuestMembers(guest);
+    return members.length >= 2 ? members.length : 1;
+  }
+
+  function isPartyRsvp(rsvp) {
+    return Boolean(rsvp && (Array.isArray(rsvp.attending_members) || Array.isArray(rsvp.declined_members)));
+  }
+
+  function getRsvpAttendingMembers(rsvp) {
+    return Array.isArray(rsvp?.attending_members) ? rsvp.attending_members : [];
+  }
+
+  function getRsvpDeclinedMembers(rsvp) {
+    return Array.isArray(rsvp?.declined_members) ? rsvp.declined_members : [];
+  }
+
+  function getRsvpNamedAttendingCount(rsvp) {
+    if (!rsvp || rsvp.attending !== 'yes') return 0;
+    if (isPartyRsvp(rsvp)) return getRsvpAttendingMembers(rsvp).length;
+    return 1;
+  }
+
+  function getRsvpPartySize(rsvp) {
+    if (!rsvp || rsvp.attending !== 'yes') return 0;
+    return getRsvpNamedAttendingCount(rsvp) + (rsvp.plus_one ? 1 : 0);
+  }
+
+  function getRsvpDeclinedPersonCount(rsvp, guest) {
+    if (!rsvp) return 0;
+    if (isPartyRsvp(rsvp)) return getRsvpDeclinedMembers(rsvp).length;
+    if (rsvp.attending === 'no') return getInvitedSeatCount(guest);
+    return 0;
+  }
+
+  function appendPartyBreakdown(container, rsvp) {
+    if (!rsvp) return;
+    if (isPartyRsvp(rsvp)) {
+      const att = getRsvpAttendingMembers(rsvp);
+      const dec = getRsvpDeclinedMembers(rsvp);
+      if (att.length > 0) {
+        container.appendChild(el('div', 'party-breakdown-line party-breakdown-line--yes', `✓ ${att.join(', ')}`));
+      }
+      if (dec.length > 0) {
+        container.appendChild(el('div', 'party-breakdown-line party-breakdown-line--no', `✕ ${dec.join(', ')}`));
+      }
+    }
+    if (rsvp.attending === 'yes' && rsvp.plus_one) {
+      const guestLabel = rsvp.plus_one_name ? `+1: ${rsvp.plus_one_name}` : '+1 (name TBD)';
+      container.appendChild(el('div', 'guest-meta', guestLabel));
+    }
+  }
+
+  function createRsvpStatusBadge(status, rsvp) {
+    if (status === 'attending' && isPartyRsvp(rsvp)) {
+      const att = getRsvpAttendingMembers(rsvp);
+      const dec = getRsvpDeclinedMembers(rsvp);
+      const total = att.length + dec.length;
+      if (dec.length > 0 && att.length > 0) {
+        return el('span', 'pill pill-yes', `✓ ${att.length} of ${total} Attending`);
+      }
+      if (total >= 2) {
+        return el('span', 'pill pill-yes', total === 2 ? '✓ Both Attending' : `✓ All ${total} Attending`);
+      }
+    }
+    return createStatusBadge(status);
   }
 
   function formatTimestamp(iso) {
@@ -2822,17 +3189,17 @@
   // ---- SAMPLE DATA FOR PREVIEW MODE ----
   function buildSampleGuests() {
     return [
-      { id: 1, slug: 'tori-watson', name: 'Tori Watson', email: 'tori.watson@example.com', phone: '', party_group: 'Wedding Party', wedding_invited: true, wedding_plus_one: true, bach_invited: true, bach_plus_one: true, notes: '' },
-      { id: 2, slug: 'olivia-el-bard', name: 'Olivia El Bard', email: 'olivia@example.com', phone: '', party_group: 'Family', wedding_invited: true, wedding_plus_one: false, bach_invited: false, bach_plus_one: false, notes: '' },
-      { id: 3, slug: 'victoria-yu', name: 'Victoria Yu', email: 'victoria.yu@example.com', phone: '', party_group: 'Friends', wedding_invited: true, wedding_plus_one: true, bach_invited: true, bach_plus_one: true, notes: '' },
-      { id: 4, slug: 'joel-ruud', name: 'Joel Ruud', email: 'joel@example.com', phone: '', party_group: 'Friends', wedding_invited: true, wedding_plus_one: false, bach_invited: false, bach_plus_one: false, notes: '' },
-      { id: 5, slug: 'grandma-randel', name: 'Grandma Randel', email: '', phone: '', party_group: 'Family', wedding_invited: true, wedding_plus_one: false, bach_invited: false, bach_plus_one: false, notes: 'Confirmed by phone with Holly; prefers aisle seat.' },
-      { id: 6, slug: 'baron-leon', name: 'Baron Leon', email: 'baron@example.com', phone: '', party_group: 'Friends', wedding_invited: true, wedding_plus_one: true, bach_invited: true, bach_plus_one: true, notes: '' },
-      { id: 7, slug: 'tug', name: 'Tug', email: 'tug@example.com', phone: '', party_group: 'Friends', wedding_invited: true, wedding_plus_one: true, bach_invited: true, bach_plus_one: true, notes: '' },
-      { id: 8, slug: 'patrick-egbert', name: 'Patrick Egbert', email: 'patrick@example.com', phone: '', party_group: 'Friends', wedding_invited: true, wedding_plus_one: false, bach_invited: true, bach_plus_one: true, notes: '' },
-      { id: 9, slug: 'jeremy', name: 'Jeremy', email: 'jeremy@example.com', phone: '', party_group: 'Friends', wedding_invited: true, wedding_plus_one: false, bach_invited: true, bach_plus_one: true, notes: '' },
-      { id: 10, slug: 'naty', name: 'Naty', email: '', phone: '', party_group: 'Friends', wedding_invited: true, wedding_plus_one: false, bach_invited: true, bach_plus_one: true, notes: '' },
-      { id: 11, slug: 'sam-el-bard', name: 'Sam El Bard', email: '', phone: '', party_group: 'Family', wedding_invited: true, wedding_plus_one: false, bach_invited: false, bach_plus_one: false, notes: '' }
+      { id: 1, slug: 'tori-watson', name: 'Tori Watson', members: [], email: 'tori.watson@example.com', phone: '', address: '412 Silverwood Ave\nLas Vegas, NV 89101', invite_sent: true, party_group: 'Wedding Party', wedding_invited: true, wedding_plus_one: true, bach_invited: true, bach_plus_one: true, notes: '' },
+      { id: 2, slug: 'olivia-el-bard', name: 'Olivia El Bard', members: [], email: 'olivia@example.com', phone: '', address: '88 Meadowbrook Ln\nHenderson, NV 89014', invite_sent: true, party_group: 'Family', wedding_invited: true, wedding_plus_one: false, bach_invited: false, bach_plus_one: false, notes: '' },
+      { id: 3, slug: 'victoria-yu', name: 'Victoria Yu', members: [], email: 'victoria.yu@example.com', phone: '', address: '904 Cedar Crest Blvd\nAustin, TX 78704', invite_sent: true, party_group: 'Friends', wedding_invited: true, wedding_plus_one: true, bach_invited: true, bach_plus_one: true, notes: '' },
+      { id: 4, slug: 'joel-ruud', name: 'Joel Ruud', members: [], email: 'joel@example.com', phone: '', address: '1705 Lakeview Dr\nChicago, IL 60614', invite_sent: true, party_group: 'Friends', wedding_invited: true, wedding_plus_one: false, bach_invited: false, bach_plus_one: false, notes: '' },
+      { id: 5, slug: 'grandma-randel', name: 'Grandma Randel', members: [], email: '', phone: '', address: '220 Oak Hollow Rd\nReno, NV 89509', invite_sent: true, party_group: 'Family', wedding_invited: true, wedding_plus_one: false, bach_invited: false, bach_plus_one: false, notes: 'Confirmed by phone with Holly; prefers aisle seat.' },
+      { id: 6, slug: 'baron-leon', name: 'Baron Leon', members: [], email: 'baron@example.com', phone: '', address: '', invite_sent: true, party_group: 'Friends', wedding_invited: true, wedding_plus_one: true, bach_invited: true, bach_plus_one: true, notes: '' },
+      { id: 7, slug: 'tug', name: 'Tug', members: [], email: 'tug@example.com', phone: '', address: '', invite_sent: false, party_group: 'Friends', wedding_invited: true, wedding_plus_one: true, bach_invited: true, bach_plus_one: true, notes: '' },
+      { id: 8, slug: 'patrick-egbert', name: 'Patrick Egbert', members: [], email: 'patrick@example.com', phone: '', address: '542 Desert Rose Ct\nLas Vegas, NV 89117', invite_sent: false, party_group: 'Friends', wedding_invited: true, wedding_plus_one: false, bach_invited: true, bach_plus_one: true, notes: '' },
+      { id: 9, slug: 'jeremy-and-naty', name: 'Jeremy & Naty', members: ['Jeremy', 'Naty'], email: 'jeremy@example.com', phone: '', address: '310 Briarwood Way\nLas Vegas, NV 89128', invite_sent: true, party_group: 'Friends', wedding_invited: true, wedding_plus_one: false, bach_invited: true, bach_plus_one: false, notes: 'Couple sharing one invite link' },
+      { id: 10, slug: 'giammalva-family', name: 'Jeff, Lisa, Jessica & Jenna Giammalva', members: ['Jeff Giammalva', 'Lisa Giammalva', 'Jessica Giammalva', 'Jenna Giammalva'], email: 'jeff.giammalva@example.com', phone: '', address: '715 Sunstone Terrace\nSummerlin, NV 89135', invite_sent: true, party_group: 'Family', wedding_invited: true, wedding_plus_one: false, bach_invited: false, bach_plus_one: false, notes: 'Family group invite' },
+      { id: 11, slug: 'sam-el-bard', name: 'Sam El Bard', members: [], email: '', phone: '', address: '', invite_sent: false, party_group: 'Family', wedding_invited: true, wedding_plus_one: false, bach_invited: false, bach_plus_one: false, notes: '' }
     ];
   }
 
@@ -2840,17 +3207,19 @@
     const now = Date.now();
     const mins = (m) => new Date(now - m * 60000).toISOString();
     return [
-      { id: 1, event: 'wedding', guest_slug: 'tori-watson', name: 'Tori Watson', email: 'tori.watson@example.com', attending: 'yes', plus_one: true, plus_one_name: 'Marcus Reed', solo_ack: false, arrive_idx: null, depart_idx: null, selected_stops: null, arrive_at: '', depart_after: '', schedule: '', notes: 'Vegetarian for Marcus please!', source: 'form', submitted_at: mins(420), updated_at: mins(420) },
-      { id: 2, event: 'wedding', guest_slug: 'olivia-el-bard', name: 'Olivia El Bard', email: 'olivia@example.com', attending: 'yes', plus_one: false, plus_one_name: '', solo_ack: true, arrive_idx: null, depart_idx: null, selected_stops: null, arrive_at: '', depart_after: '', schedule: '', notes: 'Cannot wait! Arriving Thursday night.', source: 'form', submitted_at: mins(380), updated_at: mins(380) },
-      { id: 3, event: 'wedding', guest_slug: 'victoria-yu', name: 'Victoria Yu', email: 'victoria.yu@example.com', attending: 'yes', plus_one: true, plus_one_name: 'Sam Chen', solo_ack: false, arrive_idx: null, depart_idx: null, selected_stops: null, arrive_at: '', depart_after: '', schedule: '', notes: 'Gluten-free option if available.', source: 'form', submitted_at: mins(320), updated_at: mins(320) },
-      { id: 4, event: 'wedding', guest_slug: 'joel-ruud', name: 'Joel Ruud', email: 'joel@example.com', attending: 'no', plus_one: false, plus_one_name: '', solo_ack: false, arrive_idx: null, depart_idx: null, selected_stops: null, arrive_at: '', depart_after: '', schedule: '', notes: 'Work conference in Chicago — cheering from afar!', source: 'form', submitted_at: mins(280), updated_at: mins(280) },
-      { id: 5, event: 'wedding', guest_slug: 'grandma-randel', name: 'Grandma Randel', email: '', attending: 'yes', plus_one: false, plus_one_name: '', solo_ack: true, arrive_idx: null, depart_idx: null, selected_stops: null, arrive_at: '', depart_after: '', schedule: '', notes: 'Confirmed by phone with Holly; prefers aisle seat.', source: 'admin', submitted_at: mins(200), updated_at: mins(200) },
-      { id: 6, event: 'wedding', guest_slug: 'baron-leon', name: 'Baron Leon', email: 'baron@example.com', attending: 'yes', plus_one: false, plus_one_name: '', solo_ack: false, arrive_idx: null, depart_idx: null, selected_stops: null, arrive_at: '', depart_after: '', schedule: '', notes: 'No allergies. Ready to dress up!', source: 'form', submitted_at: mins(140), updated_at: mins(140) },
-      { id: 7, event: 'bach', guest_slug: 'tori-watson', name: 'Tori Watson', email: 'tori.watson@example.com', attending: 'yes', plus_one: true, plus_one_name: 'Marcus Reed', solo_ack: false, arrive_idx: 0, depart_idx: 6, selected_stops: [0, 1, 2, 3, 4, 5, 6], arrive_at: formatStop(QUEST_STOPS[0]), depart_after: formatStop(QUEST_STOPS[6]), schedule: 'Full Weekend', notes: 'Bringing extra fairy lights for crown crafting!', source: 'form', submitted_at: mins(115), updated_at: mins(115) },
-      { id: 8, event: 'bach', guest_slug: 'victoria-yu', name: 'Victoria Yu', email: 'victoria.yu@example.com', attending: 'yes', plus_one: false, plus_one_name: '', solo_ack: false, arrive_idx: 2, depart_idx: 6, selected_stops: [2, 3, 4, 6], arrive_at: formatStop(QUEST_STOPS[2]), depart_after: formatStop(QUEST_STOPS[6]), schedule: [2, 3, 4, 6].map((i) => QUEST_STOPS[i].name).join(', '), notes: 'Flight lands Friday at 4:45 PM — joining Tournament of Kings, D&D, Dinner & Sunday Café!', source: 'form', submitted_at: mins(90), updated_at: mins(90) },
-      { id: 9, event: 'bach', guest_slug: 'tug', name: 'Tug', email: 'tug@example.com', attending: 'yes', plus_one: true, plus_one_name: 'Alex', solo_ack: false, arrive_idx: 0, depart_idx: 6, selected_stops: [0, 1, 2, 3, 4, 5, 6], arrive_at: formatStop(QUEST_STOPS[0]), depart_after: formatStop(QUEST_STOPS[6]), schedule: 'Full Weekend', notes: 'Dairy-free for Alex.', source: 'form', submitted_at: mins(65), updated_at: mins(65) },
-      { id: 10, event: 'bach', guest_slug: 'patrick-egbert', name: 'Patrick Egbert', email: 'patrick@example.com', attending: 'yes', plus_one: false, plus_one_name: '', solo_ack: false, arrive_idx: 0, depart_idx: 6, selected_stops: [0, 1, 3, 4, 6], arrive_at: formatStop(QUEST_STOPS[0]), depart_after: formatStop(QUEST_STOPS[6]), schedule: [0, 1, 3, 4, 6].map((i) => QUEST_STOPS[i].name).join(', '), notes: 'Skipping Tournament of Kings and Club Crawl, in for everything else!', source: 'form', submitted_at: mins(45), updated_at: mins(45) },
-      { id: 11, event: 'bach', guest_slug: 'jeremy', name: 'Jeremy', email: 'jeremy@example.com', attending: 'no', plus_one: false, plus_one_name: '', solo_ack: false, arrive_idx: null, depart_idx: null, selected_stops: null, arrive_at: '', depart_after: '', schedule: '', notes: 'Out of town Feb 19–21, sorry!', source: 'form', submitted_at: mins(25), updated_at: mins(25) }
+      { id: 1, event: 'wedding', guest_slug: 'tori-watson', name: 'Tori Watson', email: 'tori.watson@example.com', attending: 'yes', plus_one: true, plus_one_name: 'Marcus Reed', solo_ack: false, attending_members: null, declined_members: null, arrive_idx: null, depart_idx: null, selected_stops: null, arrive_at: '', depart_after: '', schedule: '', notes: 'Vegetarian for Marcus please!', source: 'form', submitted_at: mins(420), updated_at: mins(420) },
+      { id: 2, event: 'wedding', guest_slug: 'olivia-el-bard', name: 'Olivia El Bard', email: 'olivia@example.com', attending: 'yes', plus_one: false, plus_one_name: '', solo_ack: true, attending_members: null, declined_members: null, arrive_idx: null, depart_idx: null, selected_stops: null, arrive_at: '', depart_after: '', schedule: '', notes: 'Cannot wait! Arriving Thursday night.', source: 'form', submitted_at: mins(380), updated_at: mins(380) },
+      { id: 3, event: 'wedding', guest_slug: 'victoria-yu', name: 'Victoria Yu', email: 'victoria.yu@example.com', attending: 'yes', plus_one: true, plus_one_name: 'Sam Chen', solo_ack: false, attending_members: null, declined_members: null, arrive_idx: null, depart_idx: null, selected_stops: null, arrive_at: '', depart_after: '', schedule: '', notes: 'Gluten-free option if available.', source: 'form', submitted_at: mins(320), updated_at: mins(320) },
+      { id: 4, event: 'wedding', guest_slug: 'joel-ruud', name: 'Joel Ruud', email: 'joel@example.com', attending: 'no', plus_one: false, plus_one_name: '', solo_ack: false, attending_members: null, declined_members: null, arrive_idx: null, depart_idx: null, selected_stops: null, arrive_at: '', depart_after: '', schedule: '', notes: 'Work conference in Chicago — cheering from afar!', source: 'form', submitted_at: mins(280), updated_at: mins(280) },
+      { id: 5, event: 'wedding', guest_slug: 'grandma-randel', name: 'Grandma Randel', email: '', attending: 'yes', plus_one: false, plus_one_name: '', solo_ack: true, attending_members: null, declined_members: null, arrive_idx: null, depart_idx: null, selected_stops: null, arrive_at: '', depart_after: '', schedule: '', notes: 'Confirmed by phone with Holly; prefers aisle seat.', source: 'admin', submitted_at: mins(200), updated_at: mins(200) },
+      { id: 6, event: 'wedding', guest_slug: 'baron-leon', name: 'Baron Leon', email: 'baron@example.com', attending: 'yes', plus_one: false, plus_one_name: '', solo_ack: false, attending_members: null, declined_members: null, arrive_idx: null, depart_idx: null, selected_stops: null, arrive_at: '', depart_after: '', schedule: '', notes: 'No allergies. Ready to dress up!', source: 'form', submitted_at: mins(140), updated_at: mins(140) },
+      { id: 12, event: 'wedding', guest_slug: 'jeremy-and-naty', name: 'Jeremy & Naty', email: 'jeremy@example.com', attending: 'yes', plus_one: false, plus_one_name: '', solo_ack: true, attending_members: ['Jeremy'], declined_members: ['Naty'], arrive_idx: null, depart_idx: null, selected_stops: null, arrive_at: '', depart_after: '', schedule: '', notes: 'Naty has a clinical shift that weekend, Jeremy is thrilled to celebrate!', source: 'form', submitted_at: mins(125), updated_at: mins(125) },
+      { id: 13, event: 'wedding', guest_slug: 'giammalva-family', name: 'Jeff, Lisa, Jessica & Jenna Giammalva', email: 'jeff.giammalva@example.com', attending: 'yes', plus_one: false, plus_one_name: '', solo_ack: true, attending_members: ['Jeff Giammalva', 'Lisa Giammalva', 'Jessica Giammalva'], declined_members: ['Jenna Giammalva'], arrive_idx: null, depart_idx: null, selected_stops: null, arrive_at: '', depart_after: '', schedule: '', notes: 'Jenna is studying abroad in spring — the rest of us will be there!', source: 'form', submitted_at: mins(120), updated_at: mins(120) },
+      { id: 7, event: 'bach', guest_slug: 'tori-watson', name: 'Tori Watson', email: 'tori.watson@example.com', attending: 'yes', plus_one: true, plus_one_name: 'Marcus Reed', solo_ack: false, attending_members: null, declined_members: null, arrive_idx: 0, depart_idx: 6, selected_stops: [0, 1, 2, 3, 4, 5, 6], arrive_at: formatStop(QUEST_STOPS[0]), depart_after: formatStop(QUEST_STOPS[6]), schedule: 'Full Weekend', notes: 'Bringing extra fairy lights for crown crafting!', source: 'form', submitted_at: mins(115), updated_at: mins(115) },
+      { id: 8, event: 'bach', guest_slug: 'victoria-yu', name: 'Victoria Yu', email: 'victoria.yu@example.com', attending: 'yes', plus_one: false, plus_one_name: '', solo_ack: false, attending_members: null, declined_members: null, arrive_idx: 2, depart_idx: 6, selected_stops: [2, 3, 4, 6], arrive_at: formatStop(QUEST_STOPS[2]), depart_after: formatStop(QUEST_STOPS[6]), schedule: [2, 3, 4, 6].map((i) => QUEST_STOPS[i].name).join(', '), notes: 'Flight lands Friday at 4:45 PM — joining Tournament of Kings, D&D, Dinner & Sunday Café!', source: 'form', submitted_at: mins(90), updated_at: mins(90) },
+      { id: 9, event: 'bach', guest_slug: 'tug', name: 'Tug', email: 'tug@example.com', attending: 'yes', plus_one: true, plus_one_name: 'Alex', solo_ack: false, attending_members: null, declined_members: null, arrive_idx: 0, depart_idx: 6, selected_stops: [0, 1, 2, 3, 4, 5, 6], arrive_at: formatStop(QUEST_STOPS[0]), depart_after: formatStop(QUEST_STOPS[6]), schedule: 'Full Weekend', notes: 'Dairy-free for Alex.', source: 'form', submitted_at: mins(65), updated_at: mins(65) },
+      { id: 10, event: 'bach', guest_slug: 'patrick-egbert', name: 'Patrick Egbert', email: 'patrick@example.com', attending: 'yes', plus_one: false, plus_one_name: '', solo_ack: false, attending_members: null, declined_members: null, arrive_idx: 0, depart_idx: 6, selected_stops: [0, 1, 3, 4, 6], arrive_at: formatStop(QUEST_STOPS[0]), depart_after: formatStop(QUEST_STOPS[6]), schedule: [0, 1, 3, 4, 6].map((i) => QUEST_STOPS[i].name).join(', '), notes: 'Skipping Tournament of Kings and Club Crawl, in for everything else!', source: 'form', submitted_at: mins(45), updated_at: mins(45) },
+      { id: 11, event: 'bach', guest_slug: 'jeremy-and-naty', name: 'Jeremy & Naty', email: 'jeremy@example.com', attending: 'yes', plus_one: false, plus_one_name: '', solo_ack: false, attending_members: ['Jeremy', 'Naty'], declined_members: [], arrive_idx: 0, depart_idx: 6, selected_stops: [0, 1, 2, 3, 4, 5, 6], arrive_at: formatStop(QUEST_STOPS[0]), depart_after: formatStop(QUEST_STOPS[6]), schedule: 'Full Weekend', notes: 'Both in for the full weekend!', source: 'form', submitted_at: mins(25), updated_at: mins(25) }
     ];
   }
 
@@ -2859,9 +3228,11 @@
     const weddingMap = {};
     const bachMap = {};
     for (const guest of state.guestList) {
+      const members = getGuestMembers(guest);
       if (guest.wedding_invited) {
         weddingMap[guest.slug] = {
           name: guest.name,
+          members,
           plusOne: Boolean(guest.wedding_plus_one),
           guest
         };
@@ -2869,6 +3240,7 @@
       if (guest.bach_invited) {
         bachMap[guest.slug] = {
           name: guest.name,
+          members,
           plusOne: Boolean(guest.bach_plus_one),
           guest
         };
@@ -2952,36 +3324,54 @@
       const rsvp = bySlug.get(slug) || null;
       bySlug.delete(slug);
       const status = !rsvp ? 'pending' : (rsvp.attending === 'yes' ? 'attending' : 'declined');
-      const partySize = status === 'attending' ? (1 + (rsvp.plus_one ? 1 : 0)) : 0;
+      const members = Array.isArray(guestInfo.members) ? guestInfo.members : [];
+      const invitedSeatCount = members.length >= 2 ? members.length : 1;
+      const namedAttendingCount = getRsvpNamedAttendingCount(rsvp);
+      const partySize = getRsvpPartySize(rsvp);
+      const declinedPeopleCount = getRsvpDeclinedPersonCount(rsvp, guestInfo.guest);
       rows.push({
         event: eventType,
         slug,
         name: guestInfo.name,
+        members,
+        invitedSeatCount,
         rsvpName: rsvp ? rsvp.name : '',
         invitedName: guestInfo.name,
         invited: true,
         plusOneEligible: Boolean(guestInfo.plusOne),
         guest: guestInfo.guest || null,
         status,
+        namedAttendingCount,
         partySize,
+        declinedPeopleCount,
         rsvp
       });
     }
 
     for (const [slug, rsvp] of bySlug.entries()) {
       const status = rsvp.attending === 'yes' ? 'attending' : 'declined';
-      const partySize = status === 'attending' ? (1 + (rsvp.plus_one ? 1 : 0)) : 0;
+      const rsvpMembers = isPartyRsvp(rsvp)
+        ? [...getRsvpAttendingMembers(rsvp), ...getRsvpDeclinedMembers(rsvp)]
+        : [];
+      const invitedSeatCount = rsvpMembers.length >= 2 ? rsvpMembers.length : 1;
+      const namedAttendingCount = getRsvpNamedAttendingCount(rsvp);
+      const partySize = getRsvpPartySize(rsvp);
+      const declinedPeopleCount = getRsvpDeclinedPersonCount(rsvp, null);
       rows.push({
         event: eventType,
         slug,
         name: rsvp.name,
+        members: rsvpMembers,
+        invitedSeatCount,
         rsvpName: rsvp.name,
         invitedName: rsvp.name,
         invited: false,
         plusOneEligible: Boolean(rsvp.plus_one),
         guest: null,
         status,
+        namedAttendingCount,
         partySize,
+        declinedPeopleCount,
         rsvp
       });
     }
@@ -3029,11 +3419,14 @@
     const declinedRows = roster.filter((r) => r.status === 'declined');
     const pendingRows = invited.filter((r) => r.status === 'pending');
 
-    const confirmedGuests = attendingRows.length;
+    const confirmedGuests = attendingRows.reduce((sum, r) => sum + r.namedAttendingCount, 0);
     const confirmedPlusOnes = attendingRows.filter((r) => r.rsvp?.plus_one).length;
     const totalHeadcount = confirmedGuests + confirmedPlusOnes;
+    const totalInvitedPeople = invited.reduce((sum, r) => sum + r.invitedSeatCount, 0);
     const maxPlusOnes = invited.filter((r) => r.plusOneEligible).length;
-    const maxHeadcount = invited.length + maxPlusOnes;
+    const maxHeadcount = totalInvitedPeople + maxPlusOnes;
+    const totalDeclinedPeople = roster.reduce((sum, r) => sum + r.declinedPeopleCount, 0);
+    const pendingPeople = pendingRows.reduce((sum, r) => sum + r.invitedSeatCount, 0);
     const pct = invited.length ? Math.round((respondedInvited.length / invited.length) * 100) : 0;
 
     document.getElementById('count-wedding').textContent = `${respondedInvited.length} / ${invited.length}`;
@@ -3048,23 +3441,23 @@
       createKpiCard({
         label: 'Response Progress',
         value: `${respondedInvited.length} / ${invited.length}`,
-        sub: `${pct}% of invite list replied`,
+        sub: `${pct}% of invites replied (${totalInvitedPeople} named guests)`,
         progressPct: pct
       }),
       createKpiCard({
         label: 'Attending',
         value: String(confirmedGuests),
-        sub: `${attendingRows.filter((r) => !r.invited).length} unlisted added`
+        sub: `${attendingRows.length} invites · ${attendingRows.filter((r) => !r.invited).length} unlisted`
       }),
       createKpiCard({
         label: 'Declined',
-        value: String(declinedRows.length),
-        sub: `${invited.length ? Math.round((declinedRows.length / invited.length) * 100) : 0}% of invite list`
+        value: String(totalDeclinedPeople),
+        sub: `${declinedRows.length} full invites declined`
       }),
       createKpiCard({
         label: 'Awaiting Response',
         value: String(pendingRows.length),
-        sub: 'Click to filter pending guests',
+        sub: `${pendingPeople} ${pendingPeople === 1 ? 'guest' : 'guests'} pending · click to filter`,
         onClick: () => setFilterPill('wedding', 'pending')
       })
     );
@@ -3082,7 +3475,11 @@
         item.name,
         item.rsvpName,
         item.slug,
+        ...item.members,
+        ...getRsvpAttendingMembers(item.rsvp),
+        ...getRsvpDeclinedMembers(item.rsvp),
         item.guest?.party_group || '',
+        item.guest?.address || '',
         item.rsvp?.email || '',
         item.rsvp?.plus_one_name || '',
         item.rsvp?.notes || ''
@@ -3093,12 +3490,18 @@
       tdGuest.dataset.value = item.name;
       const nameWrap = el('div', 'guest-name');
       nameWrap.appendChild(el('span', null, item.name));
+      if (item.members.length >= 2) {
+        nameWrap.appendChild(el('span', 'pill pill-lavender', getPartyBadgeLabel(item.members)));
+      }
       if (!item.invited) {
         nameWrap.appendChild(el('span', 'pill pill-lavender', 'Unlisted'));
       } else if (item.plusOneEligible) {
         nameWrap.appendChild(el('span', 'pill pill-neutral', '+1 Eligible'));
       }
       tdGuest.appendChild(nameWrap);
+      if (item.members.length >= 2) {
+        tdGuest.appendChild(el('div', 'guest-meta', item.members.join(' · ')));
+      }
       tdGuest.appendChild(el('div', 'guest-meta', `?guest=${item.slug}`));
       if (item.rsvp && item.rsvpName && item.rsvpName !== item.name) {
         tdGuest.appendChild(el('div', 'guest-meta', `Submitted as: ${item.rsvpName}`));
@@ -3107,10 +3510,13 @@
       // 2. Status
       const tdStatus = document.createElement('td');
       tdStatus.dataset.value = String(getStatusSortRank(item.status));
-      tdStatus.appendChild(createStatusBadge(item.status));
+      tdStatus.appendChild(createRsvpStatusBadge(item.status, item.rsvp));
+      if (item.status === 'pending' && item.guest) {
+        tdStatus.appendChild(el('div', 'guest-meta', item.guest.invite_sent ? '✉ Invite sent' : 'Invite not sent'));
+      }
       if (item.rsvp?.solo_ack) {
         tdStatus.appendChild(document.createTextNode(' '));
-        tdStatus.appendChild(el('div', 'guest-meta', 'Solo invite ack'));
+        tdStatus.appendChild(el('div', 'guest-meta', item.members.length >= 2 ? 'No extra +1 ack' : 'Solo invite ack'));
       }
 
       // 3. Party
@@ -3118,10 +3524,10 @@
       tdParty.dataset.value = String(item.partySize);
       if (item.status === 'attending') {
         tdParty.appendChild(el('strong', null, String(item.partySize)));
-        if (item.rsvp?.plus_one) {
-          const guestLabel = item.rsvp.plus_one_name ? `+1: ${item.rsvp.plus_one_name}` : '+1 (name TBD)';
-          tdParty.appendChild(el('div', 'guest-meta', guestLabel));
-        }
+        appendPartyBreakdown(tdParty, item.rsvp);
+      } else if (item.status === 'declined' && isPartyRsvp(item.rsvp)) {
+        tdParty.appendChild(el('strong', null, '0'));
+        appendPartyBreakdown(tdParty, item.rsvp);
       } else {
         tdParty.appendChild(makeDash());
       }
@@ -3215,6 +3621,7 @@
         } else {
           openGuestModalForAdd({
             name: item.name,
+            members: item.members,
             slug: item.slug,
             email: item.rsvp?.email || '',
             wedding_invited: eventType === 'wedding',
@@ -3263,12 +3670,16 @@
       for (const item of attending) {
         const r = item.rsvp;
         const selectedSet = new Set(getSelectedStops(r));
-        const label = r.plus_one
-          ? `${item.name} (+1${r.plus_one_name ? `: ${r.plus_one_name}` : ''})`
+        const namedCount = getRsvpNamedAttendingCount(r);
+        const baseName = isPartyRsvp(r)
+          ? getRsvpAttendingMembers(r).join(', ')
           : item.name;
+        const label = r.plus_one
+          ? `${baseName} (+1${r.plus_one_name ? `: ${r.plus_one_name}` : ''})`
+          : baseName;
 
         if (selectedSet.has(stop.index)) {
-          guestsCount += 1;
+          guestsCount += namedCount;
           if (r.plus_one) plusOneCount += 1;
           attendingEntries.push(label);
         } else {
@@ -3300,9 +3711,12 @@
     const declinedRows = roster.filter((r) => r.status === 'declined');
     const pendingRows = invited.filter((r) => r.status === 'pending');
 
-    const confirmedGuests = attendingRows.length;
+    const confirmedGuests = attendingRows.reduce((sum, r) => sum + r.namedAttendingCount, 0);
     const confirmedPlusOnes = attendingRows.filter((r) => r.rsvp?.plus_one).length;
     const totalHeadcount = confirmedGuests + confirmedPlusOnes;
+    const totalInvitedPeople = invited.reduce((sum, r) => sum + r.invitedSeatCount, 0);
+    const totalDeclinedPeople = roster.reduce((sum, r) => sum + r.declinedPeopleCount, 0);
+    const pendingPeople = pendingRows.reduce((sum, r) => sum + r.invitedSeatCount, 0);
     const pct = invited.length ? Math.round((respondedInvited.length / invited.length) * 100) : 0;
 
     const fullWeekendCount = attendingRows.filter((r) => isFullWeekend(r.rsvp)).length;
@@ -3324,13 +3738,13 @@
       createKpiCard({
         label: 'Response Progress',
         value: `${respondedInvited.length} / ${invited.length}`,
-        sub: `${pct}% of Bach list replied`,
+        sub: `${pct}% of Bach invites replied (${totalInvitedPeople} named guests)`,
         progressPct: pct
       }),
       createKpiCard({
         label: 'Schedule Split',
         value: `${fullWeekendCount} Full`,
-        sub: `${partialCount} partial weekend · ${declinedRows.length} declined`
+        sub: `${partialCount} partial weekend · ${totalDeclinedPeople} declined`
       }),
       createKpiCard({
         label: 'Est. Ticket Costs',
@@ -3340,7 +3754,7 @@
       createKpiCard({
         label: 'Awaiting Response',
         value: String(pendingRows.length),
-        sub: 'Click to filter pending guests',
+        sub: `${pendingPeople} ${pendingPeople === 1 ? 'guest' : 'guests'} pending · click to filter`,
         onClick: () => setFilterPill('bach', 'pending')
       })
     );
@@ -3413,6 +3827,9 @@
         item.name,
         item.rsvpName,
         item.slug,
+        ...item.members,
+        ...getRsvpAttendingMembers(r),
+        ...getRsvpDeclinedMembers(r),
         item.guest?.party_group || '',
         scheduleLabel,
         fullEventsList,
@@ -3426,10 +3843,16 @@
       tdGuest.dataset.value = item.name;
       const nameWrap = el('div', 'guest-name');
       nameWrap.appendChild(el('span', null, item.name));
+      if (item.members.length >= 2) {
+        nameWrap.appendChild(el('span', 'pill pill-lavender', getPartyBadgeLabel(item.members)));
+      }
       if (!item.invited) {
         nameWrap.appendChild(el('span', 'pill pill-lavender', 'Unlisted'));
       }
       tdGuest.appendChild(nameWrap);
+      if (item.members.length >= 2) {
+        tdGuest.appendChild(el('div', 'guest-meta', item.members.join(' · ')));
+      }
       tdGuest.appendChild(el('div', 'guest-meta', `?guest=${item.slug}`));
       if (item.rsvp && item.rsvpName && item.rsvpName !== item.name) {
         tdGuest.appendChild(el('div', 'guest-meta', `Submitted as: ${item.rsvpName}`));
@@ -3438,17 +3861,17 @@
       // 2. Status
       const tdStatus = document.createElement('td');
       tdStatus.dataset.value = String(getStatusSortRank(item.status));
-      tdStatus.appendChild(createStatusBadge(item.status));
+      tdStatus.appendChild(createRsvpStatusBadge(item.status, r));
 
       // 3. Party
       const tdParty = el('td', 'party-cell');
       tdParty.dataset.value = String(item.partySize);
       if (item.status === 'attending') {
         tdParty.appendChild(el('strong', null, String(item.partySize)));
-        if (r?.plus_one) {
-          const guestLabel = r.plus_one_name ? `+1: ${r.plus_one_name}` : '+1 (name TBD)';
-          tdParty.appendChild(el('div', 'guest-meta', guestLabel));
-        }
+        appendPartyBreakdown(tdParty, r);
+      } else if (item.status === 'declined' && isPartyRsvp(r)) {
+        tdParty.appendChild(el('strong', null, '0'));
+        appendPartyBreakdown(tdParty, r);
       } else {
         tdParty.appendChild(makeDash());
       }
@@ -3600,7 +4023,11 @@
       const row = document.createElement('tr');
 
       const nameTd = document.createElement('td');
-      nameTd.appendChild(el('strong', null, item.name));
+      nameTd.appendChild(el('strong', null, isPartyRsvp(r) ? getRsvpAttendingMembers(r).join(', ') : item.name));
+      if (isPartyRsvp(r)) {
+        nameTd.appendChild(document.createTextNode(' '));
+        nameTd.appendChild(el('span', 'pill pill-lavender', `${getRsvpNamedAttendingCount(r)}/${getRsvpAttendingMembers(r).length + getRsvpDeclinedMembers(r).length}`));
+      }
       if (r.plus_one) {
         nameTd.appendChild(document.createTextNode(' '));
         nameTd.appendChild(el('span', 'pill pill-neutral', r.plus_one_name ? `+1 ${r.plus_one_name}` : '+1'));
@@ -3674,7 +4101,14 @@
       return el('span', 'pill pill-lavender', `${prefix}: Unlisted (${rsvp.attending === 'yes' ? '✓' : '✕'})`);
     }
     if (!rsvp) return el('span', 'pill pill-pending', `${prefix}: ⏳ Pending`);
-    if (rsvp.attending === 'yes') return el('span', 'pill pill-yes', `${prefix}: ✓ Attending`);
+    if (rsvp.attending === 'yes') {
+      if (isPartyRsvp(rsvp)) {
+        const att = getRsvpAttendingMembers(rsvp).length;
+        const total = att + getRsvpDeclinedMembers(rsvp).length;
+        return el('span', 'pill pill-yes', `${prefix}: ✓ ${att}/${total}`);
+      }
+      return el('span', 'pill pill-yes', `${prefix}: ✓ Attending`);
+    }
     return el('span', 'pill pill-no', `${prefix}: ✕ Declined`);
   }
 
@@ -3740,43 +4174,48 @@
     const weddingRsvps = new Map(state.rsvps.filter((r) => r.event === 'wedding').map((r) => [r.guest_slug, r]));
     const bachRsvps = new Map(state.rsvps.filter((r) => r.event === 'bach').map((r) => [r.guest_slug, r]));
 
-    const withEmailCount = guests.filter((g) => g.email && g.email.trim()).length;
+    const totalNamedPeople = guests.reduce((sum, g) => sum + getInvitedSeatCount(g), 0);
+    const partyInviteCount = guests.filter((g) => isPartyGuest(g)).length;
+    const sentCount = guests.filter((g) => Boolean(g.invite_sent)).length;
+    const sentPct = guests.length ? Math.round((sentCount / guests.length) * 100) : 0;
+    const missingAddressCount = guests.filter((g) => !(g.address && g.address.trim())).length;
     const weddingInvitedList = guests.filter((g) => g.wedding_invited);
+    const weddingNamedSeats = weddingInvitedList.reduce((sum, g) => sum + getInvitedSeatCount(g), 0);
     const weddingPlusOneCount = weddingInvitedList.filter((g) => g.wedding_plus_one).length;
     const bachInvitedList = guests.filter((g) => g.bach_invited);
+    const bachNamedSeats = bachInvitedList.reduce((sum, g) => sum + getInvitedSeatCount(g), 0);
     const bachPlusOneCount = bachInvitedList.filter((g) => g.bach_plus_one).length;
-    const bothCount = guests.filter((g) => g.wedding_invited && g.bach_invited).length;
-    const unassignedCount = guests.filter((g) => !g.wedding_invited && !g.bach_invited).length;
 
     document.getElementById('guests-kpis').replaceChildren(
       createKpiCard({
-        label: 'Total Guests',
+        label: 'Total Invites',
         value: String(guests.length),
-        sub: `${uniqueGroups.length} groups · ${withEmailCount} with email`
+        sub: `${totalNamedPeople} named guests · ${partyInviteCount} couples/groups`
+      }),
+      createKpiCard({
+        label: 'Invites Sent',
+        value: `${sentCount} / ${guests.length}`,
+        sub: `${guests.length - sentCount} not sent yet · click to filter`,
+        progressPct: sentPct,
+        onClick: () => setFilterPill('guests', 'not-sent')
+      }),
+      createKpiCard({
+        label: 'Addresses',
+        value: `${guests.length - missingAddressCount} / ${guests.length}`,
+        sub: `${missingAddressCount} missing address · click to filter`,
+        onClick: () => setFilterPill('guests', 'missing-address')
       }),
       createKpiCard({
         label: 'Wedding Invites',
         value: String(weddingInvitedList.length),
-        sub: `max ${weddingInvitedList.length + weddingPlusOneCount} w/ +1s`,
+        sub: `${weddingNamedSeats} guests · max ${weddingNamedSeats + weddingPlusOneCount} w/ +1s`,
         onClick: () => setFilterPill('guests', 'wedding')
-      }),
-      createKpiCard({
-        label: 'Wedding +1s',
-        value: String(weddingPlusOneCount),
-        sub: 'Click to filter +1 eligible',
-        onClick: () => setFilterPill('guests', 'wedding-plusone')
       }),
       createKpiCard({
         label: 'Bach Weekend',
         value: String(bachInvitedList.length),
-        sub: `${bachPlusOneCount} allowed +1`,
+        sub: `${bachNamedSeats} guests · ${bachPlusOneCount} allowed +1`,
         onClick: () => setFilterPill('guests', 'bach')
-      }),
-      createKpiCard({
-        label: 'Both Events',
-        value: String(bothCount),
-        sub: `${unassignedCount} unassigned`,
-        onClick: () => setFilterPill('guests', 'both')
       })
     );
 
@@ -3785,12 +4224,19 @@
 
     for (const guest of guests) {
       const tr = document.createElement('tr');
+      const members = getGuestMembers(guest);
+      const isGroup = members.length >= 2;
+      const isSent = Boolean(guest.invite_sent);
+      const hasAddress = Boolean(guest.address && guest.address.trim());
       const wRsvp = weddingRsvps.get(guest.slug) || null;
       const bRsvp = bachRsvps.get(guest.slug) || null;
       const both = Boolean(guest.wedding_invited && guest.bach_invited);
       const unassigned = !guest.wedding_invited && !guest.bach_invited;
 
       tr.dataset.slug = guest.slug;
+      tr.dataset.groupInvite = String(isGroup);
+      tr.dataset.inviteSent = String(isSent);
+      tr.dataset.hasAddress = String(hasAddress);
       tr.dataset.wedding = String(Boolean(guest.wedding_invited));
       tr.dataset.weddingPlusone = String(Boolean(guest.wedding_invited && guest.wedding_plus_one));
       tr.dataset.bach = String(Boolean(guest.bach_invited));
@@ -3798,8 +4244,11 @@
       tr.dataset.unassigned = String(unassigned);
       tr.dataset.search = [
         guest.name,
+        ...members,
         guest.slug,
         guest.party_group || '',
+        guest.address || '',
+        isSent ? 'sent' : 'not sent',
         guest.email || '',
         guest.phone || '',
         guest.notes || ''
@@ -3808,7 +4257,16 @@
       // 1. Guest
       const tdGuest = document.createElement('td');
       tdGuest.dataset.value = guest.name;
-      tdGuest.append(el('div', 'guest-name', guest.name), el('div', 'guest-meta', `?guest=${guest.slug}`));
+      const nameWrap = el('div', 'guest-name');
+      nameWrap.appendChild(el('span', null, guest.name));
+      if (isGroup) {
+        nameWrap.appendChild(el('span', 'pill pill-lavender', getPartyBadgeLabel(members)));
+      }
+      tdGuest.appendChild(nameWrap);
+      if (isGroup) {
+        tdGuest.appendChild(el('div', 'guest-meta', members.join(' · ')));
+      }
+      tdGuest.appendChild(el('div', 'guest-meta', `?guest=${guest.slug}`));
 
       // 2. Group
       const tdGroup = document.createElement('td');
@@ -3821,7 +4279,24 @@
 
       const rowSwitches = [];
 
-      // 3. Wedding switches
+      // 3. Invite Status (Sent / Not Sent)
+      const tdSent = document.createElement('td');
+      tdSent.dataset.value = isSent ? '1' : '0';
+      const sentStack = el('div', 'switch-stack');
+      sentStack.appendChild(el('span', isSent ? 'pill pill-yes' : 'pill pill-pending', isSent ? '✉ Sent' : 'Not Sent'));
+      const sentCtrl = createSwitchControl({
+        checked: isSent,
+        disabled: false,
+        labelText: isSent ? 'Marked sent' : 'Mark sent',
+        ariaLabel: `Mark invite as sent for ${guest.name}`,
+        onChange: (checked, inputEl) =>
+          handleInlineGuestToggle(guest, { invite_sent: checked }, inputEl, rowSwitches)
+      });
+      rowSwitches.push(sentCtrl.input);
+      sentStack.appendChild(sentCtrl.label);
+      tdSent.appendChild(sentStack);
+
+      // 4. Wedding switches
       const tdWedding = document.createElement('td');
       const wRank = guest.wedding_invited ? (guest.wedding_plus_one ? 2 : 1) : 0;
       tdWedding.dataset.value = String(wRank);
@@ -3853,7 +4328,7 @@
       wStack.append(wInvCtrl.label, wPlusCtrl.label);
       tdWedding.appendChild(wStack);
 
-      // 4. Bach Weekend switches
+      // 5. Bach Weekend switches
       const tdBach = document.createElement('td');
       const bRank = guest.bach_invited ? (guest.bach_plus_one ? 2 : 1) : 0;
       tdBach.dataset.value = String(bRank);
@@ -3866,7 +4341,7 @@
         onChange: (checked, inputEl) =>
           handleInlineGuestToggle(
             guest,
-            checked ? { bach_invited: true, bach_plus_one: true } : { bach_invited: false, bach_plus_one: false },
+            checked ? { bach_invited: true, bach_plus_one: !isGroup } : { bach_invited: false, bach_plus_one: false },
             inputEl,
             rowSwitches
           )
@@ -3885,19 +4360,20 @@
       bStack.append(bInvCtrl.label, bPlusCtrl.label);
       tdBach.appendChild(bStack);
 
-      // 5. Contact & Notes
+      // 6. Address & Contact
       const tdContact = el('td', 'contact-cell');
-      const contactParts = [guest.email, guest.phone, guest.notes].filter(Boolean);
+      const contactParts = [guest.address, guest.email, guest.phone, guest.notes].filter(Boolean);
       tdContact.dataset.value = contactParts.join(' ') || 'zzz';
       if (contactParts.length === 0) {
         tdContact.appendChild(makeDash());
       } else {
-        if (guest.email) tdContact.appendChild(el('div', null, guest.email));
+        if (guest.address) tdContact.appendChild(el('div', 'address-line', guest.address));
+        if (guest.email) tdContact.appendChild(el('div', 'guest-meta', guest.email));
         if (guest.phone) tdContact.appendChild(el('div', 'guest-meta', guest.phone));
         if (guest.notes) tdContact.appendChild(el('div', 'guest-meta', guest.notes));
       }
 
-      // 6. RSVPs
+      // 7. RSVPs
       const tdRsvps = document.createElement('td');
       const wScore = guest.wedding_invited ? (wRsvp ? (wRsvp.attending === 'yes' ? 3 : 1) : 2) : 0;
       const bScore = guest.bach_invited ? (bRsvp ? (bRsvp.attending === 'yes' ? 3 : 1) : 2) : 0;
@@ -3910,7 +4386,7 @@
       if (!wPill && !bPill) rsvpStack.appendChild(makeDash());
       tdRsvps.appendChild(rsvpStack);
 
-      // 7. Actions
+      // 8. Actions
       const tdActions = document.createElement('td');
       const actionsWrap = el('div', 'row-actions');
 
@@ -3943,7 +4419,7 @@
       actionsWrap.appendChild(delBtn);
 
       tdActions.appendChild(actionsWrap);
-      tr.append(tdGuest, tdGroup, tdWedding, tdBach, tdContact, tdRsvps, tdActions);
+      tr.append(tdGuest, tdGroup, tdSent, tdWedding, tdBach, tdContact, tdRsvps, tdActions);
       frag.appendChild(tr);
     }
 
@@ -3960,7 +4436,11 @@
 
     for (const tr of tbody.rows) {
       let match = !q || tr.dataset.search.includes(q);
-      if (match && pill === 'wedding') match = tr.dataset.wedding === 'true';
+      if (match && pill === 'group') match = tr.dataset.groupInvite === 'true';
+      else if (match && pill === 'not-sent') match = tr.dataset.inviteSent === 'false';
+      else if (match && pill === 'sent') match = tr.dataset.inviteSent === 'true';
+      else if (match && pill === 'missing-address') match = tr.dataset.hasAddress === 'false';
+      else if (match && pill === 'wedding') match = tr.dataset.wedding === 'true';
       else if (match && pill === 'wedding-plusone') match = tr.dataset.weddingPlusone === 'true';
       else if (match && pill === 'bach') match = tr.dataset.bach === 'true';
       else if (match && pill === 'both') match = tr.dataset.both === 'true';
@@ -3981,7 +4461,15 @@
       if (!r.notes || !r.notes.trim()) return false;
       if (pill !== 'all' && r.event !== pill) return false;
       if (!q) return true;
-      const hay = [r.name, r.email, r.plus_one_name, r.notes, r.event].join(' ').toLowerCase();
+      const hay = [
+        r.name,
+        ...getRsvpAttendingMembers(r),
+        ...getRsvpDeclinedMembers(r),
+        r.email,
+        r.plus_one_name,
+        r.notes,
+        r.event
+      ].join(' ').toLowerCase();
       return hay.includes(q);
     });
   }
@@ -4000,14 +4488,22 @@
       const head = el('div', 'note-card-head');
       const left = document.createElement('div');
       left.appendChild(el('div', 'guest-name', r.name));
-      const partyText = r.attending === 'yes'
-        ? (r.plus_one ? `Party of 2 (${r.plus_one_name || '+1 TBD'})` : 'Party of 1')
-        : 'Declined';
+      const partySize = getRsvpPartySize(r);
+      let partyText = 'Declined';
+      if (r.attending === 'yes') {
+        if (isPartyRsvp(r)) {
+          const attNames = getRsvpAttendingMembers(r);
+          const extra = r.plus_one ? ` + ${r.plus_one_name || '+1 TBD'}` : '';
+          partyText = `Party of ${partySize} (${attNames.join(', ')}${extra})`;
+        } else {
+          partyText = r.plus_one ? `Party of 2 (${r.plus_one_name || '+1 TBD'})` : 'Party of 1';
+        }
+      }
       left.appendChild(el('div', 'guest-meta', `${partyText}${r.email ? ` · ${r.email}` : ''}`));
 
       const badges = el('div', 'guest-chips');
       badges.appendChild(el('span', r.event === 'bach' ? 'pill pill-lavender' : 'pill pill-neutral', r.event === 'bach' ? 'Bach Weekend' : 'Wedding'));
-      badges.appendChild(createStatusBadge(r.attending === 'yes' ? 'attending' : 'declined'));
+      badges.appendChild(createRsvpStatusBadge(r.attending === 'yes' ? 'attending' : 'declined', r));
       head.append(left, badges);
 
       const body = el('div', 'note-card-body', r.notes);
@@ -4036,13 +4532,24 @@
     for (const r of state.rsvps) {
       const tr = document.createElement('tr');
       const status = r.attending === 'yes' ? 'attending' : 'declined';
-      const partySize = status === 'attending' ? (1 + (r.plus_one ? 1 : 0)) : 0;
+      const partySize = getRsvpPartySize(r);
       const detail = r.event === 'bach'
         ? (status === 'attending' ? getScheduleLabel(r) : '—')
-        : (r.solo_ack ? 'Solo invite ack' : '—');
+        : (r.solo_ack ? (isPartyRsvp(r) ? 'No extra +1 ack' : 'Solo invite ack') : '—');
 
       tr.dataset.event = r.event;
-      tr.dataset.search = [r.event, r.name, r.guest_slug, r.email, r.plus_one_name, detail, r.notes, r.source].join(' ').toLowerCase();
+      tr.dataset.search = [
+        r.event,
+        r.name,
+        ...getRsvpAttendingMembers(r),
+        ...getRsvpDeclinedMembers(r),
+        r.guest_slug,
+        r.email,
+        r.plus_one_name,
+        detail,
+        r.notes,
+        r.source
+      ].join(' ').toLowerCase();
 
       const tdEvent = document.createElement('td');
       tdEvent.dataset.value = r.event;
@@ -4054,15 +4561,16 @@
 
       const tdStatus = document.createElement('td');
       tdStatus.dataset.value = String(getStatusSortRank(status));
-      tdStatus.appendChild(createStatusBadge(status));
+      tdStatus.appendChild(createRsvpStatusBadge(status, r));
 
       const tdParty = el('td', 'party-cell');
       tdParty.dataset.value = String(partySize);
       if (status === 'attending') {
         tdParty.appendChild(el('strong', null, String(partySize)));
-        if (r.plus_one) {
-          tdParty.appendChild(el('div', 'guest-meta', r.plus_one_name ? `+1: ${r.plus_one_name}` : '+1 TBD'));
-        }
+        appendPartyBreakdown(tdParty, r);
+      } else if (isPartyRsvp(r)) {
+        tdParty.appendChild(el('strong', null, '0'));
+        appendPartyBreakdown(tdParty, r);
       } else {
         tdParty.appendChild(makeDash());
       }
@@ -4217,14 +4725,20 @@
       const roster = buildRoster('wedding');
       downloadCsv(
         `wedding-rsvps-${dateStamp}.csv`,
-        ['Guest Name', 'Slug', 'Invited', 'Plus-One Eligible', 'Status', 'Party Size', 'Bringing +1', '+1 Name', 'Solo Ack', 'Email', 'Dietary & Notes', 'Source', 'Updated At', 'Invite Link'],
+        ['Guest Name', 'Invite Type', 'Party Members', 'Slug', 'Invited', 'Invite Sent', 'Address', 'Plus-One Eligible', 'Status', 'Party Size', 'Attending Members', 'Declined Members', 'Bringing +1', '+1 Name', 'Solo Ack', 'Email', 'Dietary & Notes', 'Source', 'Updated At', 'Invite Link'],
         roster.map((item) => [
           item.name,
+          item.members.length >= 2 ? (item.members.length === 2 ? 'Couple' : 'Group') : 'Single',
+          item.members.join('; '),
           item.slug,
           item.invited ? 'Yes' : 'Unlisted',
+          item.guest?.invite_sent ? 'Yes' : 'No',
+          item.guest?.address || '',
           item.plusOneEligible ? 'Yes' : 'No',
           item.status,
           item.partySize,
+          getRsvpAttendingMembers(item.rsvp).join('; '),
+          getRsvpDeclinedMembers(item.rsvp).join('; '),
           item.rsvp?.plus_one ? 'Yes' : 'No',
           item.rsvp?.plus_one_name || '',
           item.rsvp?.solo_ack ? 'Yes' : 'No',
@@ -4241,10 +4755,14 @@
         `bach-weekend-rsvps-${dateStamp}.csv`,
         [
           'Guest Name',
+          'Invite Type',
+          'Party Members',
           'Slug',
           'Invited',
           'Status',
           'Party Size',
+          'Attending Members',
+          'Declined Members',
           'Bringing +1',
           '+1 Name',
           'Events Summary',
@@ -4269,10 +4787,14 @@
           const stopSet = new Set(stops);
           return [
             item.name,
+            item.members.length >= 2 ? (item.members.length === 2 ? 'Couple' : 'Group') : 'Single',
+            item.members.join('; '),
             item.slug,
             item.invited ? 'Yes' : 'Unlisted',
             item.status,
             item.partySize,
+            getRsvpAttendingMembers(item.rsvp).join('; '),
+            getRsvpDeclinedMembers(item.rsvp).join('; '),
             item.rsvp?.plus_one ? 'Yes' : 'No',
             item.rsvp?.plus_one_name || '',
             getScheduleLabel(item.rsvp),
@@ -4294,13 +4816,16 @@
     } else {
       downloadCsv(
         `all-rsvp-activity-${dateStamp}.csv`,
-        ['ID', 'Event', 'Guest Name', 'Slug', 'Attending', 'Plus-One', '+1 Name', 'Solo Ack', 'Schedule', 'Email', 'Dietary & Notes', 'Source', 'Submitted At', 'Updated At'],
+        ['ID', 'Event', 'Guest Name', 'Slug', 'Attending', 'Party Size', 'Attending Members', 'Declined Members', 'Plus-One', '+1 Name', 'Solo Ack', 'Schedule', 'Email', 'Dietary & Notes', 'Source', 'Submitted At', 'Updated At'],
         state.rsvps.map((r) => [
           r.id,
           r.event,
           r.name,
           r.guest_slug,
           r.attending,
+          getRsvpPartySize(r),
+          getRsvpAttendingMembers(r).join('; '),
+          getRsvpDeclinedMembers(r).join('; '),
           r.plus_one ? 'Yes' : 'No',
           r.plus_one_name || '',
           r.solo_ack ? 'Yes' : 'No',
@@ -4321,8 +4846,12 @@
       `guest-setup-${dateStamp}.csv`,
       [
         'Guest Name',
+        'Invite Type',
+        'Party Members',
         'Slug',
         'Group',
+        'Invite Sent',
+        'Address',
         'Email',
         'Phone',
         'Wedding Invited',
@@ -4333,20 +4862,27 @@
         'Wedding Link',
         'Bach Link'
       ],
-      state.guestList.map((g) => [
-        g.name,
-        g.slug,
-        g.party_group || '',
-        g.email || '',
-        g.phone || '',
-        g.wedding_invited ? 'Yes' : 'No',
-        g.wedding_invited && g.wedding_plus_one ? 'Yes' : 'No',
-        g.bach_invited ? 'Yes' : 'No',
-        g.bach_invited && g.bach_plus_one ? 'Yes' : 'No',
-        g.notes || '',
-        g.wedding_invited ? getInviteUrl('wedding', g.slug) : '',
-        g.bach_invited ? getInviteUrl('bach', g.slug) : ''
-      ])
+      state.guestList.map((g) => {
+        const members = getGuestMembers(g);
+        return [
+          g.name,
+          members.length >= 2 ? (members.length === 2 ? 'Couple' : 'Group') : 'Single',
+          members.join('; '),
+          g.slug,
+          g.party_group || '',
+          g.invite_sent ? 'Yes' : 'No',
+          g.address || '',
+          g.email || '',
+          g.phone || '',
+          g.wedding_invited ? 'Yes' : 'No',
+          g.wedding_invited && g.wedding_plus_one ? 'Yes' : 'No',
+          g.bach_invited ? 'Yes' : 'No',
+          g.bach_invited && g.bach_plus_one ? 'Yes' : 'No',
+          g.notes || '',
+          g.wedding_invited ? getInviteUrl('wedding', g.slug) : '',
+          g.bach_invited ? getInviteUrl('bach', g.slug) : ''
+        ];
+      })
     );
   }
 
@@ -4355,12 +4891,14 @@
     const records = getFilteredNotesRecords();
     downloadCsv(
       `dietary-and-notes-${dateStamp}.csv`,
-      ['Event', 'Guest Name', 'Status', 'Party Size', '+1 Name', 'Email', 'Dietary & Notes', 'Updated At'],
+      ['Event', 'Guest Name', 'Status', 'Party Size', 'Attending Members', 'Declined Members', '+1 Name', 'Email', 'Dietary & Notes', 'Updated At'],
       records.map((r) => [
         r.event === 'bach' ? 'Bach Weekend' : 'Wedding',
         r.name,
         r.attending,
-        r.attending === 'yes' ? (1 + (r.plus_one ? 1 : 0)) : 0,
+        getRsvpPartySize(r),
+        getRsvpAttendingMembers(r).join('; '),
+        getRsvpDeclinedMembers(r).join('; '),
         r.plus_one_name || '',
         r.email || '',
         r.notes,
@@ -4491,17 +5029,112 @@
     for (const [slug, info] of entries) {
       const opt = document.createElement('option');
       opt.value = slug;
+      const partyTag = info.members?.length >= 2 ? ` [${info.members.length}]` : '';
       const suffix = existingSet.has(slug) ? ' (Responded)' : ' (Pending)';
-      opt.textContent = `${info.name}${suffix}`;
+      opt.textContent = `${info.name}${partyTag}${suffix}`;
       modalPreset.appendChild(opt);
     }
 
     modalPreset.value = invitedMap[currentSlug] ? currentSlug : '';
   }
 
+  function getModalPartyResults() {
+    const checkboxes = [...modalPartyList.querySelectorAll('.modal-party-checkbox')];
+    const attendingMembers = [];
+    const declinedMembers = [];
+    for (const cb of checkboxes) {
+      if (cb.checked) attendingMembers.push(cb.value);
+      else declinedMembers.push(cb.value);
+    }
+    return { attendingMembers, declinedMembers, total: checkboxes.length };
+  }
+
+  function syncModalPartyUi() {
+    if (state.modalPartyMembers.length < 2) return;
+    const checkboxes = [...modalPartyList.querySelectorAll('.modal-party-checkbox')];
+    for (const cb of checkboxes) {
+      const row = cb.closest('.modal-party-item');
+      row?.classList.toggle('is-checked', cb.checked);
+      const pill = row?.querySelector('.modal-party-pill');
+      if (pill) {
+        pill.className = `pill modal-party-pill ${cb.checked ? 'pill-yes' : 'pill-no'}`;
+        pill.textContent = cb.checked ? '✓ Attending' : '✕ Declined';
+      }
+    }
+    const { attendingMembers, total } = getModalPartyResults();
+    if (attendingMembers.length === total) {
+      modalPartySummary.textContent = total === 2 ? 'Both attending (2 of 2)' : `All ${total} attending`;
+    } else if (attendingMembers.length === 0) {
+      modalPartySummary.textContent = total === 2 ? 'Neither attending (0 of 2)' : `None attending (0 of ${total})`;
+    } else {
+      modalPartySummary.textContent = `${attendingMembers.length} of ${total} attending`;
+    }
+    modalAttending.value = attendingMembers.length > 0 ? 'yes' : 'no';
+    syncModalFieldsVisibility();
+  }
+
+  function buildModalPartyCheckboxes(members, attendingList = null) {
+    const cleanMembers = Array.isArray(members) ? members.filter(Boolean) : [];
+    state.modalPartyMembers = cleanMembers;
+
+    if (cleanMembers.length < 2) {
+      modalPartySection.hidden = true;
+      modalPartyList.replaceChildren();
+      modalAttendingWrap.hidden = false;
+      modalAttending.required = true;
+      syncModalFieldsVisibility();
+      return;
+    }
+
+    modalPartySection.hidden = false;
+    modalAttendingWrap.hidden = true;
+    modalAttending.required = false;
+
+    const attendingSet = Array.isArray(attendingList)
+      ? new Set(attendingList.map((m) => m.toLowerCase()))
+      : null;
+
+    const frag = document.createDocumentFragment();
+    cleanMembers.forEach((memberName, idx) => {
+      const label = document.createElement('label');
+      label.className = 'modal-party-item';
+      label.htmlFor = `modal-party-member-${idx}`;
+
+      const left = el('span', 'modal-party-item-left');
+      const cb = document.createElement('input');
+      cb.type = 'checkbox';
+      cb.id = `modal-party-member-${idx}`;
+      cb.className = 'modal-party-checkbox';
+      cb.value = memberName;
+      cb.checked = attendingSet ? attendingSet.has(memberName.toLowerCase()) : true;
+      cb.addEventListener('change', syncModalPartyUi);
+
+      left.append(cb, el('span', null, memberName));
+      const statusPill = el('span', 'pill modal-party-pill pill-yes', '✓ Attending');
+      label.append(left, statusPill);
+      frag.appendChild(label);
+    });
+
+    modalPartyList.replaceChildren(frag);
+    syncModalPartyUi();
+  }
+
+  modalPartyAllYes.addEventListener('click', () => {
+    for (const cb of modalPartyList.querySelectorAll('.modal-party-checkbox')) cb.checked = true;
+    syncModalPartyUi();
+  });
+
+  modalPartyAllNo.addEventListener('click', () => {
+    for (const cb of modalPartyList.querySelectorAll('.modal-party-checkbox')) cb.checked = false;
+    syncModalPartyUi();
+  });
+
   function syncModalFieldsVisibility() {
     const eventType = modalEvent.value;
-    const attending = modalAttending.value === 'yes';
+    const isParty = state.modalPartyMembers.length >= 2;
+    const attending = isParty
+      ? getModalPartyResults().attendingMembers.length > 0
+      : modalAttending.value === 'yes';
     const hasPlusOne = attending && modalPlusOne.value === 'yes';
     const presetSlug = modalPreset.value;
     const invitedInfo = presetSlug ? state.guests[eventType]?.[presetSlug] : null;
@@ -4514,9 +5147,15 @@
     modalBachSchedule.hidden = !(eventType === 'bach' && attending);
 
     if (invitedInfo) {
-      modalPlusOneHint.textContent = invitedInfo.plusOne
-        ? 'Invite list allows a +1 for this guest.'
-        : 'Invite list marks this guest as solo (no +1).';
+      if (invitedInfo.members?.length >= 2) {
+        modalPlusOneHint.textContent = invitedInfo.plusOne
+          ? 'This couple/group invite also allows an additional +1.'
+          : 'This couple/group invite covers only the named members above.';
+      } else {
+        modalPlusOneHint.textContent = invitedInfo.plusOne
+          ? 'Invite list allows a +1 for this guest.'
+          : 'Invite list marks this guest as solo (no +1).';
+      }
     } else {
       modalPlusOneHint.textContent = '';
     }
@@ -4524,6 +5163,7 @@
 
   modalEvent.addEventListener('change', () => {
     populatePresetSelect(modalEvent.value, '');
+    buildModalPartyCheckboxes([]);
     if (state.modalMode === 'add' && modalEvent.value === 'bach') {
       setModalSelectedStops(QUEST_STOPS.map((s) => s.index));
     }
@@ -4540,6 +5180,9 @@
         modalEmail.value = info.guest.email;
       }
       state.modalSlugEdited = true;
+      buildModalPartyCheckboxes(info.members || [], null);
+    } else {
+      buildModalPartyCheckboxes([]);
     }
     syncModalFieldsVisibility();
   });
@@ -4567,6 +5210,7 @@
     rsvpModalError.hidden = true;
 
     const guestRecord = slug ? state.guestList.find((g) => g.slug === slug) : null;
+    const members = getGuestMembers(guestRecord);
 
     modalId.value = '';
     modalEvent.value = defaultEvent;
@@ -4581,7 +5225,7 @@
     setModalSelectedStops(QUEST_STOPS.map((s) => s.index));
     modalNotes.value = '';
 
-    syncModalFieldsVisibility();
+    buildModalPartyCheckboxes(members, null);
     rsvpModal.showModal();
   }
 
@@ -4593,6 +5237,22 @@
     rsvpModalTitle.textContent = `Edit RSVP — ${rsvp.name}`;
     modalSubmitBtn.textContent = 'Update RSVP';
     rsvpModalError.hidden = true;
+
+    const guestRecord = state.guestList.find((g) => g.slug === rsvp.guest_slug);
+    const mergedMembers = [];
+    const seen = new Set();
+    const pushUnique = (list) => {
+      for (const m of list) {
+        const key = m.toLowerCase();
+        if (!seen.has(key)) {
+          seen.add(key);
+          mergedMembers.push(m);
+        }
+      }
+    };
+    pushUnique(getGuestMembers(guestRecord));
+    pushUnique(getRsvpAttendingMembers(rsvp));
+    pushUnique(getRsvpDeclinedMembers(rsvp));
 
     modalId.value = String(rsvp.id);
     modalEvent.value = rsvp.event;
@@ -4610,7 +5270,15 @@
     setModalSelectedStops(editStops);
     modalNotes.value = rsvp.notes || '';
 
-    syncModalFieldsVisibility();
+    if (mergedMembers.length >= 2) {
+      const attendingList = isPartyRsvp(rsvp)
+        ? getRsvpAttendingMembers(rsvp)
+        : (rsvp.attending === 'yes' ? mergedMembers : []);
+      buildModalPartyCheckboxes(mergedMembers, attendingList);
+    } else {
+      buildModalPartyCheckboxes([]);
+    }
+
     rsvpModal.showModal();
   }
 
@@ -4651,6 +5319,8 @@
       plus_one: payload.attending === 'yes' && payload.plusOne === 'yes',
       plus_one_name: payload.attending === 'yes' && payload.plusOne === 'yes' ? payload.plusOneName : '',
       solo_ack: payload.event === 'wedding' && payload.attending === 'yes' && payload.plusOne !== 'yes' && Boolean(payload.soloAck),
+      attending_members: Array.isArray(payload.attendingMembers) ? payload.attendingMembers : null,
+      declined_members: Array.isArray(payload.declinedMembers) ? payload.declinedMembers : null,
       arrive_idx: aIdx,
       depart_idx: dIdx,
       selected_stops: selectedStops,
@@ -4681,7 +5351,18 @@
     rsvpModalError.hidden = true;
 
     const eventType = modalEvent.value;
-    const attending = modalAttending.value;
+    const isParty = state.modalPartyMembers.length >= 2;
+    let attending = modalAttending.value;
+    let attendingMembers = null;
+    let declinedMembers = null;
+
+    if (isParty) {
+      const results = getModalPartyResults();
+      attendingMembers = results.attendingMembers;
+      declinedMembers = results.declinedMembers;
+      attending = attendingMembers.length > 0 ? 'yes' : 'no';
+    }
+
     const plusOne = attending === 'yes' ? modalPlusOne.value : 'no';
     const selectedStops = eventType === 'bach' && attending === 'yes' ? getModalSelectedStops() : null;
 
@@ -4709,6 +5390,10 @@
       notes: modalNotes.value.trim(),
       source: 'admin'
     };
+    if (isParty) {
+      payload.attendingMembers = attendingMembers;
+      payload.declinedMembers = declinedMembers;
+    }
 
     modalSubmitBtn.disabled = true;
     modalSubmitBtn.textContent = 'Saving...';
@@ -4924,6 +5609,139 @@
   const guestFormValidation = initAccessibleValidation(guestModalForm);
 
   // ---- ADD / EDIT GUEST MODAL ----
+  function getGuestModalMemberInputs() {
+    return [...guestMembersList.querySelectorAll('.party-member-input')];
+  }
+
+  function getGuestModalMembers() {
+    return getGuestModalMemberInputs()
+      .map((input) => input.value.trim())
+      .filter(Boolean);
+  }
+
+  function syncPartyMemberRowMeta() {
+    const rows = [...guestMembersList.querySelectorAll('.party-member-input-row')];
+    rows.forEach((row, idx) => {
+      const numEl = row.querySelector('.party-member-num');
+      if (numEl) numEl.textContent = `${idx + 1}.`;
+      const input = row.querySelector('.party-member-input');
+      if (input) {
+        input.placeholder = idx === 0
+          ? 'First person (e.g. Jeff Giammalva)'
+          : idx === 1
+            ? 'Second person (e.g. Lisa Giammalva)'
+            : `Person ${idx + 1} full name`;
+        input.setAttribute('aria-label', `Person ${idx + 1} full name`);
+      }
+      const rmBtn = row.querySelector('.party-member-remove');
+      if (rmBtn) {
+        rmBtn.disabled = rows.length <= 2;
+      }
+    });
+  }
+
+  function syncDisplayNameFromMembers() {
+    if (state.guestModalType !== 'party') return;
+    const members = getGuestModalMembers();
+    if (!state.guestModalNameEdited) {
+      const suggested = formatPartyDisplayName(members);
+      guestModalName.value = suggested;
+      if (state.guestModalMode === 'add' && !state.guestModalSlugEdited) {
+        guestModalSlug.value = slugify(suggested);
+      }
+    }
+    renderGuestLinkPreview();
+  }
+
+  function createPartyMemberRow(value = '') {
+    const row = el('div', 'party-member-input-row');
+    const num = el('span', 'party-member-num', '1.');
+
+    const input = document.createElement('input');
+    input.type = 'text';
+    input.className = 'party-member-input';
+    input.maxLength = 120;
+    input.value = value;
+    input.addEventListener('input', syncDisplayNameFromMembers);
+
+    const rmBtn = el('button', 'btn btn-sm btn-danger party-member-remove', '×');
+    rmBtn.type = 'button';
+    rmBtn.title = 'Remove person';
+    rmBtn.setAttribute('aria-label', 'Remove person');
+    rmBtn.addEventListener('click', () => {
+      if (guestMembersList.children.length <= 2) return;
+      row.remove();
+      syncPartyMemberRowMeta();
+      syncDisplayNameFromMembers();
+    });
+
+    row.append(num, input, rmBtn);
+    return row;
+  }
+
+  function renderPartyMemberRows(initialValues = ['', '']) {
+    const values = Array.isArray(initialValues) ? [...initialValues] : [];
+    while (values.length < 2) values.push('');
+    const frag = document.createDocumentFragment();
+    for (const val of values) {
+      frag.appendChild(createPartyMemberRow(val));
+    }
+    guestMembersList.replaceChildren(frag);
+    syncPartyMemberRowMeta();
+  }
+
+  btnAddPartyMember.addEventListener('click', () => {
+    if (guestMembersList.children.length >= 20) {
+      showToast('A group invitation can include at most 20 people.', 'error');
+      return;
+    }
+    const row = createPartyMemberRow('');
+    guestMembersList.appendChild(row);
+    syncPartyMemberRowMeta();
+    row.querySelector('.party-member-input')?.focus();
+  });
+
+  function setGuestModalType(type, initialMembers = null) {
+    const isParty = type === 'party';
+    state.guestModalType = isParty ? 'party' : 'single';
+    guestTypeSingleBtn.setAttribute('aria-pressed', String(!isParty));
+    guestTypePartyBtn.setAttribute('aria-pressed', String(isParty));
+    guestMembersSection.hidden = !isParty;
+
+    guestModalNameLabel.textContent = isParty ? 'Party Display Name' : 'Full Name';
+    guestModalName.placeholder = isParty ? 'e.g. Jeff & Lisa Giammalva' : "Guest's full name";
+    guestModalSlug.placeholder = isParty ? 'e.g. jeff-lisa-giammalva' : 'e.g. tori-watson';
+
+    if (isParty) {
+      if (Array.isArray(initialMembers)) {
+        renderPartyMemberRows(initialMembers);
+      } else if (guestMembersList.children.length < 2) {
+        const seedFirst = guestModalName.value.trim();
+        renderPartyMemberRows([seedFirst, '']);
+        if (seedFirst && state.guestModalMode === 'edit') {
+          state.guestModalNameEdited = false;
+        }
+      }
+      if (state.guestModalMode === 'add') {
+        guestModalWeddingPlusOne.checked = false;
+        if (guestModalBach.checked) guestModalBachPlusOne.checked = false;
+      }
+      syncDisplayNameFromMembers();
+    } else if (!guestModalName.value.trim()) {
+      const firstMember = getGuestModalMembers()[0] || '';
+      if (firstMember) guestModalName.value = firstMember;
+    }
+
+    renderGuestLinkPreview();
+  }
+
+  guestTypeSingleBtn.addEventListener('click', () => setGuestModalType('single'));
+  guestTypePartyBtn.addEventListener('click', () => {
+    setGuestModalType('party');
+    const emptyInput = getGuestModalMemberInputs().find((inp) => !inp.value.trim());
+    (emptyInput || getGuestModalMemberInputs()[0])?.focus();
+  });
+
   function renderGuestLinkPreview() {
     const rawSlug = guestModalSlug.value.trim().toLowerCase() || slugify(guestModalName.value);
     const items = [];
@@ -4942,6 +5760,19 @@
     }
 
     const frag = document.createDocumentFragment();
+    if (state.guestModalType === 'party') {
+      const count = getGuestModalMembers().length;
+      frag.appendChild(
+        el(
+          'span',
+          'field-hint',
+          count >= 2
+            ? `One shared invite link for all ${count} people on this invitation:`
+            : 'One shared invite link will cover everyone listed above:'
+        )
+      );
+    }
+
     for (const item of items) {
       const row = el('div', 'guest-link-preview-row');
       const urlText = rawSlug ? getInviteUrl(item.eventType, rawSlug) : '';
@@ -4988,10 +5819,13 @@
     guestModalBachPlusOne.disabled = !bInvited;
     guestModalBachPlusLabel.classList.toggle('is-disabled', !bInvited);
 
+    guestModalInviteSentText.textContent = guestModalInviteSent.checked ? '✉ Invite Sent' : 'Invite Not Sent Yet';
+
     renderGuestLinkPreview();
   }
 
   guestModalName.addEventListener('input', () => {
+    state.guestModalNameEdited = Boolean(guestModalName.value.trim());
     if (state.guestModalMode === 'add' && !state.guestModalSlugEdited) {
       guestModalSlug.value = slugify(guestModalName.value);
     }
@@ -5003,9 +5837,10 @@
     renderGuestLinkPreview();
   });
 
+  guestModalInviteSent.addEventListener('change', syncGuestModalSwitches);
   guestModalWedding.addEventListener('change', syncGuestModalSwitches);
   guestModalBach.addEventListener('change', () => {
-    if (guestModalBach.checked) {
+    if (guestModalBach.checked && state.guestModalType !== 'party') {
       guestModalBachPlusOne.checked = true;
     }
     syncGuestModalSwitches();
@@ -5015,12 +5850,16 @@
     guestModalForm.reset();
     guestFormValidation.reset();
 
+    const prefillMembers = Array.isArray(prefill.members) && prefill.members.length >= 2 ? prefill.members : [];
+    const initialType = prefillMembers.length >= 2 ? 'party' : 'single';
+
     state.guestModalMode = 'add';
     state.guestModalTargetId = null;
+    state.guestModalNameEdited = Boolean(prefill.name);
     state.guestModalSlugEdited = Boolean(prefill.slug);
 
-    guestModalTitle.textContent = prefill.name ? `Add Guest — ${prefill.name}` : 'Add Guest';
-    guestModalSubmit.textContent = 'Save Guest';
+    guestModalTitle.textContent = prefill.name ? `Add Guest — ${prefill.name}` : 'Add Guest or Couple / Group';
+    guestModalSubmit.textContent = 'Save Invite';
     guestModalError.hidden = true;
     guestSlugEditNote.hidden = true;
 
@@ -5030,12 +5869,18 @@
     guestModalSlug.value = prefill.slug || (prefill.name ? slugify(prefill.name) : '');
     guestModalEmail.value = prefill.email || '';
     guestModalPhone.value = prefill.phone || '';
+    guestModalAddress.value = prefill.address || '';
+    guestModalInviteSent.checked = Boolean(prefill.invite_sent);
     guestModalWedding.checked = prefill.wedding_invited !== undefined ? Boolean(prefill.wedding_invited) : true;
     guestModalWeddingPlusOne.checked = Boolean(prefill.wedding_plus_one);
     guestModalBach.checked = Boolean(prefill.bach_invited);
-    guestModalBachPlusOne.checked = prefill.bach_invited ? (prefill.bach_plus_one !== undefined ? Boolean(prefill.bach_plus_one) : true) : false;
+    guestModalBachPlusOne.checked = prefill.bach_invited
+      ? (prefill.bach_plus_one !== undefined ? Boolean(prefill.bach_plus_one) : initialType !== 'party')
+      : false;
     guestModalNotes.value = prefill.notes || '';
 
+    guestMembersList.replaceChildren();
+    setGuestModalType(initialType, prefillMembers.length >= 2 ? prefillMembers : null);
     syncGuestModalSwitches();
     guestModal.showModal();
   }
@@ -5044,12 +5889,16 @@
     guestModalForm.reset();
     guestFormValidation.reset();
 
+    const members = getGuestMembers(guest);
+    const initialType = members.length >= 2 ? 'party' : 'single';
+
     state.guestModalMode = 'edit';
     state.guestModalTargetId = guest.id;
+    state.guestModalNameEdited = true;
     state.guestModalSlugEdited = true;
 
-    guestModalTitle.textContent = `Edit Guest — ${guest.name}`;
-    guestModalSubmit.textContent = 'Update Guest';
+    guestModalTitle.textContent = `Edit Invite — ${guest.name}`;
+    guestModalSubmit.textContent = 'Update Invite';
     guestModalError.hidden = true;
     guestSlugEditNote.hidden = false;
 
@@ -5059,12 +5908,16 @@
     guestModalSlug.value = guest.slug || '';
     guestModalEmail.value = guest.email || '';
     guestModalPhone.value = guest.phone || '';
+    guestModalAddress.value = guest.address || '';
+    guestModalInviteSent.checked = Boolean(guest.invite_sent);
     guestModalWedding.checked = Boolean(guest.wedding_invited);
     guestModalWeddingPlusOne.checked = Boolean(guest.wedding_invited && guest.wedding_plus_one);
     guestModalBach.checked = Boolean(guest.bach_invited);
     guestModalBachPlusOne.checked = Boolean(guest.bach_invited && guest.bach_plus_one);
     guestModalNotes.value = guest.notes || '';
 
+    guestMembersList.replaceChildren();
+    setGuestModalType(initialType, members.length >= 2 ? members : null);
     syncGuestModalSwitches();
     guestModal.showModal();
   }
@@ -5116,22 +5969,51 @@
     rebuildEventGuestMaps();
   }
 
+  function showGuestModalError(message) {
+    guestModalError.textContent = message;
+    guestModalError.hidden = false;
+    guestModalError.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
   guestModalForm.addEventListener('submit', async (event) => {
     event.preventDefault();
     guestModalError.hidden = true;
 
     if (!state.dbConfigured && !state.previewMode) {
-      guestModalError.textContent = 'Connect Neon Postgres or click "Preview with Sample Data" before modifying guests.';
-      guestModalError.hidden = false;
+      showGuestModalError('Connect Neon Postgres or click "Preview with Sample Data" before modifying guests.');
       return;
     }
 
+    let members = [];
+    if (state.guestModalType === 'party') {
+      members = getGuestModalMembers();
+      if (members.length < 2) {
+        showGuestModalError('Please enter at least 2 people for a couple or group invitation.');
+        const emptyInput = getGuestModalMemberInputs().find((inp) => !inp.value.trim());
+        (emptyInput || getGuestModalMemberInputs()[0])?.focus();
+        return;
+      }
+      const seen = new Set();
+      for (const m of members) {
+        const key = m.toLowerCase();
+        if (seen.has(key)) {
+          showGuestModalError(`Duplicate person name "${m}". Please make each name in the party unique.`);
+          return;
+        }
+        seen.add(key);
+      }
+    }
+
+    const displayName = guestModalName.value.trim() || (members.length >= 2 ? formatPartyDisplayName(members) : '');
     const payload = {
-      name: guestModalName.value.trim(),
-      slug: guestModalSlug.value.trim().toLowerCase() || slugify(guestModalName.value),
+      name: displayName,
+      members,
+      slug: guestModalSlug.value.trim().toLowerCase() || slugify(displayName),
       party_group: guestModalGroup.value.trim(),
       email: guestModalEmail.value.trim(),
       phone: guestModalPhone.value.trim(),
+      address: guestModalAddress.value.trim(),
+      invite_sent: guestModalInviteSent.checked,
       wedding_invited: guestModalWedding.checked,
       wedding_plus_one: guestModalWedding.checked && guestModalWeddingPlusOne.checked,
       bach_invited: guestModalBach.checked,
@@ -5162,13 +6044,12 @@
       const savedName = payload.name;
       guestModal.close('saved');
       renderAll();
-      showToast(`Saved guest setup for ${savedName}.`, 'success');
+      showToast(`Saved invite setup for ${savedName}.`, 'success');
     } catch (err) {
-      guestModalError.textContent = err.message || 'Unable to save guest setup.';
-      guestModalError.hidden = false;
+      showGuestModalError(err.message || 'Unable to save guest setup.');
     } finally {
       guestModalSubmit.disabled = false;
-      guestModalSubmit.textContent = state.guestModalMode === 'edit' ? 'Update Guest' : 'Save Guest';
+      guestModalSubmit.textContent = state.guestModalMode === 'edit' ? 'Update Invite' : 'Save Invite';
     }
   });
 

@@ -8,6 +8,8 @@ CREATE TABLE IF NOT EXISTS rsvps (
   plus_one BOOLEAN NOT NULL DEFAULT FALSE,
   plus_one_name TEXT NOT NULL DEFAULT '',
   solo_ack BOOLEAN NOT NULL DEFAULT FALSE,
+  attending_members TEXT[],
+  declined_members TEXT[],
   arrive_idx SMALLINT,
   depart_idx SMALLINT,
   selected_stops SMALLINT[],
@@ -25,8 +27,11 @@ CREATE TABLE IF NOT EXISTS guests (
   id SERIAL PRIMARY KEY,
   slug TEXT NOT NULL UNIQUE,
   name TEXT NOT NULL,
+  members TEXT[] NOT NULL DEFAULT '{}',
   email TEXT NOT NULL DEFAULT '',
   phone TEXT NOT NULL DEFAULT '',
+  address TEXT NOT NULL DEFAULT '',
+  invite_sent BOOLEAN NOT NULL DEFAULT FALSE,
   party_group TEXT NOT NULL DEFAULT '',
   wedding_invited BOOLEAN NOT NULL DEFAULT TRUE,
   wedding_plus_one BOOLEAN NOT NULL DEFAULT FALSE,
@@ -44,3 +49,8 @@ CREATE TABLE IF NOT EXISTS app_meta (
 );
 
 ALTER TABLE rsvps ADD COLUMN IF NOT EXISTS selected_stops SMALLINT[];
+ALTER TABLE rsvps ADD COLUMN IF NOT EXISTS attending_members TEXT[];
+ALTER TABLE rsvps ADD COLUMN IF NOT EXISTS declined_members TEXT[];
+ALTER TABLE guests ADD COLUMN IF NOT EXISTS members TEXT[] NOT NULL DEFAULT '{}';
+ALTER TABLE guests ADD COLUMN IF NOT EXISTS address TEXT NOT NULL DEFAULT '';
+ALTER TABLE guests ADD COLUMN IF NOT EXISTS invite_sent BOOLEAN NOT NULL DEFAULT FALSE;
