@@ -1258,6 +1258,7 @@ test('Default Guests GET returns 503 DB_NOT_CONFIGURED when DATABASE_URL is miss
 
 test('formatPartyDisplayName formats couples and groups with shared or distinct surnames', () => {
   assert.equal(formatPartyDisplayName(['Jeff Giammalva', 'Lisa Giammalva']), 'Jeff & Lisa Giammalva');
+  assert.equal(formatPartyDisplayName(['Olivia El Bard', 'Sam El Bard']), 'Olivia & Sam El Bard');
   assert.equal(
     formatPartyDisplayName(['Jeff Giammalva', 'Lisa Giammalva', 'Jessica Giammalva']),
     'Jeff, Lisa & Jessica Giammalva'
@@ -1533,3 +1534,105 @@ test('Guests and RSVPs APIs support end-to-end couple/group invite creation, loo
   assert.deepEqual(bachRsvp.attending_members, ['Jeremy', 'Naty']);
   assert.deepEqual(bachRsvp.selected_stops, [2, 3, 4]);
 });
+
+test('Converting a single guest into a couple and deleting the separate partner guest works cleanly', async () => {
+  const sql = createInMemorySql([], [
+    {
+      id: 1,
+      slug: 'jeff-giammalva',
+      name: 'Jeff Giammalva',
+      members: [],
+      email: 'jeff@example.com',
+      phone: '',
+      address: '',
+      invite_sent: false,
+      party_group: 'Family',
+      wedding_invited: true,
+      wedding_plus_one: false,
+      bach_invited: false,
+      bach_plus_one: false,
+      notes: '',
+      created_at: '2026-01-01T00:00:00.000Z',
+      updated_at: '2026-01-01T00:00:00.000Z'
+    },
+    {
+      id: 2,
+      slug: 'lisa-giammalva',
+      name: 'Lisa Giammalva',
+      members: [],
+      email: 'lisa@example.com',
+      phone: '',
+      address: '',
+      invite_sent: false,
+      party_group: 'Family',
+      wedding_invited: true,
+      wedding_plus_one: false,
+      bach_invited: false,
+      bach_plus_one: false,
+      notes: '',
+      created_at: '2026-01-01T00:00:00.000Z',
+      updated_at: '2026-01-01T00:00:00.000Z'
+    }
+  ]);
+
+  const guestsApi = createGuestsHandlers({ getSql: () => sql, ensureSchema: async () => {} });
+
+  // 1. Convert Jeff into Jeff & Lisa couple
+  const putRes = await guestsApi.PUT(
+    new Request('http://localhost/api/guests', {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        id: 1,
+        slug: 'jeff-lisa-giammalva',
+        name: 'Jeff & Lisa Giammalva',
+        members: ['Jeff Giammalva', 'Lisa Giammalva'],
+        email: 'jeff@example.com',
+        party_group: 'Family',
+        wedding_invited: true,
+        wedding_plus_one: false,
+        bach_invited: false,
+        bach_plus_one: false
+      })
+    })
+  );
+  assert.equal(putRes.status, 200);
+  const updatedCouple = (await putRes.json()).guest;
+  assert.equal(updatedCouple.name, 'Jeff & Lisa Giammalva');
+  assert.deepEqual(updatedCouple.members, ['Jeff Giammalva', 'Lisa Giammalva']);
+
+  // 2. Delete the now-redundant separate Lisa guest record
+  const delRes = await guestsApi.DELETE(
+    new Request('http://localhost/api/guests?id=2&deleteRsvps=false', { method: 'DELETE' })
+  );
+  assert.equal(delRes.status, 200);
+  const delData = await delRes.json();
+  assert.equal(delData.deletedId, 2);
+  assert.equal(delData.deletedSlug, 'lisa-giammalva');
+
+  // 3. Only the combined couple remains on the guest list
+  const listRes = await guestsApi.GET(new Request('http://localhost/api/guests'));
+  const remaining = (await listRes.json()).guests;
+  assert.equal(remaining.length, 1);
+  assert.equal(remaining[0].slug, 'jeff-lisa-giammalva');
+  assert.deepEqual(remaining[0].members, ['Jeff Giammalva', 'Lisa Giammalva']);
+});
+
+test('admin.html includes Delete Guest controls across tabs, Edit Invite modal, and couple merge-delete helper', async () => {
+  const html = await fs.readFile(new URL('../public/admin.html', import.meta.url), 'utf8');
+
+  // Script parses with zero syntax errors
+  const scriptMatch = html.match(/<script>([\s\S]*)<\/script>/);
+  assert.ok(scriptMatch, 'admin.html should contain an inline script');
+  assert.doesNotThrow(() => new Function(scriptMatch[1]));
+
+  // Delete Guest controls exist in the Edit Invite modal and Wedding/Bach row actions
+  assert.equal(html.includes('id="guest-modal-delete"'), true);
+  assert.equal(html.includes('id="guest-merge-matches"'), true);
+  assert.equal(html.includes('id="guest-member-suggestions"'), true);
+  assert.equal(html.includes("'Delete Guest'"), true);
+  assert.equal(html.includes("'Delete RSVP'"), true);
+  assert.equal(html.includes('function findMatchingSeparateGuests('), true);
+  assert.equal(html.includes('function renderMergeMatches('), true);
+});
+

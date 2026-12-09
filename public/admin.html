@@ -1450,13 +1450,28 @@
 
   #guests-table th,
   #guests-table th > button,
-  #guests-table td {
-    padding-inline: 0.65rem;
+  #guests-table td,
+  #bach-table th,
+  #bach-table th > button,
+  #bach-table td {
+    padding-inline: 0.6rem;
   }
 
   #guests-table .row-actions {
     flex-wrap: wrap;
     max-width: 148px;
+  }
+
+  #wedding-table .row-actions {
+    flex-wrap: wrap;
+    min-width: 175px;
+    max-width: 245px;
+  }
+
+  #bach-table .row-actions {
+    flex-wrap: wrap;
+    min-width: 145px;
+    max-width: 180px;
   }
 
   .switch-inline {
@@ -1713,6 +1728,56 @@
     opacity: 0.85;
   }
 
+  .merge-matches-box {
+    background: rgba(242, 196, 206, 0.22);
+    border: 1px solid var(--blush-deep);
+    border-radius: 3px;
+    padding: 0.65rem 0.8rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    font-size: 0.82rem;
+    color: var(--ink);
+  }
+
+  .merge-matches-title {
+    font-family: 'Cinzel', serif;
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--rose-ink);
+  }
+
+  .merge-match-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    cursor: pointer;
+    line-height: 1.35;
+  }
+
+  .merge-match-item input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    margin-top: 0.12rem;
+    accent-color: #b43c54;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .merge-match-note {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--ink-muted);
+    margin-top: 0.1rem;
+  }
+
+  .merge-match-note--warn {
+    color: var(--rose-ink);
+    font-weight: 500;
+  }
+
   .modal-footer {
     display: flex;
     align-items: center;
@@ -1721,6 +1786,10 @@
     padding: 0.9rem 1.35rem;
     border-top: 1px solid var(--border-soft);
     background: var(--parchment-soft);
+  }
+
+  .modal-footer-delete {
+    margin-right: auto;
   }
 
   /* ---- TOAST NOTIFICATIONS (POPOVER="MANUAL") ---- */
@@ -2413,6 +2482,8 @@
           <button type="button" class="btn btn-sm" id="btn-add-party-member">+ Add Person</button>
         </div>
         <div class="party-members-list" id="guest-members-list"></div>
+        <datalist id="guest-member-suggestions"></datalist>
+        <div class="merge-matches-box" id="guest-merge-matches" hidden></div>
         <span class="field-hint">Everyone listed shares one invite link and can RSVP individually (one, the other, both/all, or none coming).</span>
       </div>
 
@@ -2543,6 +2614,7 @@
     </div>
 
     <div class="modal-footer">
+      <button type="button" class="btn btn-danger modal-footer-delete" id="guest-modal-delete" hidden>Delete Guest</button>
       <button type="button" class="btn" id="guest-modal-cancel">Cancel</button>
       <button type="submit" class="btn btn-primary" id="guest-modal-submit">Save Guest</button>
     </div>
@@ -2552,12 +2624,12 @@
 <!-- DELETE GUEST CONFIRMATION MODAL -->
 <dialog id="delete-guest-modal" closedby="any" aria-labelledby="delete-guest-modal-title">
   <div class="modal-header">
-    <h2 id="delete-guest-modal-title">Remove Guest?</h2>
+    <h2 id="delete-guest-modal-title">Delete Guest?</h2>
     <button type="button" class="modal-close-btn" id="delete-guest-modal-close" aria-label="Close dialog">&times;</button>
   </div>
   <form method="dialog">
     <div class="modal-body">
-      <p id="delete-guest-modal-message">Remove this guest from your invite setup? Their personal invite link(s) will stop working.</p>
+      <p id="delete-guest-modal-message">Delete this guest from your invite list? Their personal invite link(s) will stop working.</p>
       <div id="delete-guest-rsvps-warning" class="delete-warning-box" hidden>
         <p id="delete-guest-rsvps-text"></p>
         <label class="checkbox-field" for="delete-guest-also-rsvps">
@@ -2568,7 +2640,7 @@
     </div>
     <div class="modal-footer">
       <button type="submit" value="cancel" class="btn" autofocus>Cancel</button>
-      <button type="submit" value="delete" class="btn btn-danger">Remove Guest</button>
+      <button type="submit" value="delete" class="btn btn-danger">Delete Guest</button>
     </div>
   </form>
 </dialog>
@@ -2614,9 +2686,11 @@
     pendingDeleteRsvp: null,
     guestModalMode: 'add',
     guestModalTargetId: null,
+    guestModalTargetGuest: null,
     guestModalType: 'single',
     guestModalNameEdited: false,
     guestModalSlugEdited: false,
+    guestModalMergeChoices: new Map(),
     pendingDeleteGuest: null,
     nextSampleId: 100,
     nextSampleGuestId: 1000
@@ -2693,6 +2767,8 @@
   const guestTypePartyBtn          = document.getElementById('guest-type-party');
   const guestMembersSection        = document.getElementById('guest-members-section');
   const guestMembersList           = document.getElementById('guest-members-list');
+  const guestMemberSuggestions     = document.getElementById('guest-member-suggestions');
+  const guestMergeMatches          = document.getElementById('guest-merge-matches');
   const btnAddPartyMember          = document.getElementById('btn-add-party-member');
   const guestModalNameLabel        = document.getElementById('guest-modal-name-label');
   const guestModalName             = document.getElementById('guest-modal-name');
@@ -2713,6 +2789,7 @@
   const guestModalBachPlusLabel    = document.getElementById('guest-modal-bach-plusone-label');
   const guestLinkPreview           = document.getElementById('guest-link-preview');
   const guestModalNotes            = document.getElementById('guest-modal-notes');
+  const guestModalDeleteBtn        = document.getElementById('guest-modal-delete');
   const guestModalSubmit           = document.getElementById('guest-modal-submit');
 
   const deleteGuestModal           = document.getElementById('delete-guest-modal');
@@ -2757,9 +2834,19 @@
 
     const splitNames = list.map((full) => full.split(/\s+/));
     if (splitNames.every((parts) => parts.length >= 2)) {
-      const sharedLast = splitNames[0][splitNames[0].length - 1];
-      if (splitNames.every((parts) => parts[parts.length - 1].toLowerCase() === sharedLast.toLowerCase())) {
-        const firsts = splitNames.map((parts) => parts.slice(0, -1).join(' '));
+      const minLen = Math.min(...splitNames.map((parts) => parts.length));
+      let sharedSuffixCount = 0;
+      while (sharedSuffixCount < minLen - 1) {
+        const candidate = splitNames[0][splitNames[0].length - 1 - sharedSuffixCount].toLowerCase();
+        const allMatch = splitNames.every(
+          (parts) => parts[parts.length - 1 - sharedSuffixCount].toLowerCase() === candidate
+        );
+        if (!allMatch) break;
+        sharedSuffixCount += 1;
+      }
+      if (sharedSuffixCount > 0) {
+        const sharedLast = splitNames[0].slice(-sharedSuffixCount).join(' ');
+        const firsts = splitNames.map((parts) => parts.slice(0, -sharedSuffixCount).join(' '));
         const joinedFirsts = firsts.length === 2
           ? `${firsts[0]} & ${firsts[1]}`
           : `${firsts.slice(0, -1).join(', ')} & ${firsts[firsts.length - 1]}`;
@@ -3579,8 +3666,9 @@
       actionsWrap.appendChild(editBtn);
 
       if (item.rsvp) {
-        const delBtn = el('button', 'btn btn-sm btn-danger', 'Delete');
+        const delBtn = el('button', 'btn btn-sm btn-danger', 'Delete RSVP');
         delBtn.type = 'button';
+        delBtn.title = `Delete Wedding RSVP for ${item.name}`;
         delBtn.addEventListener('click', () => openDeleteModal(item.rsvp));
         actionsWrap.appendChild(delBtn);
       }
@@ -3603,6 +3691,13 @@
       setupBtn.type = 'button';
       setupBtn.addEventListener('click', () => openGuestModalForEdit(item.guest));
       actionsWrap.appendChild(setupBtn);
+
+      const deleteGuestBtn = el('button', 'btn btn-sm btn-danger', 'Delete Guest');
+      deleteGuestBtn.type = 'button';
+      deleteGuestBtn.title = `Delete guest ${item.guest.name} from invite list`;
+      deleteGuestBtn.setAttribute('aria-label', `Delete guest ${item.guest.name}`);
+      deleteGuestBtn.addEventListener('click', () => openDeleteGuestModal(item.guest));
+      actionsWrap.appendChild(deleteGuestBtn);
       return;
     }
     if (!item.invited) {
@@ -3934,8 +4029,9 @@
       actionsWrap.appendChild(editBtn);
 
       if (r) {
-        const delBtn = el('button', 'btn btn-sm btn-danger', 'Delete');
+        const delBtn = el('button', 'btn btn-sm btn-danger', 'Delete RSVP');
         delBtn.type = 'button';
+        delBtn.title = `Delete Bach Weekend RSVP for ${item.name}`;
         delBtn.addEventListener('click', () => openDeleteModal(r));
         actionsWrap.appendChild(delBtn);
       }
@@ -5640,6 +5736,97 @@
     });
   }
 
+  function populateGuestMemberSuggestions() {
+    const frag = document.createDocumentFragment();
+    const candidates = state.guestList
+      .filter((g) => g.id !== state.guestModalTargetId && getGuestMembers(g).length < 2)
+      .sort((a, b) => collator.compare(a.name, b.name));
+    for (const guest of candidates) {
+      const opt = document.createElement('option');
+      opt.value = guest.name;
+      frag.appendChild(opt);
+    }
+    guestMemberSuggestions.replaceChildren(frag);
+  }
+
+  function findMatchingSeparateGuests(members) {
+    const keys = new Set(members.map((m) => m.trim().toLowerCase()).filter(Boolean));
+    if (keys.size === 0) return [];
+    return state.guestList.filter(
+      (g) =>
+        g.id !== state.guestModalTargetId &&
+        getGuestMembers(g).length < 2 &&
+        keys.has(String(g.name || '').trim().toLowerCase())
+    );
+  }
+
+  function isMergeGuestChecked(guest) {
+    if (state.guestModalMergeChoices.has(guest.id)) {
+      return state.guestModalMergeChoices.get(guest.id);
+    }
+    return !state.rsvps.some((r) => r.guest_slug === guest.slug);
+  }
+
+  function renderMergeMatches() {
+    if (state.guestModalType !== 'party') {
+      guestMergeMatches.hidden = true;
+      guestMergeMatches.replaceChildren();
+      return;
+    }
+
+    const matches = findMatchingSeparateGuests(getGuestModalMembers());
+    if (matches.length === 0) {
+      guestMergeMatches.hidden = true;
+      guestMergeMatches.replaceChildren();
+      return;
+    }
+
+    const frag = document.createDocumentFragment();
+    frag.appendChild(
+      el(
+        'div',
+        'merge-matches-title',
+        matches.length === 1 ? 'Matching Separate Guest Found' : 'Matching Separate Guests Found'
+      )
+    );
+
+    for (const matched of matches) {
+      const matchingRsvps = state.rsvps.filter((r) => r.guest_slug === matched.slug);
+      const label = el('label', 'merge-match-item');
+      const cb = document.createElement('input');
+      cb.type = 'checkbox';
+      cb.checked = isMergeGuestChecked(matched);
+      cb.dataset.mergeGuestId = String(matched.id);
+      cb.addEventListener('change', () => {
+        state.guestModalMergeChoices.set(matched.id, cb.checked);
+      });
+
+      const textWrap = document.createElement('span');
+      textWrap.append(
+        document.createTextNode(`Also delete separate guest "${matched.name}" (?guest=${matched.slug}) when saving`)
+      );
+      if (matchingRsvps.length > 0) {
+        textWrap.appendChild(
+          el(
+            'span',
+            'merge-match-note merge-match-note--warn',
+            `Has ${matchingRsvps.length} submitted RSVP record${matchingRsvps.length === 1 ? '' : 's'} — leave unchecked to review first, or check to delete their solo invite (RSVP stays as Unlisted).`
+          )
+        );
+      } else {
+        textWrap.appendChild(
+          el('span', 'merge-match-note', 'Avoids leaving a duplicate solo invite on the guest list.')
+        );
+      }
+
+      label.append(cb, textWrap);
+      frag.appendChild(label);
+    }
+
+    guestMergeMatches.replaceChildren(frag);
+    guestMergeMatches.hidden = false;
+  }
+
   function syncDisplayNameFromMembers() {
     if (state.guestModalType !== 'party') return;
     const members = getGuestModalMembers();
@@ -5650,6 +5837,7 @@
         guestModalSlug.value = slugify(suggested);
       }
     }
+    renderMergeMatches();
     renderGuestLinkPreview();
   }
 
@@ -5662,6 +5850,7 @@
     input.className = 'party-member-input';
     input.maxLength = 120;
     input.value = value;
+    input.setAttribute('list', 'guest-member-suggestions');
     input.addEventListener('input', syncDisplayNameFromMembers);
 
     const rmBtn = el('button', 'btn btn-sm btn-danger party-member-remove', '×');
@@ -5732,6 +5921,7 @@
       if (firstMember) guestModalName.value = firstMember;
     }
 
+    renderMergeMatches();
     renderGuestLinkPreview();
   }
 
@@ -5855,11 +6045,14 @@
 
     state.guestModalMode = 'add';
     state.guestModalTargetId = null;
+    state.guestModalTargetGuest = null;
     state.guestModalNameEdited = Boolean(prefill.name);
     state.guestModalSlugEdited = Boolean(prefill.slug);
+    state.guestModalMergeChoices.clear();
 
     guestModalTitle.textContent = prefill.name ? `Add Guest — ${prefill.name}` : 'Add Guest or Couple / Group';
     guestModalSubmit.textContent = 'Save Invite';
+    guestModalDeleteBtn.hidden = true;
     guestModalError.hidden = true;
     guestSlugEditNote.hidden = true;
 
@@ -5879,6 +6072,7 @@
       : false;
     guestModalNotes.value = prefill.notes || '';
 
+    populateGuestMemberSuggestions();
     guestMembersList.replaceChildren();
     setGuestModalType(initialType, prefillMembers.length >= 2 ? prefillMembers : null);
     syncGuestModalSwitches();
@@ -5894,11 +6088,14 @@
 
     state.guestModalMode = 'edit';
     state.guestModalTargetId = guest.id;
+    state.guestModalTargetGuest = guest;
     state.guestModalNameEdited = true;
     state.guestModalSlugEdited = true;
+    state.guestModalMergeChoices.clear();
 
     guestModalTitle.textContent = `Edit Invite — ${guest.name}`;
     guestModalSubmit.textContent = 'Update Invite';
+    guestModalDeleteBtn.hidden = false;
     guestModalError.hidden = true;
     guestSlugEditNote.hidden = false;
 
@@ -5916,6 +6113,7 @@
     guestModalBachPlusOne.checked = Boolean(guest.bach_invited && guest.bach_plus_one);
     guestModalNotes.value = guest.notes || '';
 
+    populateGuestMemberSuggestions();
     guestMembersList.replaceChildren();
     setGuestModalType(initialType, members.length >= 2 ? members : null);
     syncGuestModalSwitches();
@@ -5924,6 +6122,14 @@
 
   document.getElementById('guest-modal-close').addEventListener('click', () => guestModal.close('cancel'));
   document.getElementById('guest-modal-cancel').addEventListener('click', () => guestModal.close('cancel'));
+  guestModalDeleteBtn.addEventListener('click', () => {
+    const target =
+      state.guestList.find((g) => g.id === state.guestModalTargetId) ||
+      state.guestModalTargetGuest;
+    if (!target) return;
+    guestModal.close('delete');
+    openDeleteGuestModal(target);
+  });
   guestModal.addEventListener('close', () => {
     guestModal.returnValue = '';
   });
@@ -6004,6 +6210,10 @@
       }
     }
 
+    const mergeDeleteTargets = state.guestModalType === 'party'
+      ? findMatchingSeparateGuests(members).filter((g) => isMergeGuestChecked(g))
+      : [];
+
     const displayName = guestModalName.value.trim() || (members.length >= 2 ? formatPartyDisplayName(members) : '');
     const payload = {
       name: displayName,
@@ -6025,8 +6235,19 @@
     guestModalSubmit.textContent = 'Saving...';
 
     try {
+      const deletedNames = [];
+      const failedDeletes = [];
+
       if (state.previewMode) {
         applyLocalPreviewGuestSave(payload, state.guestModalMode === 'edit' ? state.guestModalTargetId : null);
+        if (mergeDeleteTargets.length > 0) {
+          const deleteIds = new Set(mergeDeleteTargets.map((g) => g.id));
+          state.guestList = state.guestList.filter((g) => !deleteIds.has(g.id));
+          rebuildEventGuestMaps();
+          for (const target of mergeDeleteTargets) {
+            deletedNames.push(target.name);
+          }
+        }
       } else {
         const isEdit = state.guestModalMode === 'edit' && state.guestModalTargetId;
         const res = await fetch('/api/guests', {
@@ -6038,13 +6259,40 @@
         if (!res.ok || !data.ok) {
           throw new Error(data.error || 'Could not save guest setup.');
         }
+
+        for (const target of mergeDeleteTargets) {
+          try {
+            const delRes = await fetch(
+              `/api/guests?id=${encodeURIComponent(target.id)}&deleteRsvps=false`,
+              { method: 'DELETE' }
+            );
+            const delData = await delRes.json().catch(() => ({}));
+            if (!delRes.ok || !delData.ok) {
+              failedDeletes.push(target.name);
+            } else {
+              deletedNames.push(target.name);
+            }
+          } catch {
+            failedDeletes.push(target.name);
+          }
+        }
+
         await Promise.all([loadGuestsFromServer(), fetchRsvpsFromServer()]);
       }
 
       const savedName = payload.name;
       guestModal.close('saved');
       renderAll();
-      showToast(`Saved invite setup for ${savedName}.`, 'success');
+      if (failedDeletes.length > 0) {
+        showToast(
+          `Saved ${savedName}, but could not delete separate guest${failedDeletes.length === 1 ? '' : 's'}: ${failedDeletes.join(', ')}.`,
+          'error'
+        );
+      } else if (deletedNames.length > 0) {
+        showToast(`Saved ${savedName} and deleted separate guest${deletedNames.length === 1 ? '' : 's'}: ${deletedNames.join(', ')}.`, 'success');
+      } else {
+        showToast(`Saved invite setup for ${savedName}.`, 'success');
+      }
     } catch (err) {
       showGuestModalError(err.message || 'Unable to save guest setup.');
     } finally {
@@ -6056,14 +6304,14 @@
   // ---- DELETE GUEST MODAL ----
   function openDeleteGuestModal(guest) {
     state.pendingDeleteGuest = guest;
-    deleteGuestModalMessage.textContent = `Remove ${guest.name} (?guest=${guest.slug}) from your guest setup? Their personal invite link(s) will stop working.`;
+    deleteGuestModalMessage.textContent = `Delete ${guest.name} (?guest=${guest.slug}) from your invite list? Their personal invite link(s) will stop working.`;
 
     const matchingRsvps = state.rsvps.filter((r) => r.guest_slug === guest.slug);
     deleteGuestAlsoRsvps.checked = false;
 
     if (matchingRsvps.length > 0) {
       const eventNames = matchingRsvps.map((r) => (r.event === 'bach' ? 'Bach Weekend' : 'Wedding')).join(' & ');
-      deleteGuestRsvpsText.textContent = `${guest.name} currently has ${matchingRsvps.length} submitted RSVP record${matchingRsvps.length === 1 ? '' : 's'} (${eventNames}). Leave unchecked to keep the RSVP record(s) as Unlisted, or check below to remove them too.`;
+      deleteGuestRsvpsText.textContent = `${guest.name} currently has ${matchingRsvps.length} submitted RSVP record${matchingRsvps.length === 1 ? '' : 's'} (${eventNames}). Leave unchecked to keep the RSVP record(s) as Unlisted, or check below to delete them too.`;
       deleteGuestAlsoRsvpsLabel.textContent = `Also permanently delete their ${matchingRsvps.length} RSVP record${matchingRsvps.length === 1 ? '' : 's'}`;
       deleteGuestRsvpsWarning.hidden = false;
     } else {
@@ -6085,7 +6333,7 @@
     if (choice !== 'delete' || !target) return;
 
     if (!state.dbConfigured && !state.previewMode) {
-      showToast('Connect Neon Postgres or click "Preview with Sample Data" before removing guests.', 'error');
+      showToast('Connect Neon Postgres or click "Preview with Sample Data" before deleting guests.', 'error');
       return;
     }
 
@@ -6103,14 +6351,14 @@
         );
         const data = await res.json().catch(() => ({}));
         if (!res.ok || !data.ok) {
-          throw new Error(data.error || 'Could not remove guest.');
+          throw new Error(data.error || 'Could not delete guest.');
         }
         await Promise.all([loadGuestsFromServer(), fetchRsvpsFromServer()]);
       }
       renderAll();
-      showToast(`Removed guest ${target.name}.`, 'success');
+      showToast(`Deleted guest ${target.name}.`, 'success');
     } catch (err) {
-      showToast(err.message || 'Failed to remove guest.', 'error');
+      showToast(err.message || 'Failed to delete guest.', 'error');
     }
   });
 
