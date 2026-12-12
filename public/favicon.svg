@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="gold" x1="8" y1="22" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#e8c46c"/>
+      <stop offset="50%" stop-color="#c89432"/>
+      <stop offset="100%" stop-color="#9e6c1a"/>
+    </linearGradient>
+    <linearGradient id="petal" x1="0" y1="-11" x2="0" y2="-1" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f7d2db"/>
+      <stop offset="100%" stop-color="#e89fb1"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Sage leaves crowning the rings -->
+  <path d="M30.5 18 C23 11, 13.2 12.2, 10.6 19.6 C17.5 22.8, 25.5 21.4, 30.5 18 Z" fill="#8bb586" stroke="#5a8255" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M33.5 18 C41 11, 50.8 12.2, 53.4 19.6 C46.5 22.8, 38.5 21.4, 33.5 18 Z" fill="#8bb586" stroke="#5a8255" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M27.8 18.4 C22.8 16.2, 18.2 16.4, 13.8 18.8" fill="none" stroke="#5a8255" stroke-width="0.9" stroke-linecap="round"/>
+  <path d="M36.2 18.4 C41.2 16.2, 45.8 16.4, 50.2 18.8" fill="none" stroke="#5a8255" stroke-width="0.9" stroke-linecap="round"/>
+
+  <!-- Interlocking gold wedding rings -->
+  <path d="M34.69 32.94 A15.2 15.2 0 1 1 28.45 26.98" fill="none" stroke="url(#gold)" stroke-width="5.6" stroke-linecap="butt"/>
+  <path d="M29.31 48.06 A15.2 15.2 0 1 1 35.55 54.02" fill="none" stroke="url(#gold)" stroke-width="5.6" stroke-linecap="butt"/>
+
+  <!-- Five-petal blush spring blossom -->
+  <g transform="translate(32, 17.6) scale(1.16)">
+    <path d="M0 -1.4 C-3.9 -3.4, -4.5 -9.4, 0 -10.4 C4.5 -9.4, 3.9 -3.4, 0 -1.4 Z" fill="url(#petal)" stroke="#cf788f" stroke-width="0.65"/>
+    <path d="M0 -1.4 C-3.9 -3.4, -4.5 -9.4, 0 -10.4 C4.5 -9.4, 3.9 -3.4, 0 -1.4 Z" fill="url(#petal)" stroke="#cf788f" stroke-width="0.65" transform="rotate(72)"/>
+    <path d="M0 -1.4 C-3.9 -3.4, -4.5 -9.4, 0 -10.4 C4.5 -9.4, 3.9 -3.4, 0 -1.4 Z" fill="url(#petal)" stroke="#cf788f" stroke-width="0.65" transform="rotate(144)"/>
+    <path d="M0 -1.4 C-3.9 -3.4, -4.5 -9.4, 0 -10.4 C4.5 -9.4, 3.9 -3.4, 0 -1.4 Z" fill="url(#petal)" stroke="#cf788f" stroke-width="0.65" transform="rotate(216)"/>
+    <path d="M0 -1.4 C-3.9 -3.4, -4.5 -9.4, 0 -10.4 C4.5 -9.4, 3.9 -3.4, 0 -1.4 Z" fill="url(#petal)" stroke="#cf788f" stroke-width="0.65" transform="rotate(288)"/>
+    <circle cx="0" cy="0" r="2.8" fill="#d4a243"/>
+    <circle cx="0" cy="0" r="1.15" fill="#fdf6ec"/>
+  </g>
+</svg>
