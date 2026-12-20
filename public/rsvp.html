@@ -638,6 +638,9 @@
   }
 
   const guestSlug = resolveGuestSlug();
+  if (guestSlug && guestSlug.toLowerCase() === 'mxmtoon') {
+    window.location.replace('/rsvp/mxmtoon');
+  }
   let guest       = null;
   let isParty     = false;
 
@@ -789,6 +792,10 @@
   }
 
   async function init() {
+    if (guestSlug && guestSlug.toLowerCase() === 'mxmtoon') {
+      return;
+    }
+
     if (!guestSlug) {
       greetingEl.style.display = 'none';
       noCodeEl.style.display = 'block';

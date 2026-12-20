@@ -2,6 +2,8 @@
   "outputDirectory": "public",
   "rewrites": [
     { "source": "/admin", "destination": "/admin.html" },
+    { "source": "/mxmtoon", "destination": "/rsvp-mxmtoon.html" },
+    { "source": "/rsvp/mxmtoon", "destination": "/rsvp-mxmtoon.html" },
     { "source": "/rsvp", "destination": "/rsvp.html" },
     { "source": "/rsvp/:guest", "destination": "/rsvp.html" },
     { "source": "/bach", "destination": "/bach.html" },
@@ -10,6 +12,24 @@
   "headers": [
     {
       "source": "/admin(\\.html)?",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
+      ]
+    },
+    {
+      "source": "/mxmtoon",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
+      ]
+    },
+    {
+      "source": "/rsvp/mxmtoon",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
+      ]
+    },
+    {
+      "source": "/rsvp-mxmtoon.html",
       "headers": [
         { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
       ]

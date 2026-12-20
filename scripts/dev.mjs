@@ -60,6 +60,7 @@ const server = http.createServer(async (req, res) => {
     let pathname = decodeURIComponent(reqUrl.pathname);
     if (pathname === '/') pathname = '/index.html';
     else if (pathname === '/admin' || pathname === '/admin/') pathname = '/admin.html';
+    else if (/^\/(rsvp\/)?mxmtoon\/?$/i.test(pathname)) pathname = '/rsvp-mxmtoon.html';
     else if (pathname === '/rsvp' || pathname === '/rsvp/' || /^\/rsvp\/[^/]+\/?$/.test(pathname)) pathname = '/rsvp.html';
     else if (pathname === '/bach' || pathname === '/bach/' || /^\/bach\/[^/]+\/?$/.test(pathname)) pathname = '/bach.html';
 

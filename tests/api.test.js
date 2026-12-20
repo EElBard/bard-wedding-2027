@@ -854,7 +854,7 @@ test('static guest JSON files are removed and frontend pages use DB-only lookups
     { code: 'ENOENT' }
   );
 
-  const htmlFiles = ['../public/rsvp.html', '../public/bach.html', '../public/admin.html'];
+  const htmlFiles = ['../public/rsvp.html', '../public/rsvp-mxmtoon.html', '../public/bach.html', '../public/admin.html'];
   for (const relPath of htmlFiles) {
     const html = await fs.readFile(new URL(relPath, import.meta.url), 'utf8');
     assert.equal(html.includes('guests.json'), false, `${relPath} should not reference guests.json`);
@@ -862,17 +862,26 @@ test('static guest JSON files are removed and frontend pages use DB-only lookups
   }
 });
 
-test('vercel.json configures rewrites for /admin, /rsvp/:guest, and /bach/:guest', async () => {
+test('vercel.json configures rewrites and noindex headers for /admin, /mxmtoon, /rsvp/:guest, and /bach/:guest', async () => {
   const raw = await fs.readFile(new URL('../vercel.json', import.meta.url), 'utf8');
   const config = JSON.parse(raw);
 
   assert.deepEqual(config.rewrites, [
     { source: '/admin', destination: '/admin.html' },
+    { source: '/mxmtoon', destination: '/rsvp-mxmtoon.html' },
+    { source: '/rsvp/mxmtoon', destination: '/rsvp-mxmtoon.html' },
     { source: '/rsvp', destination: '/rsvp.html' },
     { source: '/rsvp/:guest', destination: '/rsvp.html' },
     { source: '/bach', destination: '/bach.html' },
     { source: '/bach/:guest', destination: '/bach.html' }
   ]);
+
+  const noindexSources = config.headers
+    .filter((rule) => rule.headers.some((h) => h.key === 'X-Robots-Tag' && h.value === 'noindex, nofollow'))
+    .map((rule) => rule.source);
+  assert.equal(noindexSources.includes('/mxmtoon'), true);
+  assert.equal(noindexSources.includes('/rsvp/mxmtoon'), true);
+  assert.equal(noindexSources.includes('/rsvp-mxmtoon.html'), true);
 });
 
 test('normalizeGuestPayload validates slugs, emails, defaults, address, invite_sent, and +1 coupling', () => {
@@ -1635,4 +1644,26 @@ test('admin.html includes Delete Guest controls across tabs, Edit Invite modal, 
   assert.equal(html.includes('function findMatchingSeparateGuests('), true);
   assert.equal(html.includes('function renderMergeMatches('), true);
 });
+
+test('rsvp-mxmtoon.html has valid script, complete wedding info, fan note, and live API wiring', async () => {
+  const html = await fs.readFile(new URL('../public/rsvp-mxmtoon.html', import.meta.url), 'utf8');
+
+  const scriptMatch = html.match(/<script>([\s\S]*)<\/script>/);
+  assert.ok(scriptMatch, 'rsvp-mxmtoon.html should contain an inline script');
+  assert.doesNotThrow(() => new Function(scriptMatch[1]));
+
+  assert.equal(html.includes('<meta name="robots" content="noindex, nofollow">'), true);
+  assert.equal(html.includes("const GUEST_SLUG = 'mxmtoon';"), true);
+  assert.equal(html.includes('/api/guests?event=wedding&guest='), true);
+  assert.equal(html.includes("fetch('/api/rsvps'"), true);
+  assert.equal(html.includes('March 25, 2027'), true);
+  assert.equal(html.includes('East Las Vegas Library'), true);
+  assert.equal(html.includes('Green Valley Ranch Resort Spa &amp; Casino'), true);
+  assert.equal(html.includes('Dress Code &amp; Attire'), true);
+  assert.equal(html.includes('huge fans'), true);
+
+  const standardRsvpHtml = await fs.readFile(new URL('../public/rsvp.html', import.meta.url), 'utf8');
+  assert.equal(standardRsvpHtml.includes("window.location.replace('/rsvp/mxmtoon')"), true);
+});
+
 
