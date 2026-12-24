@@ -2124,7 +2124,7 @@
     display: contents;
   }
 
-  /* ---- GUEST / RSVP DETAIL SHEET ---- */
+  /* ---- GUEST / RSVP DETAIL SHEET (APPLE HIG SHEET) ---- */
   dialog#detail-modal {
     max-width: 560px;
   }
@@ -2132,7 +2132,7 @@
   .detail-header-text {
     display: flex;
     flex-direction: column;
-    gap: 0.25rem;
+    gap: 0.28rem;
     min-width: 0;
   }
 
@@ -2140,44 +2140,53 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.3rem;
-    font-size: 0.78rem;
+    gap: 0.32rem;
+    font-size: 0.8125rem;
     color: var(--ink-muted);
   }
 
   .detail-sections {
     display: flex;
     flex-direction: column;
-    gap: 0.85rem;
+    gap: 1.05rem;
   }
 
   .detail-section {
-    background: var(--parchment-soft);
-    border: 1px solid rgba(212, 168, 85, 0.32);
-    border-radius: 9px;
-    padding: 0.72rem 0.82rem;
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
+    gap: 0.42rem;
   }
 
   .detail-section-title {
-    font-family: 'Cinzel', serif;
-    font-size: 0.62rem;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 0.75rem;
     font-weight: 600;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.05em;
     text-transform: uppercase;
-    color: var(--gold-ink);
+    color: var(--ink-muted);
+    padding-inline: 0.25rem;
+  }
+
+  .detail-group-card {
+    background: #fffdf9;
+    border: 0.5px solid rgba(58, 42, 26, 0.14);
+    border-radius: 12px;
+    padding: 0.78rem 0.9rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    box-shadow: 0 1px 2px rgba(58, 42, 26, 0.04);
   }
 
   .detail-rsvp-card {
     background: #fffdf9;
-    border: 1px solid rgba(212, 168, 85, 0.3);
-    border-radius: 8px;
-    padding: 0.62rem 0.72rem;
+    border: 0.5px solid rgba(58, 42, 26, 0.14);
+    border-radius: 12px;
+    padding: 0.78rem 0.9rem;
     display: flex;
     flex-direction: column;
-    gap: 0.35rem;
+    gap: 0.42rem;
+    box-shadow: 0 1px 2px rgba(58, 42, 26, 0.04);
   }
 
   .detail-rsvp-head {
@@ -2189,26 +2198,49 @@
   }
 
   .detail-rsvp-event {
-    font-family: 'Cinzel', serif;
-    font-size: 0.68rem;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 0.9375rem;
     font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
     color: var(--ink);
   }
 
   .detail-rsvp-actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.4rem;
-    margin-top: 0.2rem;
+    gap: 0.45rem;
+    margin-top: 0.25rem;
   }
 
   .detail-rsvp-actions .btn {
-    min-height: 34px;
-    padding: 0.28rem 0.65rem;
-    font-size: 0.62rem;
-    border-radius: 6px;
+    flex: 1 1 auto;
+    min-height: 44px;
+    padding: 0.45rem 0.75rem;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: none;
+    border-radius: 10px;
+  }
+
+  .detail-rsvp-delete-btn {
+    width: 100%;
+    min-height: 44px;
+    margin-top: 0.1rem;
+    border: 0;
+    border-top: 0.5px solid rgba(58, 42, 26, 0.12);
+    background: transparent;
+    color: var(--rose-ink);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    padding-top: 0.55rem;
+    text-align: center;
+  }
+
+  .detail-rsvp-delete-btn:active {
+    opacity: 0.65;
   }
 
   .detail-switches-grid {
@@ -2219,24 +2251,30 @@
 
   .detail-switch-well {
     background: #fffdf9;
-    border: 1px solid rgba(212, 168, 85, 0.3);
-    border-radius: 8px;
-    padding: 0.55rem 0.65rem;
+    border: 0.5px solid rgba(58, 42, 26, 0.14);
+    border-radius: 12px;
+    padding: 0.65rem 0.8rem;
     display: flex;
     flex-direction: column;
-    gap: 0.35rem;
+    gap: 0.3rem;
+    box-shadow: 0 1px 2px rgba(58, 42, 26, 0.04);
   }
 
   .detail-switch-well-full {
     grid-column: 1 / -1;
   }
 
+  .detail-switch-well .detail-section-title {
+    padding-inline: 0;
+    font-size: 0.6875rem;
+  }
+
   .detail-note-box {
-    background: #fffdf9;
+    background: rgba(245, 233, 208, 0.42);
     border-left: 3px solid var(--gold);
-    border-radius: 5px;
-    padding: 0.5rem 0.68rem;
-    font-size: 0.86rem;
+    border-radius: 6px;
+    padding: 0.55rem 0.72rem;
+    font-size: 0.9rem;
     line-height: 1.45;
     white-space: pre-wrap;
     color: var(--ink);
@@ -2245,21 +2283,96 @@
   .detail-stops-list {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.3rem;
+    gap: 0.32rem;
+  }
+
+  /* Apple HIG Separated Destructive Action Row (bottom of scroll area) */
+  .detail-destructive-group {
+    margin-top: 0.35rem;
+  }
+
+  .detail-destructive-btn {
+    width: 100%;
+    min-height: 48px;
+    border-radius: 12px;
+    border: 0.5px solid rgba(154, 47, 74, 0.22);
+    background: #fffdf9;
+    color: var(--rose-ink);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 1px 2px rgba(58, 42, 26, 0.04);
+    transition: background-color 0.12s ease, opacity 0.12s ease;
+  }
+
+  .detail-destructive-btn:hover,
+  .detail-destructive-btn:active {
+    background: rgba(242, 196, 206, 0.32);
   }
 
   .detail-footer-actions {
     display: flex;
-    flex-wrap: wrap;
-    gap: 0.45rem;
+    gap: 0.5rem;
     width: 100%;
   }
 
   .detail-footer-actions .btn {
-    flex: 1 1 auto;
-    min-height: 40px;
-    border-radius: 8px;
-    font-size: 0.66rem;
+    flex: 1 1 100%;
+    min-height: 48px;
+    border-radius: 12px;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    text-transform: none;
+  }
+
+  /* Crisp Semantic Status Dots (Apple HIG clarity without emoji noise) */
+  .status-dot-sm {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: inline-block;
+  }
+
+  .pill-yes .status-dot-sm {
+    background: #2e7d32;
+  }
+
+  .pill-pending .status-dot-sm {
+    background: #c88a1e;
+  }
+
+  .pill-no .status-dot-sm {
+    background: #b8324f;
+  }
+
+  .pill-lavender .status-dot-sm {
+    background: #6f4ea3;
+  }
+
+  .pill-neutral .status-dot-sm {
+    background: #8b7d6b;
+  }
+
+  .pill-gold .status-dot-sm {
+    background: var(--gold);
+  }
+
+  @keyframes hig-sheet-in {
+    from {
+      transform: translateY(28px);
+      opacity: 0.85;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
   }
 
   /* ---- STICKY FIRST COLUMN IN BACH SCHEDULE MATRIX ---- */
@@ -2287,16 +2400,42 @@
     }
   }
 
-  /* ---- MOBILE APP SHELL & ULTRA-DENSE SCANNABLE LIST (<= 860px) ---- */
+  /* ---- APPLE HIG MOBILE APP SHELL & INSET GROUPED LIST (<= 860px) ---- */
   @media (max-width: 860px) {
+    body {
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    button,
+    a,
+    input,
+    select,
+    summary,
+    .note-card,
+    .ledger-table tbody tr {
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Translucent iOS Navigation Bar */
+    .topbar {
+      background: rgba(253, 246, 236, 0.86);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 0.5px solid rgba(58, 42, 26, 0.14);
+      box-shadow: none;
+    }
+
     .topbar-inner {
-      padding: 0.45rem 0.72rem;
+      padding: 0.38rem 0.75rem;
       gap: 0.45rem;
       flex-wrap: nowrap;
+      min-height: 52px;
     }
 
     .brand-group {
-      gap: 0.4rem;
+      gap: 0.42rem;
       min-width: 0;
       flex: 1;
       flex-wrap: nowrap;
@@ -2307,15 +2446,16 @@
     }
 
     .brand-title {
-      font-size: 1.02rem;
+      font-size: 1.06rem;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
     .status-badge {
-      padding: 0.18rem 0.48rem;
-      font-size: 0.68rem;
+      padding: 0.18rem 0.5rem;
+      font-size: 0.6875rem;
+      font-weight: 600;
       gap: 0.28rem;
       flex-shrink: 0;
     }
@@ -2326,21 +2466,36 @@
 
     .mobile-topbar-actions {
       display: flex;
+      align-items: center;
       gap: 0.35rem;
     }
 
     .mobile-topbar-actions .btn-primary {
-      min-height: 36px;
-      padding: 0.32rem 0.68rem;
-      font-size: 0.64rem;
-      letter-spacing: 0.08em;
-      border-radius: 7px;
+      min-height: 44px;
+      padding: 0.4rem 0.85rem;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      letter-spacing: 0;
+      text-transform: none;
+      border-radius: 10px;
+    }
+
+    .mobile-topbar-actions .btn-primary:active,
+    .mobile-more-btn:active {
+      opacity: 0.72;
     }
 
     .mobile-more-btn {
-      min-width: 36px;
-      min-height: 36px;
-      padding: 0 0.45rem;
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-color: rgba(58, 42, 26, 0.14);
+      background: rgba(255, 253, 249, 0.85);
     }
 
     .tablist {
@@ -2348,29 +2503,34 @@
     }
 
     .main-shell {
-      padding: 0.55rem 0.6rem calc(74px + env(safe-area-inset-bottom));
+      padding: 0.65rem 0.75rem calc(80px + env(safe-area-inset-bottom));
     }
 
     .panel-inner {
-      gap: 0.55rem;
+      gap: 0.65rem;
     }
 
-    /* Compact Single-Row Clickable Top Stat Toggles */
+    /* Apple HIG Segmented Stat Control (recessed track + elevated active pill, >= 11px labels) */
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 0.35rem;
+      gap: 3px;
+      padding: 3px;
+      background: rgba(58, 42, 26, 0.068);
+      border-radius: 12px;
     }
 
     #guests-kpis {
       grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 0.28rem;
+      gap: 2px;
+      padding: 3px;
     }
 
     .mobile-only-kpis {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 0.35rem;
+      gap: 3px;
+      padding: 3px;
     }
 
     .kpi-card.kpi-desktop-only {
@@ -2378,32 +2538,47 @@
     }
 
     .kpi-card {
-      padding: 0.42rem 0.22rem;
+      padding: 0.38rem 0.2rem;
       border-radius: 9px;
+      border: 0;
+      background: transparent;
       gap: 0.08rem;
       align-items: center;
       justify-content: center;
       text-align: center;
       min-height: 52px;
-      box-shadow: 0 1px 4px rgba(58, 42, 26, 0.05);
+      box-shadow: none;
+      transition: background-color 0.16s ease, box-shadow 0.16s ease, color 0.16s ease;
     }
 
     button.kpi-card:hover {
       transform: none;
-      box-shadow: 0 1px 4px rgba(58, 42, 26, 0.05);
+      box-shadow: none;
+    }
+
+    button.kpi-card:active {
+      opacity: 0.7;
     }
 
     button.kpi-card[aria-pressed="true"] {
-      background: linear-gradient(180deg, rgba(200, 151, 58, 0.28), rgba(200, 151, 58, 0.14));
-      border-color: var(--gold);
-      box-shadow: 0 0 0 1px rgba(200, 151, 58, 0.55);
+      background: #fffdf9;
+      border: 0;
+      box-shadow: 0 1px 4px rgba(58, 42, 26, 0.13), 0 0.5px 1px rgba(58, 42, 26, 0.08);
     }
 
     .kpi-label {
-      font-size: 0.54rem;
-      letter-spacing: 0.07em;
-      line-height: 1.1;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0;
+      text-transform: none;
+      line-height: 1.15;
       white-space: nowrap;
+      color: var(--ink-muted);
+    }
+
+    button.kpi-card[aria-pressed="true"] .kpi-label {
+      color: var(--gold-ink);
     }
 
     .kpi-label-full,
@@ -2419,22 +2594,37 @@
     }
 
     .kpi-value {
-      font-size: 1.24rem;
-      line-height: 1.05;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--ink);
     }
 
     #guests-kpis .kpi-label {
-      font-size: 0.5rem;
-      letter-spacing: 0.05em;
+      font-size: 0.6875rem;
+      letter-spacing: -0.015em;
     }
 
     #guests-kpis .kpi-value {
-      font-size: 1.16rem;
+      font-size: 1rem;
     }
 
+    /* Section Card: Transparent Wrapper for Inset Grouped Lists; Crisp Card for Analytics */
     .section-card {
-      padding: 0.58rem 0.62rem;
-      border-radius: 10px;
+      padding: 0.75rem;
+      border-radius: 12px;
+      border: 0.5px solid rgba(58, 42, 26, 0.12);
+      box-shadow: 0 1px 3px rgba(58, 42, 26, 0.04);
+    }
+
+    .section-card:has(.table-scroll),
+    .section-card:has(.notes-grid) {
+      padding: 0;
+      background: transparent;
+      border: 0;
+      box-shadow: none;
+      border-radius: 0;
     }
 
     .section-head {
@@ -2443,19 +2633,19 @@
     }
 
     .section-head h2 {
-      font-size: 0.76rem;
-      letter-spacing: 0.11em;
+      font-size: 0.8125rem;
+      letter-spacing: 0.08em;
     }
 
     .section-head p {
-      font-size: 0.78rem;
+      font-size: 0.8125rem;
     }
 
-    /* Collapsible Bach Analytics Drawer on Mobile (keeps guest list immediately visible) */
+    /* Collapsible Bach Analytics Drawer on Mobile */
     .bach-analytics-wrap {
       display: flex;
       flex-direction: column;
-      gap: 0.55rem;
+      gap: 0.65rem;
     }
 
     .bach-analytics-wrap[data-mobile-open="false"] {
@@ -2468,20 +2658,20 @@
       gap: 0.28rem;
     }
 
-    /* Mobile Fixed Bottom Navigation Bar */
+    /* Apple HIG Translucent Bottom Tab Bar with Vector Icons (>= 11px labels) */
     .mobile-bottom-nav {
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
       position: fixed;
       inset: auto 0 0 0;
       z-index: 60;
-      background: rgba(253, 246, 236, 0.96);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-top: 1px solid var(--border-gold);
-      box-shadow: 0 -4px 20px rgba(58, 42, 26, 0.08);
-      padding: 0.2rem 0.25rem calc(0.24rem + env(safe-area-inset-bottom));
-      gap: 0.15rem;
+      background: rgba(253, 246, 236, 0.88);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-top: 0.5px solid rgba(58, 42, 26, 0.14);
+      box-shadow: none;
+      padding: 0.28rem 0.2rem calc(0.28rem + env(safe-area-inset-bottom));
+      gap: 0.1rem;
     }
 
     .mobile-nav-btn {
@@ -2490,61 +2680,92 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 0.1rem;
-      min-height: 48px;
-      padding: 0.24rem 0.12rem 0.2rem;
+      gap: 0.16rem;
+      min-height: 50px;
+      padding: 0.22rem 0.1rem;
       border: 0;
       border-radius: 8px;
       background: transparent;
-      color: var(--ink-muted);
-      font-family: 'Inter', sans-serif;
+      color: rgba(110, 92, 74, 0.85);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       cursor: pointer;
-      transition: background-color 0.15s, color 0.15s;
+      transition: color 0.15s ease, opacity 0.12s ease;
+    }
+
+    .mobile-nav-btn:active {
+      opacity: 0.6;
     }
 
     .mobile-nav-btn[aria-current="page"] {
-      background: rgba(200, 151, 58, 0.16);
-      color: var(--ink);
+      background: transparent;
+      color: var(--gold-ink);
     }
 
-    .mobile-nav-btn[aria-current="page"]::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 24%;
-      right: 24%;
-      height: 3px;
-      border-radius: 0 0 3px 3px;
-      background: var(--gold);
+    .mobile-nav-icon-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 24px;
     }
 
-    .mobile-nav-icon {
-      font-size: 1rem;
-      line-height: 1;
+    .mobile-nav-svg {
+      width: 22px;
+      height: 22px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.75;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .mobile-nav-btn[aria-current="page"] .mobile-nav-svg {
+      stroke-width: 2.1;
     }
 
     .mobile-nav-label {
-      font-size: 0.62rem;
-      font-weight: 600;
-      letter-spacing: 0.01em;
+      font-size: 0.6875rem;
+      font-weight: 500;
+      letter-spacing: 0;
       line-height: 1.1;
       white-space: nowrap;
     }
 
-    .mobile-nav-badge {
-      font-size: 0.58rem;
+    .mobile-nav-btn[aria-current="page"] .mobile-nav-label {
       font-weight: 600;
-      color: var(--gold-ink);
-      font-variant-numeric: tabular-nums;
-      line-height: 1;
     }
 
-    /* Ultra-Compact Single-Row Search + Sort & Secondary Chip Rail */
+    .mobile-nav-badge {
+      position: absolute;
+      top: -5px;
+      left: 19px;
+      min-width: 17px;
+      height: 16px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: rgba(58, 42, 26, 0.11);
+      color: var(--ink-muted);
+      font-size: 0.6875rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      line-height: 16px;
+      text-align: center;
+      white-space: nowrap;
+      box-shadow: 0 0 0 1.5px rgba(253, 246, 236, 0.96);
+    }
+
+    .mobile-nav-btn[aria-current="page"] .mobile-nav-badge {
+      background: var(--gold);
+      color: #fffdf9;
+    }
+
+    /* Apple HIG Recessed Search Field + 44pt Sort Controls */
     .toolbar {
       flex-direction: column;
       align-items: stretch;
-      gap: 0.4rem;
-      margin-bottom: 0.45rem;
+      gap: 0.45rem;
+      margin-bottom: 0.55rem;
       width: 100%;
       max-width: 100%;
       min-width: 0;
@@ -2553,7 +2774,7 @@
     .toolbar-left {
       flex-direction: column;
       align-items: stretch;
-      gap: 0.38rem;
+      gap: 0.42rem;
       width: 100%;
       max-width: 100%;
       min-width: 0;
@@ -2566,7 +2787,7 @@
     .toolbar-search-row {
       display: flex;
       align-items: center;
-      gap: 0.35rem;
+      gap: 0.4rem;
       width: 100%;
       min-width: 0;
     }
@@ -2576,42 +2797,62 @@
       width: auto;
       max-width: 100%;
       min-width: 0;
-      min-height: 38px;
-      padding: 0.38rem 0.68rem;
+      min-height: 44px;
+      padding: 0.5rem 0.75rem 0.5rem 2.15rem;
       font-size: 16px;
-      border-radius: 8px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background-color: rgba(58, 42, 26, 0.068);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236e5c4a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: 0.7rem center;
+      background-size: 15px 15px;
+    }
+
+    .search-input:focus {
+      background-color: #fffdf9;
+      border-color: var(--gold);
     }
 
     .mobile-sort-inline {
       display: flex;
       align-items: center;
-      gap: 0.25rem;
+      gap: 0.3rem;
       flex: 0 0 auto;
     }
 
     .mobile-sort-select {
       width: 96px;
       min-width: 0;
-      min-height: 38px;
-      padding: 0.3rem 0.38rem;
-      border: 1px solid var(--border-gold);
-      border-radius: 7px;
-      background: #fffdf9;
+      min-height: 44px;
+      padding: 0.35rem 0.45rem;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      background: rgba(58, 42, 26, 0.068);
       color: var(--ink);
-      font-family: 'Inter', sans-serif;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 16px;
+      font-weight: 500;
     }
 
     .mobile-sort-dir {
-      min-width: 38px;
-      min-height: 38px;
+      min-width: 44px;
+      min-height: 44px;
       padding: 0;
-      border-radius: 7px;
-      font-family: 'Inter', sans-serif;
-      font-size: 0.82rem;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: rgba(58, 42, 26, 0.068);
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.875rem;
       letter-spacing: 0;
     }
 
+    .mobile-sort-dir:active {
+      background: rgba(58, 42, 26, 0.14);
+    }
+
+    /* Secondary Filter Chips (36px pill + expanded 44pt touch zone) */
     .chip-group {
       width: 100%;
       max-width: 100%;
@@ -2620,8 +2861,9 @@
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
-      gap: 0.32rem;
-      padding: 0.05rem 0 0.1rem;
+      gap: 0.38rem;
+      padding: 4px 0;
+      margin: -4px 0;
       scroll-snap-type: x proximity;
     }
 
@@ -2639,19 +2881,35 @@
     }
 
     .filter-chip {
+      position: relative;
       flex: 0 0 auto;
       scroll-snap-align: start;
-      min-height: 30px;
-      padding: 0.22rem 0.68rem;
-      font-size: 0.76rem;
+      min-height: 36px;
+      padding: 0.3rem 0.78rem;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      border-radius: 999px;
+      border: 0.5px solid rgba(58, 42, 26, 0.14);
+      background: #fffdf9;
     }
 
-    /* ---- ULTRA-DENSE MOBILE OVERVIEW LIST (NAMES + STATUSES, TAP FOR DETAILS) ---- */
+    .filter-chip::after {
+      content: '';
+      position: absolute;
+      inset: -4px 0;
+    }
+
+    .filter-chip:active {
+      opacity: 0.72;
+    }
+
+    /* ---- APPLE HIG INSET GROUPED OVERVIEW LIST (48pt ROWS, HAIRLINE SEPARATORS) ---- */
     .table-scroll {
-      overflow: visible;
-      border: 0;
-      background: transparent;
-      border-radius: 0;
+      overflow: hidden;
+      border: 0.5px solid rgba(58, 42, 26, 0.12);
+      background: #fffdf9;
+      border-radius: 12px;
+      box-shadow: 0 1px 3px rgba(58, 42, 26, 0.04);
     }
 
     .ledger-table {
@@ -2672,39 +2930,51 @@
       display: flex;
       flex-direction: column;
       gap: 0;
-      border-top: 1px solid rgba(212, 168, 85, 0.26);
+      border-top: 0;
     }
 
     .ledger-table tbody tr {
+      position: relative;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.5rem;
-      background: transparent;
+      gap: 0.55rem;
+      background: #fffdf9;
       border: 0;
-      border-bottom: 1px solid rgba(212, 168, 85, 0.22);
       border-radius: 0;
-      padding: 0.52rem 0.15rem;
-      min-height: 46px;
+      padding: 0.58rem 0.75rem 0.58rem 0.9rem;
+      min-height: 48px;
       box-shadow: none;
       cursor: pointer;
       transition: background-color 0.12s ease;
+    }
+
+    /* Authentic iOS inset hairline separator */
+    .ledger-table tbody tr::after {
+      content: '';
+      position: absolute;
+      left: 0.9rem;
+      right: 0;
+      bottom: 0;
+      height: 0.5px;
+      background: rgba(58, 42, 26, 0.13);
+      pointer-events: none;
+    }
+
+    .ledger-table tbody tr:last-child::after {
+      display: none;
     }
 
     .ledger-table tbody tr[hidden] {
       display: none !important;
     }
 
-    .ledger-table tbody tr:last-child {
-      border-bottom: 0;
-    }
-
     .ledger-table tbody tr:hover {
-      background: rgba(250, 241, 223, 0.45);
+      background: rgba(250, 241, 223, 0.4);
     }
 
     .ledger-table tbody tr:active {
-      background: rgba(200, 151, 58, 0.16);
+      background: rgba(58, 42, 26, 0.07);
     }
 
     .ledger-table td,
@@ -2716,7 +2986,7 @@
       min-width: 0;
     }
 
-    /* Show ONLY Name (left) + Status (right) in overview */
+    /* Show ONLY Name (left) + Status & Disclosure Chevron (right) */
     #wedding-table td.cell-primary,
     #bach-table td.cell-primary,
     #guests-table td.cell-primary,
@@ -2734,7 +3004,7 @@
       display: flex !important;
       align-items: center;
       justify-content: flex-end;
-      gap: 0.28rem;
+      gap: 0.3rem;
       flex: 0 0 auto;
       text-align: right;
     }
@@ -2748,8 +3018,10 @@
     .ledger-table td.cell-primary .guest-name {
       display: flex;
       align-items: center;
-      font-size: 0.91rem;
-      font-weight: 600;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.98rem;
+      font-weight: 500;
+      letter-spacing: -0.012em;
       line-height: 1.25;
       color: var(--ink);
       min-width: 0;
@@ -2767,12 +3039,11 @@
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      font-size: 0.62rem;
+      font-size: 0.6875rem;
       font-weight: 700;
-      letter-spacing: 0.04em;
-      padding: 0.08rem 0.36rem;
-      border-radius: 4px;
-      margin-right: 0.4rem;
+      padding: 0.08rem 0.38rem;
+      border-radius: 5px;
+      margin-right: 0.45rem;
     }
 
     .mobile-event-tag.is-wedding {
@@ -2792,43 +3063,65 @@
     .mobile-status-compact {
       display: inline-flex;
       align-items: center;
-      gap: 0.25rem;
+      gap: 0.28rem;
       flex-wrap: nowrap;
     }
 
     .mobile-status-compact .pill {
-      padding: 0.16rem 0.5rem;
-      font-size: 0.72rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.2rem 0.56rem;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
       white-space: nowrap;
+      border-radius: 999px;
     }
 
     .mobile-row-chevron {
       display: inline-flex;
       align-items: center;
-      color: var(--gold-ink);
-      opacity: 0.6;
-      font-size: 1.08rem;
-      line-height: 1;
-      margin-left: 0.05rem;
+      justify-content: center;
+      color: rgba(58, 42, 26, 0.34);
+      margin-left: 0.12rem;
+    }
+
+    .mobile-row-chevron svg {
+      width: 14px;
+      height: 14px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
     }
 
     .btn-copy-inline {
-      min-height: 32px;
-      padding: 0.25rem 0.6rem;
-      font-size: 0.74rem;
-      border-radius: 6px;
+      min-height: 40px;
+      min-width: 60px;
+      padding: 0.35rem 0.75rem;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      border-radius: 9px;
     }
 
-    /* Compact Notes Overview on Mobile */
+    /* Compact Inset Grouped Notes Overview on Mobile */
     .notes-grid {
       gap: 0.5rem;
     }
 
     .note-card {
-      padding: 0.68rem 0.78rem;
-      border-radius: 9px;
+      padding: 0.75rem 0.9rem;
+      border-radius: 12px;
+      border: 0.5px solid rgba(58, 42, 26, 0.12);
       gap: 0.38rem;
       cursor: pointer;
+    }
+
+    .note-card:active {
+      background: rgba(58, 42, 26, 0.05);
     }
 
     .note-card-head {
@@ -2844,7 +3137,8 @@
     }
 
     .note-card-body {
-      font-size: 0.84rem;
+      font-size: 0.875rem;
+      line-height: 1.4;
       display: -webkit-box;
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
@@ -2855,8 +3149,9 @@
     .stop-bar-btn {
       grid-template-columns: minmax(0, 1fr) auto;
       gap: 0.45rem 0.65rem;
-      padding: 0.68rem 0.75rem;
-      border-radius: 8px;
+      padding: 0.72rem 0.8rem;
+      min-height: 48px;
+      border-radius: 10px;
     }
 
     .stop-track {
@@ -2870,20 +3165,20 @@
     }
 
     .stop-detail-box {
-      padding: 0.8rem;
-      border-radius: 8px;
+      padding: 0.85rem;
+      border-radius: 10px;
     }
 
     .matrix-scroll-hint {
       display: block;
-      font-size: 0.74rem;
+      font-size: 0.75rem;
       color: var(--ink-muted);
       margin-bottom: 0.45rem;
     }
 
     .matrix-table {
       min-inline-size: 560px;
-      font-size: 0.78rem;
+      font-size: 0.8125rem;
     }
 
     .matrix-table th:first-child,
@@ -2893,7 +3188,11 @@
       padding-left: 0.65rem;
     }
 
-    /* Bottom-Sheet Modals on Mobile (all dialogs including Detail Sheet) */
+    /* Apple HIG Bottom Sheet Modals (20px corners, 36x5 grabber, 44pt dismiss, smooth slide-up) */
+    dialog::backdrop {
+      background: rgba(28, 22, 16, 0.42);
+    }
+
     dialog:modal,
     dialog#guest-modal:modal,
     dialog#detail-modal:modal {
@@ -2901,45 +3200,84 @@
       max-width: 100vw;
       max-height: 92dvh;
       margin: auto 0 0 0;
-      border-radius: 16px 16px 0 0;
+      border-radius: 20px 20px 0 0;
       border-inline: none;
       border-bottom: none;
+      background: #f6eee0;
+      animation: hig-sheet-in 0.26s cubic-bezier(0.32, 0.72, 0, 1);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      dialog:modal,
+      dialog#guest-modal:modal,
+      dialog#detail-modal:modal {
+        animation: none;
+      }
     }
 
     .modal-header {
       position: relative;
-      padding: 1.1rem 1rem 0.78rem;
+      padding: 1.25rem 0.9rem 0.8rem 1rem;
+      background: rgba(246, 238, 224, 0.92);
+      backdrop-filter: saturate(180%) blur(18px);
+      -webkit-backdrop-filter: saturate(180%) blur(18px);
+      border-bottom: 0.5px solid rgba(58, 42, 26, 0.14);
       flex-shrink: 0;
     }
 
+    /* Authentic iOS Sheet Grabber (36x5pt) */
     .modal-header::before {
       content: '';
       position: absolute;
-      top: 0.4rem;
+      top: 6px;
       left: 50%;
       transform: translateX(-50%);
-      width: 38px;
-      height: 4px;
+      width: 36px;
+      height: 5px;
       border-radius: 999px;
-      background: rgba(125, 86, 16, 0.28);
+      background: rgba(58, 42, 26, 0.22);
     }
 
     .modal-header h2 {
-      font-size: 1.05rem;
+      font-size: 1.125rem;
       line-height: 1.25;
     }
 
+    /* 44x44 tap target with 30px iOS circular dismiss icon */
     .modal-close-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 8px;
-      font-size: 1.3rem;
+      position: relative;
+      width: 44px;
+      height: 44px;
+      margin: -6px -6px -6px 0;
+      border: 0;
+      border-radius: 50%;
+      background: transparent;
+      color: var(--ink-muted);
+      font-size: 1.35rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       flex-shrink: 0;
     }
 
+    .modal-close-btn::before {
+      content: '';
+      position: absolute;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: rgba(58, 42, 26, 0.09);
+      z-index: -1;
+    }
+
+    .modal-close-btn:active::before {
+      background: rgba(58, 42, 26, 0.18);
+    }
+
     .modal-body {
-      padding: 0.9rem 1rem;
+      padding: 0.95rem 1rem 1.25rem;
       -webkit-overflow-scrolling: touch;
+      overscroll-behavior-y: contain;
       flex: 1;
     }
 
@@ -2949,7 +3287,7 @@
       grid-template-columns: 1fr;
     }
 
-    /* Prevent iOS Safari input auto-zoom (must be >= 16px) */
+    /* Prevent iOS Safari input auto-zoom (must be >= 16px, >= 44pt height) */
     .field input[type="text"],
     .field input[type="email"],
     .field input[type="tel"],
@@ -2958,44 +3296,60 @@
     .party-member-input-row input {
       font-size: 16px;
       min-height: 44px;
-      padding: 0.6rem 0.75rem;
-      border-radius: 7px;
+      padding: 0.6rem 0.78rem;
+      border-radius: 10px;
     }
 
     .invite-type-btn {
-      min-height: 42px;
-      font-size: 0.7rem;
+      min-height: 44px;
+      font-size: 0.8125rem;
+      border-radius: 9px;
     }
 
     .switch-inline,
     .checkbox-field,
     .modal-party-item {
-      min-height: 42px;
+      min-height: 44px;
+      font-size: 0.9375rem;
+    }
+
+    .switch-inline input[switch] {
+      width: 48px;
+      height: 28px;
     }
 
     .guest-link-preview-row {
       flex-direction: column;
       align-items: stretch;
-      gap: 0.4rem;
+      gap: 0.45rem;
     }
 
     .guest-link-preview-row .btn {
-      min-height: 38px;
+      min-height: 44px;
       width: 100%;
+      border-radius: 10px;
     }
 
     .modal-footer {
       flex-wrap: wrap;
       padding: 0.75rem 1rem calc(0.8rem + env(safe-area-inset-bottom));
-      gap: 0.45rem;
+      gap: 0.5rem;
+      background: rgba(246, 238, 224, 0.94);
+      backdrop-filter: saturate(180%) blur(18px);
+      -webkit-backdrop-filter: saturate(180%) blur(18px);
+      border-top: 0.5px solid rgba(58, 42, 26, 0.14);
       flex-shrink: 0;
     }
 
     .modal-footer .btn {
-      min-height: 42px;
+      min-height: 46px;
       flex: 1 1 calc(50% - 0.3rem);
-      border-radius: 8px;
-      font-size: 0.68rem;
+      border-radius: 12px;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.875rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      text-transform: none;
     }
 
     .modal-footer .modal-footer-delete {
@@ -3006,7 +3360,7 @@
 
     .setup-banner {
       padding: 0.9rem 0.95rem;
-      border-radius: 9px;
+      border-radius: 12px;
       gap: 0.8rem;
     }
 
@@ -3016,14 +3370,16 @@
 
     .setup-banner-actions .btn {
       flex: 1;
-      min-height: 42px;
+      min-height: 44px;
+      border-radius: 10px;
     }
 
-    /* Toasts float cleanly above mobile bottom bar */
+    /* Toasts float cleanly above translucent mobile tab bar */
     [popover].toast {
-      inset: auto 0.75rem calc(70px + env(safe-area-inset-bottom)) 0.75rem;
+      inset: auto 0.75rem calc(74px + env(safe-area-inset-bottom)) 0.75rem;
       width: auto;
-      border-radius: 8px;
+      border-radius: 12px;
+      font-size: 0.875rem;
     }
   }
 
@@ -3094,7 +3450,13 @@
           aria-expanded="false"
           aria-controls="mobile-more-menu"
           aria-label="More actions"
-        >⋯</button>
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <circle cx="5" cy="12" r="2"/>
+            <circle cx="12" cy="12" r="2"/>
+            <circle cx="19" cy="12" r="2"/>
+          </svg>
+        </button>
         <div id="mobile-more-menu" class="mobile-more-menu" role="menu" hidden>
           <button type="button" id="btn-mobile-refresh" class="mobile-more-item" role="menuitem">↻ Refresh Ledger</button>
           <button type="button" id="btn-mobile-add-rsvp" class="mobile-more-item" role="menuitem">+ Add / Log RSVP</button>
@@ -3559,32 +3921,57 @@
   </div>
 </main>
 
-<!-- MOBILE BOTTOM NAVIGATION BAR -->
+<!-- MOBILE BOTTOM NAVIGATION BAR (APPLE HIG TAB BAR) -->
 <nav class="mobile-bottom-nav" id="mobile-bottom-nav" aria-label="Dashboard sections">
   <button type="button" class="mobile-nav-btn" data-tab-target="tab-wedding" aria-current="page">
-    <span class="mobile-nav-icon" aria-hidden="true">💍</span>
+    <span class="mobile-nav-icon-wrap" aria-hidden="true">
+      <svg class="mobile-nav-svg" viewBox="0 0 24 24">
+        <path d="M12 20.5s-7.5-4.8-9.3-9.2C1.4 8.1 3.4 4.8 6.8 4.8c2 0 3.7 1.1 5.2 2.8 1.5-1.7 3.2-2.8 5.2-2.8 3.4 0 5.4 3.3 4.1 6.5-1.8 4.4-9.3 9.2-9.3 9.2Z"/>
+      </svg>
+      <span class="mobile-nav-badge" id="mobile-count-wedding">0/0</span>
+    </span>
     <span class="mobile-nav-label">Wedding</span>
-    <span class="mobile-nav-badge" id="mobile-count-wedding">0/0</span>
   </button>
   <button type="button" class="mobile-nav-btn" data-tab-target="tab-bach">
-    <span class="mobile-nav-icon" aria-hidden="true">⚔️</span>
+    <span class="mobile-nav-icon-wrap" aria-hidden="true">
+      <svg class="mobile-nav-svg" viewBox="0 0 24 24">
+        <path d="M12 3.5l2.2 5.4 5.8.5-4.4 3.8 1.3 5.7L12 15.8 7.1 18.9l1.3-5.7L4 9.4l5.8-.5L12 3.5Z"/>
+      </svg>
+      <span class="mobile-nav-badge" id="mobile-count-bach">0/0</span>
+    </span>
     <span class="mobile-nav-label">Bach</span>
-    <span class="mobile-nav-badge" id="mobile-count-bach">0/0</span>
   </button>
   <button type="button" class="mobile-nav-btn" data-tab-target="tab-guests">
-    <span class="mobile-nav-icon" aria-hidden="true">📜</span>
+    <span class="mobile-nav-icon-wrap" aria-hidden="true">
+      <svg class="mobile-nav-svg" viewBox="0 0 24 24">
+        <circle cx="9" cy="8.5" r="3.2"/>
+        <path d="M3.2 19c.6-3.1 2.9-4.8 5.8-4.8s5.2 1.7 5.8 4.8"/>
+        <circle cx="16.5" cy="9.5" r="2.4"/>
+        <path d="M16.5 14.3c2.1 0 3.8 1.2 4.3 3.7"/>
+      </svg>
+      <span class="mobile-nav-badge" id="mobile-count-guests">0</span>
+    </span>
     <span class="mobile-nav-label">Guests</span>
-    <span class="mobile-nav-badge" id="mobile-count-guests">0</span>
   </button>
   <button type="button" class="mobile-nav-btn" data-tab-target="tab-notes">
-    <span class="mobile-nav-icon" aria-hidden="true">🍽️</span>
+    <span class="mobile-nav-icon-wrap" aria-hidden="true">
+      <svg class="mobile-nav-svg" viewBox="0 0 24 24">
+        <rect x="4.5" y="3.5" width="15" height="17" rx="2.5"/>
+        <path d="M8.5 8.5h7M8.5 12h7M8.5 15.5h4.5"/>
+      </svg>
+      <span class="mobile-nav-badge" id="mobile-count-notes">0</span>
+    </span>
     <span class="mobile-nav-label">Notes</span>
-    <span class="mobile-nav-badge" id="mobile-count-notes">0</span>
   </button>
   <button type="button" class="mobile-nav-btn" data-tab-target="tab-activity">
-    <span class="mobile-nav-icon" aria-hidden="true">🕒</span>
+    <span class="mobile-nav-icon-wrap" aria-hidden="true">
+      <svg class="mobile-nav-svg" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="8.5"/>
+        <path d="M12 7.5v4.8l3.2 1.9"/>
+      </svg>
+      <span class="mobile-nav-badge" id="mobile-count-activity">0</span>
+    </span>
     <span class="mobile-nav-label">Activity</span>
-    <span class="mobile-nav-badge" id="mobile-count-activity">0</span>
   </button>
 </nav>
 
@@ -4832,10 +5219,21 @@
 
   const narrowViewportQuery = window.matchMedia('(max-width: 860px)');
 
+  function syncResponsivePlaceholders() {
+    const compact = narrowViewportQuery.matches;
+    for (const input of document.querySelectorAll('.search-input')) {
+      if (!input.dataset.desktopPlaceholder) {
+        input.dataset.desktopPlaceholder = input.getAttribute('placeholder') || 'Search';
+      }
+      input.placeholder = compact ? 'Search' : input.dataset.desktopPlaceholder;
+    }
+  }
+
   function updateConnectionUi() {
     btnExitPreview.hidden = !state.previewMode;
     btnMobileExitPreview.hidden = !state.previewMode;
     const compact = narrowViewportQuery.matches;
+    syncResponsivePlaceholders();
 
     if (state.previewMode) {
       connectionBadge.dataset.state = 'preview';
@@ -4858,6 +5256,7 @@
   }
 
   narrowViewportQuery.addEventListener?.('change', updateConnectionUi);
+  syncResponsivePlaceholders();
 
   // ---- ROSTER BUILDING ----
   function buildRoster(eventType) {
@@ -5012,51 +5411,64 @@
     return el('span', 'pill pill-pending', '⏳ Pending');
   }
 
+  function createMobileChevron() {
+    const wrap = el('span', 'mobile-row-chevron');
+    wrap.setAttribute('aria-hidden', 'true');
+    wrap.innerHTML = '<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>';
+    return wrap;
+  }
+
+  function createDotPill(pillClass, label) {
+    const pill = el('span', `pill ${pillClass}`);
+    pill.append(el('span', 'status-dot-sm'), document.createTextNode(label));
+    return pill;
+  }
+
   function createMobileRsvpStatusPill(status, rsvp, eventType) {
     if (status === 'attending') {
       if (eventType === 'bach' && rsvp && !isFullWeekend(rsvp)) {
         const count = getSelectedStops(rsvp).length;
-        return el('span', 'pill pill-lavender', `✓ ${count}/${QUEST_STOPS.length}`);
+        return createDotPill('pill-lavender', `${count}/${QUEST_STOPS.length}`);
       }
       if (isPartyRsvp(rsvp)) {
         const att = getRsvpAttendingMembers(rsvp).length;
         const dec = getRsvpDeclinedMembers(rsvp).length;
         const total = att + dec;
         if (dec > 0 && att > 0) {
-          return el('span', 'pill pill-yes', `✓ ${att}/${total}`);
+          return createDotPill('pill-yes', `${att}/${total}`);
         }
         if (total >= 2) {
-          return el('span', 'pill pill-yes', total === 2 ? '✓ Both' : `✓ All ${total}`);
+          return createDotPill('pill-yes', total === 2 ? 'Both' : `All ${total}`);
         }
       }
       if (rsvp?.plus_one) {
-        return el('span', 'pill pill-yes', '✓ +1');
+        return createDotPill('pill-yes', 'Yes +1');
       }
-      return el('span', 'pill pill-yes', '✓ Attending');
+      return createDotPill('pill-yes', 'Attending');
     }
-    if (status === 'declined') return el('span', 'pill pill-no', '✕ Declined');
-    return el('span', 'pill pill-pending', '⏳ Pending');
+    if (status === 'declined') return createDotPill('pill-no', 'Declined');
+    return createDotPill('pill-pending', 'Pending');
   }
 
   function createMobileGuestCompactStatus(guest, wRsvp, bRsvp) {
     const wrap = el('div', 'mobile-status-compact');
     const makeShortPill = (prefix, invited, rsvp) => {
       if (!invited && !rsvp) return null;
-      if (!rsvp) return el('span', 'pill pill-pending', `${prefix} ⏳`);
-      if (rsvp.attending === 'yes') return el('span', 'pill pill-yes', `${prefix} ✓`);
-      return el('span', 'pill pill-no', `${prefix} ✕`);
+      if (!rsvp) return createDotPill('pill-pending', prefix);
+      if (rsvp.attending === 'yes') return createDotPill('pill-yes', `${prefix} ✓`);
+      return createDotPill('pill-no', `${prefix} ✕`);
     };
     const wShort = makeShortPill('W', guest.wedding_invited, wRsvp);
     const bShort = makeShortPill('B', guest.bach_invited, bRsvp);
     if (!guest.invite_sent && (wShort || bShort)) {
-      wrap.appendChild(el('span', 'pill pill-gold', 'Unsent'));
+      wrap.appendChild(createDotPill('pill-gold', 'Unsent'));
     }
     if (wShort) wrap.appendChild(wShort);
     if (bShort) wrap.appendChild(bShort);
     if (!wShort && !bShort) {
-      wrap.appendChild(el('span', 'pill pill-neutral', 'Off List'));
+      wrap.appendChild(createDotPill('pill-neutral', 'Off List'));
     }
-    wrap.appendChild(el('span', 'mobile-row-chevron', '›'));
+    wrap.appendChild(createMobileChevron());
     return wrap;
   }
 
@@ -5195,7 +5607,7 @@
       const compactStatus = el('div', 'mobile-status-compact');
       compactStatus.append(
         createMobileRsvpStatusPill(item.status, item.rsvp, 'wedding'),
-        el('span', 'mobile-row-chevron', '›')
+        createMobileChevron()
       );
       tdStatus.appendChild(compactStatus);
       if (item.status === 'pending' && item.guest) {
@@ -5596,7 +6008,7 @@
       const compactStatus = el('div', 'mobile-status-compact');
       compactStatus.append(
         createMobileRsvpStatusPill(item.status, r, 'bach'),
-        el('span', 'mobile-row-chevron', '›')
+        createMobileChevron()
       );
       tdStatus.appendChild(compactStatus);
 
@@ -6493,7 +6905,7 @@
       const compactStatus = el('div', 'mobile-status-compact');
       compactStatus.append(
         createMobileRsvpStatusPill(status, r, r.event),
-        el('span', 'mobile-row-chevron', '›')
+        createMobileChevron()
       );
       tdStatus.appendChild(compactStatus);
 
@@ -8357,9 +8769,11 @@
 
     if (members.length >= 2) {
       const membersSec = el('div', 'detail-section');
+      const membersCard = el('div', 'detail-group-card');
+      membersCard.appendChild(el('div', null, members.join(' · ')));
       membersSec.append(
         el('div', 'detail-section-title', 'Party Members'),
-        el('div', null, members.join(' · '))
+        membersCard
       );
       sectionsWrap.appendChild(membersSec);
     }
@@ -8392,7 +8806,7 @@
         card.appendChild(partyRow);
       } else if (status === 'pending' && guest) {
         const plusNote = (ev === 'wedding' ? guest.wedding_plus_one : guest.bach_plus_one) ? ' · +1 Eligible' : '';
-        card.appendChild(el('div', 'guest-meta', `${guest.invite_sent ? '✉ Invite sent' : 'Invite not sent'}${plusNote}`));
+        card.appendChild(el('div', 'guest-meta', `${guest.invite_sent ? 'Invite sent' : 'Invite not sent'}${plusNote}`));
       }
 
       if (ev === 'bach' && status === 'attending' && rsvp) {
@@ -8441,18 +8855,18 @@
         else openRsvpModalForAdd(ev, ctx.slug, displayName);
       });
       cardActions.appendChild(editRsvpBtn);
+      card.appendChild(cardActions);
 
       if (rsvp) {
-        const delRsvpBtn = el('button', 'btn btn-sm btn-danger', 'Delete RSVP');
+        const delRsvpBtn = el('button', 'detail-rsvp-delete-btn', 'Delete RSVP');
         delRsvpBtn.type = 'button';
         delRsvpBtn.addEventListener('click', () => {
           detailModal.close();
           openDeleteModal(rsvp);
         });
-        cardActions.appendChild(delRsvpBtn);
+        card.appendChild(delRsvpBtn);
       }
 
-      card.appendChild(cardActions);
       rsvpCards.push(card);
     }
 
@@ -8478,7 +8892,7 @@
       const sentCtrl = createSwitchControl({
         checked: isSent,
         disabled: false,
-        labelText: isSent ? '✉ Invite Marked Sent' : 'Mark Invite Sent',
+        labelText: isSent ? 'Invite Marked Sent' : 'Mark Invite Sent',
         ariaLabel: `Mark invite as sent for ${guest.name}`,
         onChange: (checked, inputEl) =>
           handleInlineGuestToggle(guest, { invite_sent: checked }, inputEl, detailSwitches)
@@ -8566,6 +8980,7 @@
       if (guest.address || guest.email || guest.phone || hasExtraEvents || guest.notes) {
         const infoSec = el('div', 'detail-section');
         infoSec.appendChild(el('div', 'detail-section-title', 'Address, Contact & Events'));
+        const infoCard = el('div', 'detail-group-card');
 
         if (guest.address) {
           const addrRow = el('div', 'address-row');
@@ -8574,21 +8989,21 @@
           copyAddrBtn.type = 'button';
           copyAddrBtn.addEventListener('click', () => copyText(guest.address, `Copied address for ${guest.name}`));
           addrRow.appendChild(copyAddrBtn);
-          infoSec.appendChild(addrRow);
+          infoCard.appendChild(addrRow);
         }
         if (guest.email) {
           const emailWrap = el('div', 'guest-meta');
           const mail = el('a', 'contact-link', guest.email);
           mail.href = `mailto:${guest.email}`;
           emailWrap.appendChild(mail);
-          infoSec.appendChild(emailWrap);
+          infoCard.appendChild(emailWrap);
         }
         if (guest.phone) {
           const phoneWrap = el('div', 'guest-meta');
           const tel = el('a', 'contact-link', guest.phone);
           tel.href = `tel:${guest.phone.replace(/[^\d+]/g, '')}`;
           phoneWrap.appendChild(tel);
-          infoSec.appendChild(phoneWrap);
+          infoCard.appendChild(phoneWrap);
         }
         if (hasExtraEvents) {
           const extraWrap = el('div', 'extra-events-pills');
@@ -8606,19 +9021,31 @@
                 : 'pill pill-lavender pill-mini';
             extraWrap.appendChild(el('span', slepCls, slepBits.join(' · ')));
           }
-          infoSec.appendChild(extraWrap);
+          infoCard.appendChild(extraWrap);
         }
         if (guest.notes) {
-          infoSec.appendChild(el('div', 'detail-note-box', guest.notes));
+          infoCard.appendChild(el('div', 'detail-note-box', guest.notes));
         }
 
+        infoSec.appendChild(infoCard);
         sectionsWrap.appendChild(infoSec);
       }
+
+      // 4. Separated Destructive Action (Apple HIG safe placement at bottom of scroll body)
+      const dangerGroup = el('div', 'detail-destructive-group');
+      const delGuestBtn = el('button', 'detail-destructive-btn', 'Delete Guest');
+      delGuestBtn.type = 'button';
+      delGuestBtn.addEventListener('click', () => {
+        detailModal.close();
+        openDeleteGuestModal(guest);
+      });
+      dangerGroup.appendChild(delGuestBtn);
+      sectionsWrap.appendChild(dangerGroup);
     }
 
     detailModalBody.replaceChildren(sectionsWrap);
 
-    // Footer actions
+    // Sticky Footer: Single Safe Primary Action (Apple HIG non-destructive footer)
     const footerWrap = el('div', 'detail-footer-actions');
     if (guest) {
       const editGuestBtn = el('button', 'btn btn-primary', 'Edit Guest Setup');
@@ -8628,16 +9055,8 @@
         openGuestModalForEdit(guest);
       });
       footerWrap.appendChild(editGuestBtn);
-
-      const delGuestBtn = el('button', 'btn btn-danger', 'Delete Guest');
-      delGuestBtn.type = 'button';
-      delGuestBtn.addEventListener('click', () => {
-        detailModal.close();
-        openDeleteGuestModal(guest);
-      });
-      footerWrap.appendChild(delGuestBtn);
     } else if (focusedRsvp) {
-      const addListBtn = el('button', 'btn btn-primary', '+ Add to Guest List');
+      const addListBtn = el('button', 'btn btn-primary', 'Add to Guest List');
       addListBtn.type = 'button';
       addListBtn.addEventListener('click', () => {
         detailModal.close();
@@ -8655,11 +9074,7 @@
       footerWrap.appendChild(addListBtn);
     }
 
-    const doneBtn = el('button', 'btn', 'Done');
-    doneBtn.type = 'button';
-    doneBtn.addEventListener('click', () => detailModal.close());
-    footerWrap.appendChild(doneBtn);
-
+    detailModalFooter.hidden = footerWrap.childElementCount === 0;
     detailModalFooter.replaceChildren(footerWrap);
   }
 
