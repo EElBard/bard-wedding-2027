@@ -1932,6 +1932,13 @@ test('admin.html includes mobile navigation, mobile sort bars, card layout, and 
   assert.equal(html.includes('id="guest-modal-farewell"'), true);
   assert.equal(html.includes('id="guest-modal-slep"'), true);
   assert.equal(html.includes('id="guest-modal-slep-likelihood"'), true);
+  assert.equal(html.includes('id="detail-modal"'), true);
+  assert.equal(html.includes('id="notes-kpis"'), true);
+  assert.equal(html.includes('id="activity-kpis"'), true);
+  assert.equal(html.includes('id="btn-bach-mobile-analytics"'), true);
+  assert.equal(html.includes('mobile-status-compact'), true);
+  assert.equal(html.includes('syncKpiToggleState'), true);
+  assert.equal(html.includes('openDetailSheet'), true);
 });
 
 
