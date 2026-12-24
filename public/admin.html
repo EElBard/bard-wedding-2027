@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>The Royal Ledger — Ethan &amp; Holly Admin</title>
 <link rel="icon" href="/favicon.ico" sizes="32x32">
@@ -43,6 +43,11 @@
     box-sizing: border-box;
     margin: 0;
     padding: 0;
+    -webkit-tap-highlight-color: rgba(200, 151, 58, 0.16);
+  }
+
+  html {
+    overflow-x: clip;
   }
 
   body {
@@ -56,6 +61,7 @@
     font-size: 14px;
     line-height: 1.5;
     min-height: 100vh;
+    overflow-x: clip;
   }
 
   .visually-hidden {
@@ -388,11 +394,13 @@
   /* Tab panels sit in a single grid cell; ZERO padding/border/margin/bg on [role="tabpanel"] itself */
   .tabpanel-stack {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   [role="tabpanel"] {
     grid-area: 1 / 1;
     min-width: 0;
+    max-width: 100%;
     z-index: 1;
   }
 
@@ -406,6 +414,8 @@
     display: flex;
     flex-direction: column;
     gap: 1.25rem;
+    min-width: 0;
+    max-width: 100%;
   }
 
   /* ---- KPI CARDS ---- */
@@ -491,6 +501,8 @@
     border-radius: 3px;
     padding: 1.15rem 1.25rem;
     box-shadow: var(--shadow-sm);
+    min-width: 0;
+    max-width: 100%;
   }
 
   .section-head {
@@ -524,6 +536,8 @@
     gap: 0.9rem;
     flex-wrap: wrap;
     margin-bottom: 0.9rem;
+    min-width: 0;
+    max-width: 100%;
   }
 
   .toolbar-left {
@@ -532,6 +546,8 @@
     gap: 0.7rem;
     flex-wrap: wrap;
     flex: 1;
+    min-width: 0;
+    max-width: 100%;
   }
 
   .toolbar-right {
@@ -543,7 +559,7 @@
 
   .search-input {
     min-width: 240px;
-    flex: 0 1 300px;
+    flex: 0 1 360px;
     padding: 0.45rem 0.75rem;
     border: 1px solid var(--border-gold);
     border-radius: 3px;
@@ -564,6 +580,8 @@
     align-items: center;
     gap: 0.35rem;
     flex-wrap: wrap;
+    min-width: 0;
+    max-width: 100%;
   }
 
   .filter-chip {
@@ -1018,7 +1036,7 @@
   /* ---- DIETARY & NOTES CARDS ---- */
   .notes-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
     gap: 0.9rem;
   }
 
@@ -1867,6 +1885,228 @@
     }
   }
 
+  /* ---- NOTION METADATA, CONTACT & EXTRA EVENT STYLES ---- */
+  .contact-link {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: rgba(200, 151, 58, 0.55);
+    text-underline-offset: 2px;
+    word-break: break-all;
+  }
+
+  .contact-link:hover {
+    color: var(--gold-ink);
+    text-decoration-color: var(--gold);
+  }
+
+  .address-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.45rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .address-row .address-line {
+    margin-bottom: 0;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .btn-copy-inline {
+    flex-shrink: 0;
+    min-height: 24px;
+    padding: 0.14rem 0.45rem;
+    border-radius: 3px;
+    border: 1px solid var(--border-soft);
+    background: var(--parchment-soft);
+    color: var(--ink-muted);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.68rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+  }
+
+  .btn-copy-inline:hover {
+    background: var(--parchment);
+    border-color: var(--gold);
+    color: var(--ink);
+  }
+
+  .extra-events-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.28rem;
+    margin-top: 0.3rem;
+  }
+
+  .pill-mini {
+    font-size: 0.68rem;
+    padding: 0.1rem 0.45rem;
+  }
+
+  .pill-gold {
+    background: rgba(200, 151, 58, 0.16);
+    border-color: rgba(200, 151, 58, 0.5);
+    color: var(--gold-ink);
+  }
+
+  .std-meta-line {
+    font-size: 0.72rem;
+    color: var(--ink-muted);
+    line-height: 1.3;
+  }
+
+  .guest-extra-details {
+    background: rgba(255, 253, 249, 0.8);
+    border: 1px solid var(--border-gold);
+    border-radius: 3px;
+    padding: 0.7rem 0.85rem;
+  }
+
+  .guest-extra-details summary {
+    font-family: 'Cinzel', serif;
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold-ink);
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    min-height: 28px;
+  }
+
+  .guest-extra-details summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .guest-extra-details summary::after {
+    content: '▾';
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+    color: var(--ink-muted);
+    transition: transform 0.16s ease;
+  }
+
+  .guest-extra-details[open] summary::after {
+    transform: rotate(180deg);
+  }
+
+  .guest-extra-body {
+    margin-top: 0.75rem;
+    padding-top: 0.7rem;
+    border-top: 1px solid rgba(212, 168, 85, 0.25);
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .extra-switches-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.55rem;
+  }
+
+  /* ---- MOBILE OVERFLOW MENU & BOTTOM NAV (HIDDEN ON DESKTOP) ---- */
+  .mobile-topbar-actions {
+    display: none;
+    align-items: center;
+    gap: 0.45rem;
+    flex-shrink: 0;
+  }
+
+  .mobile-more-wrap {
+    position: relative;
+  }
+
+  .mobile-more-btn {
+    min-width: 40px;
+    min-height: 40px;
+    padding: 0 0.55rem;
+    font-size: 1.15rem;
+    letter-spacing: 0;
+    line-height: 1;
+  }
+
+  .mobile-more-menu {
+    position: absolute;
+    top: calc(100% + 0.4rem);
+    right: 0;
+    min-width: 220px;
+    background: #fffdf9;
+    border: 1px solid var(--border-gold);
+    border-radius: 10px;
+    box-shadow: 0 14px 36px rgba(58, 42, 26, 0.2);
+    padding: 0.35rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    z-index: 120;
+  }
+
+  .mobile-more-item {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    width: 100%;
+    min-height: 44px;
+    padding: 0.55rem 0.8rem;
+    border: 0;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--ink);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 500;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .mobile-more-item:hover,
+  .mobile-more-item:active {
+    background: var(--parchment);
+  }
+
+  .mobile-more-divider {
+    height: 1px;
+    background: rgba(212, 168, 85, 0.28);
+    margin: 0.2rem 0.4rem;
+  }
+
+  .mobile-bottom-nav {
+    display: none;
+  }
+
+  .mobile-sort-bar {
+    display: none;
+  }
+
+  .matrix-scroll-hint {
+    display: none;
+  }
+
+  /* ---- STICKY FIRST COLUMN IN BACH SCHEDULE MATRIX ---- */
+  .matrix-table th:first-child,
+  .matrix-table td:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    background: #fffdf9;
+    box-shadow: 2px 0 6px rgba(58, 42, 26, 0.06);
+  }
+
+  .matrix-table thead th:first-child {
+    background: var(--parchment);
+    z-index: 3;
+  }
+
   /* ---- RESPONSIVE ADJUSTMENTS ---- */
   @media (max-width: 1120px) {
     .kpi-grid {
@@ -1877,21 +2117,725 @@
     }
   }
 
+  /* ---- MOBILE APP SHELL & CARD LAYOUT (<= 860px) ---- */
+  @media (max-width: 860px) {
+    .topbar-inner {
+      padding: 0.55rem 0.85rem;
+      gap: 0.5rem;
+      flex-wrap: nowrap;
+    }
+
+    .brand-group {
+      gap: 0.45rem;
+      min-width: 0;
+      flex: 1;
+      flex-wrap: nowrap;
+    }
+
+    .brand-eyebrow {
+      display: none;
+    }
+
+    .brand-title {
+      font-size: 1.08rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .status-badge {
+      padding: 0.22rem 0.55rem;
+      font-size: 0.7rem;
+      gap: 0.32rem;
+      flex-shrink: 0;
+    }
+
+    .topbar-actions {
+      display: none;
+    }
+
+    .mobile-topbar-actions {
+      display: flex;
+    }
+
+    .mobile-topbar-actions .btn-primary {
+      min-height: 40px;
+      padding: 0.4rem 0.75rem;
+      font-size: 0.66rem;
+      letter-spacing: 0.08em;
+      border-radius: 7px;
+    }
+
+    .tablist {
+      display: none;
+    }
+
+    .main-shell {
+      padding: 0.8rem 0.75rem calc(88px + env(safe-area-inset-bottom));
+    }
+
+    .panel-inner {
+      gap: 0.9rem;
+    }
+
+    .section-card {
+      padding: 0.85rem 0.8rem;
+      border-radius: 10px;
+    }
+
+    .section-head {
+      margin-bottom: 0.7rem;
+      gap: 0.5rem;
+    }
+
+    .section-head h2 {
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+    }
+
+    .section-head p {
+      font-size: 0.8rem;
+    }
+
+    /* Mobile Fixed Bottom Navigation Bar */
+    .mobile-bottom-nav {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      position: fixed;
+      inset: auto 0 0 0;
+      z-index: 60;
+      background: rgba(253, 246, 236, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border-gold);
+      box-shadow: 0 -4px 20px rgba(58, 42, 26, 0.08);
+      padding: 0.25rem 0.25rem calc(0.28rem + env(safe-area-inset-bottom));
+      gap: 0.15rem;
+    }
+
+    .mobile-nav-btn {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.14rem;
+      min-height: 52px;
+      padding: 0.3rem 0.15rem 0.25rem;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: 'Inter', sans-serif;
+      cursor: pointer;
+      transition: background-color 0.15s, color 0.15s;
+    }
+
+    .mobile-nav-btn[aria-current="page"] {
+      background: rgba(200, 151, 58, 0.16);
+      color: var(--ink);
+    }
+
+    .mobile-nav-btn[aria-current="page"]::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 24%;
+      right: 24%;
+      height: 3px;
+      border-radius: 0 0 3px 3px;
+      background: var(--gold);
+    }
+
+    .mobile-nav-icon {
+      font-size: 1.05rem;
+      line-height: 1;
+    }
+
+    .mobile-nav-label {
+      font-size: 0.64rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      line-height: 1.1;
+      white-space: nowrap;
+    }
+
+    .mobile-nav-badge {
+      font-size: 0.6rem;
+      font-weight: 600;
+      color: var(--gold-ink);
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+    }
+
+    /* Mobile Search & Horizontal Filter Rail */
+    .toolbar {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.6rem;
+      margin-bottom: 0.85rem;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+    }
+
+    .toolbar-left {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.55rem;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+    }
+
+    .search-input {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      flex: none;
+      min-height: 44px;
+      padding: 0.6rem 0.85rem;
+      font-size: 16px;
+      border-radius: 8px;
+    }
+
+    .chip-group {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      gap: 0.4rem;
+      padding: 0.1rem 0.05rem 0.25rem;
+      scroll-snap-type: x proximity;
+    }
+
+    .chip-group::-webkit-scrollbar {
+      display: none;
+    }
+
+    .filter-chip {
+      flex: 0 0 auto;
+      scroll-snap-align: start;
+      min-height: 36px;
+      padding: 0.35rem 0.85rem;
+      font-size: 0.82rem;
+    }
+
+    .toolbar-right {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      width: 100%;
+    }
+
+    .toolbar-right .btn {
+      min-height: 40px;
+      padding: 0.42rem 0.75rem;
+      font-size: 0.65rem;
+      border-radius: 7px;
+      flex: 1;
+    }
+
+    .mobile-sort-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      width: 100%;
+      margin-bottom: 0.75rem;
+    }
+
+    .mobile-sort-label {
+      font-family: 'Cinzel', serif;
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold-ink);
+      white-space: nowrap;
+    }
+
+    .mobile-sort-select {
+      flex: 1;
+      min-width: 0;
+      min-height: 40px;
+      padding: 0.4rem 0.65rem;
+      border: 1px solid var(--border-gold);
+      border-radius: 7px;
+      background: #fffdf9;
+      color: var(--ink);
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+    }
+
+    .mobile-sort-dir {
+      min-width: 44px;
+      min-height: 40px;
+      border-radius: 7px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.88rem;
+      letter-spacing: 0;
+    }
+
+    /* ---- ZERO-HORIZONTAL-SCROLL MOBILE CARD VIEW FOR ALL TABLES ---- */
+    .table-scroll {
+      overflow: visible;
+      border: 0;
+      background: transparent;
+      border-radius: 0;
+    }
+
+    .ledger-table {
+      display: block;
+      min-inline-size: 0;
+      width: 100%;
+    }
+
+    .ledger-table thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+
+    .ledger-table tbody {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .ledger-table tbody tr {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 0.5rem 0.65rem;
+      background: #fffdf9;
+      border: 1px solid var(--border-gold);
+      border-radius: 10px;
+      padding: 0.85rem 0.9rem;
+      box-shadow: 0 2px 10px rgba(58, 42, 26, 0.06);
+    }
+
+    .ledger-table tbody tr:last-child {
+      border-bottom: 1px solid var(--border-gold);
+    }
+
+    .ledger-table tbody tr:hover {
+      background: #fffdf9;
+    }
+
+    .ledger-table td,
+    #guests-table td,
+    #bach-table td {
+      display: block;
+      padding: 0;
+      border: 0;
+      min-width: 0;
+    }
+
+    .ledger-table td.cell-empty {
+      display: none !important;
+    }
+
+    .ledger-table td.cell-primary {
+      grid-column: 1 / 2;
+      align-self: start;
+    }
+
+    .ledger-table td.cell-primary .guest-name {
+      font-size: 0.98rem;
+      line-height: 1.3;
+    }
+
+    .ledger-table td.cell-status {
+      grid-column: 2 / 3;
+      justify-self: end;
+      align-self: start;
+      text-align: right;
+    }
+
+    .ledger-table td.cell-event-badge {
+      grid-column: 1 / -1;
+      order: -2;
+    }
+
+    .ledger-table td.cell-full,
+    .ledger-table td.cell-kv,
+    .ledger-table td.cell-contact,
+    .ledger-table td.cell-notes,
+    .ledger-table td.cell-rsvps,
+    .ledger-table td.cell-group {
+      grid-column: 1 / -1;
+    }
+
+    .ledger-table td.cell-kv[data-label]::before,
+    .ledger-table td.cell-contact[data-label]::before,
+    .ledger-table td.cell-notes[data-label]::before,
+    .ledger-table td.cell-rsvps[data-label]::before {
+      content: attr(data-label);
+      display: block;
+      font-family: 'Cinzel', serif;
+      font-size: 0.6rem;
+      font-weight: 600;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--gold-ink);
+      margin-bottom: 0.2rem;
+    }
+
+    .ledger-table td.party-cell {
+      white-space: normal;
+    }
+
+    .ledger-table td.notes-cell {
+      max-width: none;
+      background: var(--parchment-soft);
+      border-left: 3px solid var(--gold);
+      border-radius: 5px;
+      padding: 0.55rem 0.7rem !important;
+      font-size: 0.85rem;
+    }
+
+    .ledger-table td.contact-cell {
+      max-width: none;
+      background: rgba(250, 241, 223, 0.52);
+      border: 1px solid rgba(212, 168, 85, 0.28);
+      border-radius: 7px;
+      padding: 0.55rem 0.7rem !important;
+      font-size: 0.84rem;
+    }
+
+    /* Guest Setup Mobile Card: Clean Toggle Wells */
+    #guests-table tbody tr {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.55rem 0.6rem;
+    }
+
+    #guests-table td.cell-primary {
+      grid-column: 1 / -1;
+    }
+
+    #guests-table td.cell-group {
+      grid-column: 1 / -1;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    #guests-table td.cell-sent {
+      grid-column: 1 / -1;
+      background: var(--parchment-soft);
+      border: 1px solid rgba(212, 168, 85, 0.32);
+      border-radius: 8px;
+      padding: 0.55rem 0.7rem !important;
+    }
+
+    #guests-table td.cell-sent .switch-stack {
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.45rem 0.75rem;
+    }
+
+    #guests-table td.cell-wedding,
+    #guests-table td.cell-bach {
+      grid-column: span 1;
+      background: rgba(250, 241, 223, 0.62);
+      border: 1px solid rgba(212, 168, 85, 0.32);
+      border-radius: 8px;
+      padding: 0.55rem 0.65rem !important;
+    }
+
+    #guests-table td.cell-wedding::before,
+    #guests-table td.cell-bach::before {
+      content: attr(data-label);
+      display: block;
+      font-family: 'Cinzel', serif;
+      font-size: 0.6rem;
+      font-weight: 600;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--gold-ink);
+      margin-bottom: 0.35rem;
+    }
+
+    #guests-table .switch-inline {
+      min-height: 36px;
+      font-size: 0.84rem;
+      gap: 0.5rem;
+    }
+
+    #guests-table td.cell-rsvps .rsvp-status-stack {
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+
+    /* Card Action Bar */
+    .ledger-table td.cell-actions {
+      grid-column: 1 / -1;
+      padding-top: 0.6rem !important;
+      margin-top: 0.15rem;
+      border-top: 1px solid rgba(212, 168, 85, 0.28);
+    }
+
+    #wedding-table .row-actions,
+    #bach-table .row-actions,
+    #guests-table .row-actions,
+    #activity-table .row-actions {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+      gap: 0.45rem;
+      min-width: 0;
+      max-width: none;
+      width: 100%;
+    }
+
+    .ledger-table .row-actions .btn {
+      min-height: 40px;
+      padding: 0.45rem 0.55rem;
+      font-size: 0.64rem;
+      letter-spacing: 0.07em;
+      border-radius: 7px;
+      width: 100%;
+    }
+
+    .btn-copy-inline {
+      min-height: 32px;
+      padding: 0.25rem 0.6rem;
+      font-size: 0.74rem;
+      border-radius: 6px;
+    }
+
+    /* Bach Schedule Matrix mobile ergonomics */
+    .matrix-scroll-hint {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      margin-bottom: 0.45rem;
+    }
+
+    .matrix-table {
+      min-inline-size: 560px;
+      font-size: 0.78rem;
+    }
+
+    .matrix-table th:first-child,
+    .matrix-table td:first-child {
+      min-width: 132px;
+      max-width: 155px;
+      padding-left: 0.65rem;
+    }
+
+    /* Toasts float cleanly above mobile bottom bar */
+    [popover].toast {
+      inset: auto 0.75rem calc(74px + env(safe-area-inset-bottom)) 0.75rem;
+      width: auto;
+      border-radius: 8px;
+    }
+  }
+
   @media (max-width: 720px) {
-    .main-shell { padding: 1rem; }
-    .topbar-inner { padding: 0.8rem 1rem; }
+    /* Symmetrical Hero + 2x2 KPI Grid (zero dangling 5th card!) */
     .kpi-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.6rem;
     }
-    .form-grid-2,
-    .modal-events-grid {
-      grid-template-columns: 1fr;
+
+    .kpi-card {
+      padding: 0.72rem 0.82rem;
+      border-radius: 9px;
+      gap: 0.2rem;
     }
+
+    .kpi-card:first-child {
+      grid-column: 1 / -1;
+      padding: 0.85rem 0.95rem;
+    }
+
+    .kpi-card:first-child .kpi-value {
+      font-size: 2rem;
+    }
+
+    .kpi-label {
+      font-size: 0.58rem;
+      letter-spacing: 0.13em;
+    }
+
+    .kpi-value {
+      font-size: 1.55rem;
+    }
+
+    .kpi-sub {
+      font-size: 0.74rem;
+      line-height: 1.32;
+    }
+
+    /* Bach Stop Bars: compact 2-row grid (title + count on top, bar below) */
     .stop-bar-btn {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 0.45rem 0.65rem;
+      padding: 0.72rem 0.8rem;
+      border-radius: 8px;
+    }
+
+    .stop-track {
+      grid-column: 1 / -1;
+      order: 3;
+    }
+
+    .stop-count {
+      text-align: right;
+      min-width: 0;
+    }
+
+    .stop-detail-box {
+      padding: 0.85rem;
+      border-radius: 8px;
+    }
+
+    /* Notes card head wraps cleanly */
+    .note-card-head {
+      flex-direction: column;
+      align-items: flex-start;
       gap: 0.45rem;
     }
-    .stop-count { text-align: left; }
+
+    .note-card-foot .btn {
+      min-height: 36px;
+      padding: 0.35rem 0.75rem;
+      border-radius: 6px;
+    }
+
+    /* Bottom-Sheet Modals on Mobile */
+    dialog:modal,
+    dialog#guest-modal:modal {
+      width: 100vw;
+      max-width: 100vw;
+      max-height: 92dvh;
+      margin: auto 0 0 0;
+      border-radius: 16px 16px 0 0;
+      border-inline: none;
+      border-bottom: none;
+    }
+
+    .modal-header {
+      position: relative;
+      padding: 1.15rem 1rem 0.8rem;
+      flex-shrink: 0;
+    }
+
+    .modal-header::before {
+      content: '';
+      position: absolute;
+      top: 0.42rem;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 38px;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(125, 86, 16, 0.28);
+    }
+
+    .modal-header h2 {
+      font-size: 1.05rem;
+      line-height: 1.25;
+    }
+
+    .modal-close-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+
+    .modal-body {
+      padding: 1rem;
+      -webkit-overflow-scrolling: touch;
+      flex: 1;
+    }
+
+    .form-grid-2,
+    .modal-events-grid,
+    .extra-switches-grid {
+      grid-template-columns: 1fr;
+    }
+
+    /* Prevent iOS Safari input auto-zoom (must be >= 16px) */
+    .field input[type="text"],
+    .field input[type="email"],
+    .field input[type="tel"],
+    .field select,
+    .field textarea,
+    .party-member-input-row input {
+      font-size: 16px;
+      min-height: 44px;
+      padding: 0.6rem 0.75rem;
+      border-radius: 7px;
+    }
+
+    .invite-type-btn {
+      min-height: 42px;
+      font-size: 0.7rem;
+    }
+
+    .switch-inline,
+    .checkbox-field,
+    .modal-party-item {
+      min-height: 42px;
+    }
+
+    .guest-link-preview-row {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.4rem;
+    }
+
+    .guest-link-preview-row .btn {
+      min-height: 38px;
+      width: 100%;
+    }
+
+    .modal-footer {
+      flex-wrap: wrap;
+      padding: 0.8rem 1rem calc(0.85rem + env(safe-area-inset-bottom));
+      gap: 0.5rem;
+      flex-shrink: 0;
+    }
+
+    .modal-footer .btn {
+      min-height: 44px;
+      flex: 1 1 calc(50% - 0.3rem);
+      border-radius: 8px;
+      font-size: 0.7rem;
+    }
+
+    .modal-footer .modal-footer-delete {
+      order: 3;
+      flex: 1 1 100%;
+      margin-right: 0;
+    }
+
+    .setup-banner {
+      padding: 0.95rem 1rem;
+      border-radius: 9px;
+      gap: 0.85rem;
+    }
+
+    .setup-banner-actions {
+      width: 100%;
+    }
+
+    .setup-banner-actions .btn {
+      flex: 1;
+      min-height: 42px;
+    }
   }
 
   /* ---- PRINT CATERING SHEET ---- */
@@ -1902,10 +2846,13 @@
       font-size: 11pt;
     }
     .topbar,
+    .mobile-bottom-nav,
+    .mobile-sort-bar,
     .setup-banner,
     .tablist,
     .toolbar,
     .btn,
+    .btn-copy-inline,
     .row-actions,
     .toast-region {
       display: none !important;
@@ -1945,6 +2892,29 @@
       <button type="button" id="btn-add-rsvp" class="btn">+ Add RSVP</button>
       <button type="button" id="btn-export-csv" class="btn">⬇ Export CSV</button>
       <a href="/" class="btn">← Wedding Site</a>
+    </div>
+
+    <div class="mobile-topbar-actions">
+      <button type="button" id="btn-mobile-add-guest" class="btn btn-primary">+ Guest</button>
+      <div class="mobile-more-wrap">
+        <button
+          type="button"
+          id="btn-mobile-more"
+          class="btn mobile-more-btn"
+          aria-haspopup="menu"
+          aria-expanded="false"
+          aria-controls="mobile-more-menu"
+          aria-label="More actions"
+        >⋯</button>
+        <div id="mobile-more-menu" class="mobile-more-menu" role="menu" hidden>
+          <button type="button" id="btn-mobile-refresh" class="mobile-more-item" role="menuitem">↻ Refresh Ledger</button>
+          <button type="button" id="btn-mobile-add-rsvp" class="mobile-more-item" role="menuitem">+ Add / Log RSVP</button>
+          <button type="button" id="btn-mobile-export-csv" class="mobile-more-item" role="menuitem">⬇ Export Current CSV</button>
+          <button type="button" id="btn-mobile-exit-preview" class="mobile-more-item" role="menuitem" hidden>✕ Exit Preview Mode</button>
+          <div class="mobile-more-divider" role="separator"></div>
+          <a href="/" class="mobile-more-item" role="menuitem">← Wedding Site</a>
+        </div>
+      </div>
     </div>
   </div>
 </header>
@@ -2014,6 +2984,17 @@
               <div class="toolbar-right">
                 <button type="button" id="btn-copy-wedding-pending" class="btn btn-sm">Copy Pending Links</button>
               </div>
+            </div>
+
+            <div class="mobile-sort-bar" data-sort-table="wedding-table">
+              <label class="mobile-sort-label" for="wedding-mobile-sort">Sort</label>
+              <select id="wedding-mobile-sort" class="mobile-sort-select" aria-label="Sort wedding guests">
+                <option value="0">Guest Name</option>
+                <option value="1">RSVP Status</option>
+                <option value="2">Party Size</option>
+                <option value="5">Last Updated</option>
+              </select>
+              <button type="button" class="btn btn-sm mobile-sort-dir" aria-label="Toggle sort direction">▲</button>
             </div>
 
             <div class="table-scroll" role="region" aria-labelledby="wedding-caption" tabindex="0">
@@ -2088,6 +3069,7 @@
                 <p>Visual Fri–Sun attendance across all 7 Bach Weekend events for attending guests.</p>
               </div>
             </div>
+            <div class="matrix-scroll-hint">Swipe horizontally to see all 7 stops →</div>
             <div class="matrix-wrap" id="bach-matrix-wrap"></div>
           </div>
 
@@ -2107,6 +3089,18 @@
               <div class="toolbar-right">
                 <button type="button" id="btn-copy-bach-pending" class="btn btn-sm">Copy Pending Links</button>
               </div>
+            </div>
+
+            <div class="mobile-sort-bar" data-sort-table="bach-table">
+              <label class="mobile-sort-label" for="bach-mobile-sort">Sort</label>
+              <select id="bach-mobile-sort" class="mobile-sort-select" aria-label="Sort Bach Weekend guests">
+                <option value="0">Guest Name</option>
+                <option value="1">RSVP Status</option>
+                <option value="2">Party Size</option>
+                <option value="3">Selected Events</option>
+                <option value="6">Last Updated</option>
+              </select>
+              <button type="button" class="btn btn-sm mobile-sort-dir" aria-label="Toggle sort direction">▲</button>
             </div>
 
             <div class="table-scroll" role="region" aria-labelledby="bach-caption" tabindex="0">
@@ -2168,7 +3162,7 @@
           <div class="section-card">
             <div class="toolbar">
               <div class="toolbar-left">
-                <input type="search" id="guests-search" class="search-input" placeholder="Search name, slug, group, address, email, phone, or notes..." aria-label="Search guest setup">
+                <input type="search" id="guests-search" class="search-input" placeholder="Search name, group, address, events..." aria-label="Search guest setup">
                 <div class="chip-group" id="guests-filters" role="group" aria-label="Filter guests">
                   <button type="button" class="filter-chip" data-filter="all" aria-pressed="true">All</button>
                   <button type="button" class="filter-chip" data-filter="group" aria-pressed="false">Couples / Groups</button>
@@ -2178,6 +3172,14 @@
                   <button type="button" class="filter-chip" data-filter="wedding" aria-pressed="false">Wedding</button>
                   <button type="button" class="filter-chip" data-filter="wedding-plusone" aria-pressed="false">Wedding +1</button>
                   <button type="button" class="filter-chip" data-filter="bach" aria-pressed="false">Bach Weekend</button>
+                  <button type="button" class="filter-chip" data-filter="rehearsal" aria-pressed="false">Rehearsal</button>
+                  <button type="button" class="filter-chip" data-filter="farewell" aria-pressed="false">Farewell</button>
+                  <button type="button" class="filter-chip" data-filter="slep" aria-pressed="false">SLEP</button>
+                  <button type="button" class="filter-chip" data-filter="side-ethan" aria-pressed="false">Ethan's Side</button>
+                  <button type="button" class="filter-chip" data-filter="side-holly" aria-pressed="false">Holly's Side</button>
+                  <button type="button" class="filter-chip" data-filter="cat-family" aria-pressed="false">Family</button>
+                  <button type="button" class="filter-chip" data-filter="cat-friend" aria-pressed="false">Friends</button>
+                  <button type="button" class="filter-chip" data-filter="no-std" aria-pressed="false">No STD</button>
                   <button type="button" class="filter-chip" data-filter="both" aria-pressed="false">Both Events</button>
                   <button type="button" class="filter-chip" data-filter="unassigned" aria-pressed="false">Unassigned</button>
                 </div>
@@ -2186,6 +3188,19 @@
                 <button type="button" id="btn-panel-add-guest" class="btn btn-sm btn-primary">+ Add Guest / Party</button>
                 <button type="button" id="btn-export-guests-csv" class="btn btn-sm">⬇ Export Guests CSV</button>
               </div>
+            </div>
+
+            <div class="mobile-sort-bar" data-sort-table="guests-table">
+              <label class="mobile-sort-label" for="guests-mobile-sort">Sort</label>
+              <select id="guests-mobile-sort" class="mobile-sort-select" aria-label="Sort guest setup">
+                <option value="0">Guest Name</option>
+                <option value="1">Group / Side</option>
+                <option value="2">Invite Status</option>
+                <option value="3">Wedding Invite</option>
+                <option value="4">Bach Invite</option>
+                <option value="6">RSVP Status</option>
+              </select>
+              <button type="button" class="btn btn-sm mobile-sort-dir" aria-label="Toggle sort direction">▲</button>
             </div>
 
             <div class="table-scroll" role="region" aria-labelledby="guests-caption" tabindex="0">
@@ -2279,6 +3294,18 @@
               </div>
             </div>
 
+            <div class="mobile-sort-bar" data-sort-table="activity-table">
+              <label class="mobile-sort-label" for="activity-mobile-sort">Sort</label>
+              <select id="activity-mobile-sort" class="mobile-sort-select" aria-label="Sort activity responses">
+                <option value="7">Last Updated</option>
+                <option value="1">Guest Name</option>
+                <option value="0">Event</option>
+                <option value="2">Status</option>
+                <option value="3">Party Size</option>
+              </select>
+              <button type="button" class="btn btn-sm mobile-sort-dir" aria-label="Toggle sort direction">▼</button>
+            </div>
+
             <div class="table-scroll" role="region" aria-labelledby="activity-caption" tabindex="0">
               <table id="activity-table" class="ledger-table">
                 <caption id="activity-caption" class="visually-hidden">All submitted RSVP records across Wedding and Bach Weekend</caption>
@@ -2333,6 +3360,35 @@
     </div>
   </div>
 </main>
+
+<!-- MOBILE BOTTOM NAVIGATION BAR -->
+<nav class="mobile-bottom-nav" id="mobile-bottom-nav" aria-label="Dashboard sections">
+  <button type="button" class="mobile-nav-btn" data-tab-target="tab-wedding" aria-current="page">
+    <span class="mobile-nav-icon" aria-hidden="true">💍</span>
+    <span class="mobile-nav-label">Wedding</span>
+    <span class="mobile-nav-badge" id="mobile-count-wedding">0/0</span>
+  </button>
+  <button type="button" class="mobile-nav-btn" data-tab-target="tab-bach">
+    <span class="mobile-nav-icon" aria-hidden="true">⚔️</span>
+    <span class="mobile-nav-label">Bach</span>
+    <span class="mobile-nav-badge" id="mobile-count-bach">0/0</span>
+  </button>
+  <button type="button" class="mobile-nav-btn" data-tab-target="tab-guests">
+    <span class="mobile-nav-icon" aria-hidden="true">📜</span>
+    <span class="mobile-nav-label">Guests</span>
+    <span class="mobile-nav-badge" id="mobile-count-guests">0</span>
+  </button>
+  <button type="button" class="mobile-nav-btn" data-tab-target="tab-notes">
+    <span class="mobile-nav-icon" aria-hidden="true">🍽️</span>
+    <span class="mobile-nav-label">Notes</span>
+    <span class="mobile-nav-badge" id="mobile-count-notes">0</span>
+  </button>
+  <button type="button" class="mobile-nav-btn" data-tab-target="tab-activity">
+    <span class="mobile-nav-icon" aria-hidden="true">🕒</span>
+    <span class="mobile-nav-label">Activity</span>
+    <span class="mobile-nav-badge" id="mobile-count-activity">0</span>
+  </button>
+</nav>
 
 <!-- ADD / EDIT RSVP MODAL -->
 <dialog id="rsvp-modal" closedby="any" aria-labelledby="rsvp-modal-title">
@@ -2514,9 +3570,29 @@
             id="guest-modal-group"
             maxlength="80"
             list="guest-group-options"
-            placeholder="e.g. Ethan's Family, Friends"
+            placeholder="e.g. Ethan's Family, Mutual Friends"
           >
           <datalist id="guest-group-options"></datalist>
+        </div>
+      </div>
+
+      <div class="form-grid-2">
+        <div class="field">
+          <label for="guest-modal-category">Category</label>
+          <select id="guest-modal-category">
+            <option value="">— Unspecified —</option>
+            <option value="Family">Family</option>
+            <option value="Friend">Friend</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="guest-modal-side">Side</label>
+          <select id="guest-modal-side">
+            <option value="">— Unspecified —</option>
+            <option value="Ethan">Ethan</option>
+            <option value="Holly">Holly</option>
+            <option value="Ethan & Holly">Ethan &amp; Holly</option>
+          </select>
         </div>
       </div>
 
@@ -2576,11 +3652,26 @@
       </div>
 
       <div class="guest-event-box">
-        <div class="guest-event-box-title">Invite Delivery Status</div>
-        <label class="switch-inline" for="guest-modal-invite-sent">
-          <input type="checkbox" switch id="guest-modal-invite-sent">
-          <span id="guest-modal-invite-sent-text">Invite Not Sent Yet</span>
-        </label>
+        <div class="guest-event-box-title">Invite &amp; Save the Date Delivery</div>
+        <div class="form-grid-2">
+          <label class="switch-inline" for="guest-modal-invite-sent">
+            <input type="checkbox" switch id="guest-modal-invite-sent">
+            <span id="guest-modal-invite-sent-text">Invite Not Sent Yet</span>
+          </label>
+          <label class="switch-inline" for="guest-modal-std-sent">
+            <input type="checkbox" switch id="guest-modal-std-sent">
+            <span id="guest-modal-std-sent-text">Save the Date Not Sent</span>
+          </label>
+        </div>
+        <div class="field">
+          <label for="guest-modal-std-method">Save the Date Method</label>
+          <input
+            type="text"
+            id="guest-modal-std-method"
+            maxlength="120"
+            placeholder="e.g. Text, Holly, Text, Discord, Family"
+          >
+        </div>
       </div>
 
       <div class="form-grid-2">
@@ -2608,6 +3699,58 @@
           </label>
         </div>
       </div>
+
+      <details class="guest-extra-details" id="guest-modal-extra-details">
+        <summary>Other Events &amp; Engagement Party (SLEP)</summary>
+        <div class="guest-extra-body">
+          <div class="extra-switches-grid">
+            <label class="switch-inline" for="guest-modal-rehearsal">
+              <input type="checkbox" switch id="guest-modal-rehearsal">
+              <span>Rehearsal Dinner</span>
+            </label>
+            <label class="switch-inline" for="guest-modal-farewell">
+              <input type="checkbox" switch id="guest-modal-farewell">
+              <span>Farewell Party</span>
+            </label>
+            <label class="switch-inline" for="guest-modal-slep">
+              <input type="checkbox" switch id="guest-modal-slep">
+              <span>Engagement Party (SLEP)</span>
+            </label>
+            <label class="switch-inline" for="guest-modal-slep-std">
+              <input type="checkbox" switch id="guest-modal-slep-std">
+              <span>SLEP Save the Date Sent</span>
+            </label>
+          </div>
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="guest-modal-slep-status">SLEP RSVP Status</label>
+              <select id="guest-modal-slep-status">
+                <option value="">— None —</option>
+                <option value="Addressed">Addressed</option>
+                <option value="Sent">Sent</option>
+                <option value="Attending">Attending</option>
+                <option value="Declined">Declined</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="guest-modal-slep-likelihood">SLEP Likelihood (1–10)</label>
+              <select id="guest-modal-slep-likelihood">
+                <option value="">— Unrated —</option>
+                <option value="1">1 — Very unlikely</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5 — Maybe</option>
+                <option value="6">6</option>
+                <option value="7">7</option>
+                <option value="8">8</option>
+                <option value="9">9</option>
+                <option value="10">10 — Definitely</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </details>
 
       <div class="guest-link-preview" id="guest-link-preview"></div>
 
@@ -2721,6 +3864,16 @@
   const btnPreviewSample = document.getElementById('btn-preview-sample');
   const btnRetryDb      = document.getElementById('btn-retry-db');
 
+  const btnMobileAddGuest    = document.getElementById('btn-mobile-add-guest');
+  const btnMobileMore        = document.getElementById('btn-mobile-more');
+  const mobileMoreMenu       = document.getElementById('mobile-more-menu');
+  const btnMobileRefresh     = document.getElementById('btn-mobile-refresh');
+  const btnMobileAddRsvp     = document.getElementById('btn-mobile-add-rsvp');
+  const btnMobileExportCsv   = document.getElementById('btn-mobile-export-csv');
+  const btnMobileExitPreview = document.getElementById('btn-mobile-exit-preview');
+  const mobileBottomNav      = document.getElementById('mobile-bottom-nav');
+  const mobileNavBtns        = [...mobileBottomNav.querySelectorAll('.mobile-nav-btn')];
+
   const tablist = document.querySelector('[role="tablist"]');
   const tabs    = [...tablist.querySelectorAll('[role="tab"]')];
   const panels  = [...document.querySelectorAll('[role="tabpanel"]')];
@@ -2778,6 +3931,8 @@
   const guestModalName             = document.getElementById('guest-modal-name');
   const guestModalGroup            = document.getElementById('guest-modal-group');
   const guestGroupOptions          = document.getElementById('guest-group-options');
+  const guestModalCategory         = document.getElementById('guest-modal-category');
+  const guestModalSide             = document.getElementById('guest-modal-side');
   const guestModalSlug             = document.getElementById('guest-modal-slug');
   const guestSlugEditNote          = document.getElementById('guest-slug-edit-note');
   const guestModalEmail            = document.getElementById('guest-modal-email');
@@ -2785,12 +3940,22 @@
   const guestModalAddress          = document.getElementById('guest-modal-address');
   const guestModalInviteSent       = document.getElementById('guest-modal-invite-sent');
   const guestModalInviteSentText   = document.getElementById('guest-modal-invite-sent-text');
+  const guestModalStdSent          = document.getElementById('guest-modal-std-sent');
+  const guestModalStdSentText      = document.getElementById('guest-modal-std-sent-text');
+  const guestModalStdMethod        = document.getElementById('guest-modal-std-method');
   const guestModalWedding          = document.getElementById('guest-modal-wedding');
   const guestModalWeddingPlusOne   = document.getElementById('guest-modal-wedding-plusone');
   const guestModalWeddingPlusLabel = document.getElementById('guest-modal-wedding-plusone-label');
   const guestModalBach             = document.getElementById('guest-modal-bach');
   const guestModalBachPlusOne      = document.getElementById('guest-modal-bach-plusone');
   const guestModalBachPlusLabel    = document.getElementById('guest-modal-bach-plusone-label');
+  const guestModalExtraDetails     = document.getElementById('guest-modal-extra-details');
+  const guestModalRehearsal        = document.getElementById('guest-modal-rehearsal');
+  const guestModalFarewell         = document.getElementById('guest-modal-farewell');
+  const guestModalSlep             = document.getElementById('guest-modal-slep');
+  const guestModalSlepStd          = document.getElementById('guest-modal-slep-std');
+  const guestModalSlepStatus       = document.getElementById('guest-modal-slep-status');
+  const guestModalSlepLikelihood   = document.getElementById('guest-modal-slep-likelihood');
   const guestLinkPreview           = document.getElementById('guest-link-preview');
   const guestModalNotes            = document.getElementById('guest-modal-notes');
   const guestModalDeleteBtn        = document.getElementById('guest-modal-delete');
@@ -3129,8 +4294,18 @@
     }
   }
 
-  // ---- ACCESSIBLE TABS ----
-  function selectTab(targetTab, { moveFocus = false } = {}) {
+  // ---- ACCESSIBLE TABS & MOBILE BOTTOM NAV ----
+  function syncMobileBottomNav(targetId) {
+    for (const btn of mobileNavBtns) {
+      if (btn.dataset.tabTarget === targetId) {
+        btn.setAttribute('aria-current', 'page');
+      } else {
+        btn.removeAttribute('aria-current');
+      }
+    }
+  }
+
+  function selectTab(targetTab, { moveFocus = false, scrollTopOnMobile = false } = {}) {
     const targetId = targetTab.id;
     state.activeTab = targetId.replace('tab-', '');
 
@@ -3140,6 +4315,8 @@
       tab.tabIndex = selected ? 0 : -1;
       tab.toggleAttribute('focusgroupstart', selected);
     }
+
+    syncMobileBottomNav(targetId);
 
     for (const panel of panels) {
       const match = panel.getAttribute('aria-labelledby') === targetId;
@@ -3154,10 +4331,20 @@
     if (moveFocus) {
       targetTab.focus();
     }
+    if (scrollTopOnMobile && window.innerWidth <= 860 && window.scrollY > 120) {
+      window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+    }
   }
 
   for (const tab of tabs) {
     tab.addEventListener('click', () => selectTab(tab));
+  }
+
+  for (const navBtn of mobileNavBtns) {
+    navBtn.addEventListener('click', () => {
+      const tab = tabs.find((t) => t.id === navBtn.dataset.tabTarget);
+      if (tab) selectTab(tab, { scrollTopOnMobile: true });
+    });
   }
 
   for (const panel of panels) {
@@ -3192,7 +4379,21 @@
     });
   }
 
-  // ---- SORTABLE TABLES ----
+  // ---- SORTABLE TABLES & MOBILE SORT BARS ----
+  function syncMobileSortBar(table, colIndex, direction) {
+    const bar = document.querySelector(`.mobile-sort-bar[data-sort-table="${table.id}"]`);
+    if (!bar) return;
+    const select = bar.querySelector('.mobile-sort-select');
+    const dirBtn = bar.querySelector('.mobile-sort-dir');
+    if (select && [...select.options].some((o) => Number(o.value) === colIndex)) {
+      select.value = String(colIndex);
+    }
+    if (dirBtn) {
+      dirBtn.textContent = direction === 'ascending' ? '▲' : '▼';
+      dirBtn.setAttribute('aria-label', `Sort direction: ${direction}. Activate to reverse.`);
+    }
+  }
+
   function reorderRows(container, orderedRows) {
     for (const row of orderedRows) {
       if (typeof container.moveBefore === 'function') {
@@ -3215,6 +4416,7 @@
       header.removeAttribute('aria-sort');
     }
     th.setAttribute('aria-sort', direction);
+    syncMobileSortBar(table, index, direction);
 
     const rows = [...tbody.rows];
     const keyed = rows.map((row) => {
@@ -3265,6 +4467,28 @@
         handleSortButton(btn);
       });
     }
+
+    const mobileBar = document.querySelector(`.mobile-sort-bar[data-sort-table="${table.id}"]`);
+    if (mobileBar) {
+      const select = mobileBar.querySelector('.mobile-sort-select');
+      const dirBtn = mobileBar.querySelector('.mobile-sort-dir');
+
+      select?.addEventListener('change', () => {
+        const colIdx = Number(select.value);
+        const th = table.tHead.rows[0]?.cells[colIdx];
+        if (!th) return;
+        const currentDir = table.tHead.querySelector('th[aria-sort]')?.getAttribute('aria-sort') || 'ascending';
+        applySortToTable(table, th, currentDir, true);
+      });
+
+      dirBtn?.addEventListener('click', () => {
+        const colIdx = Number(select?.value ?? 0);
+        const th = table.tHead.rows[0]?.cells[colIdx] || table.tHead.querySelector('th[aria-sort]');
+        if (!th) return;
+        const nextDir = th.getAttribute('aria-sort') === 'ascending' ? 'descending' : 'ascending';
+        applySortToTable(table, th, nextDir, true);
+      });
+    }
   }
 
   function reapplyCurrentSort(table) {
@@ -3280,17 +4504,17 @@
   // ---- SAMPLE DATA FOR PREVIEW MODE ----
   function buildSampleGuests() {
     return [
-      { id: 1, slug: 'tori-watson', name: 'Tori Watson', members: [], email: 'tori.watson@example.com', phone: '', address: '412 Silverwood Ave\nLas Vegas, NV 89101', invite_sent: true, party_group: 'Wedding Party', wedding_invited: true, wedding_plus_one: true, bach_invited: true, bach_plus_one: true, notes: '' },
-      { id: 2, slug: 'olivia-el-bard', name: 'Olivia El Bard', members: [], email: 'olivia@example.com', phone: '', address: '88 Meadowbrook Ln\nHenderson, NV 89014', invite_sent: true, party_group: 'Family', wedding_invited: true, wedding_plus_one: false, bach_invited: false, bach_plus_one: false, notes: '' },
-      { id: 3, slug: 'victoria-yu', name: 'Victoria Yu', members: [], email: 'victoria.yu@example.com', phone: '', address: '904 Cedar Crest Blvd\nAustin, TX 78704', invite_sent: true, party_group: 'Friends', wedding_invited: true, wedding_plus_one: true, bach_invited: true, bach_plus_one: true, notes: '' },
-      { id: 4, slug: 'joel-ruud', name: 'Joel Ruud', members: [], email: 'joel@example.com', phone: '', address: '1705 Lakeview Dr\nChicago, IL 60614', invite_sent: true, party_group: 'Friends', wedding_invited: true, wedding_plus_one: false, bach_invited: false, bach_plus_one: false, notes: '' },
-      { id: 5, slug: 'grandma-randel', name: 'Grandma Randel', members: [], email: '', phone: '', address: '220 Oak Hollow Rd\nReno, NV 89509', invite_sent: true, party_group: 'Family', wedding_invited: true, wedding_plus_one: false, bach_invited: false, bach_plus_one: false, notes: 'Confirmed by phone with Holly; prefers aisle seat.' },
-      { id: 6, slug: 'baron-leon', name: 'Baron Leon', members: [], email: 'baron@example.com', phone: '', address: '', invite_sent: true, party_group: 'Friends', wedding_invited: true, wedding_plus_one: true, bach_invited: true, bach_plus_one: true, notes: '' },
-      { id: 7, slug: 'tug', name: 'Tug', members: [], email: 'tug@example.com', phone: '', address: '', invite_sent: false, party_group: 'Friends', wedding_invited: true, wedding_plus_one: true, bach_invited: true, bach_plus_one: true, notes: '' },
-      { id: 8, slug: 'patrick-egbert', name: 'Patrick Egbert', members: [], email: 'patrick@example.com', phone: '', address: '542 Desert Rose Ct\nLas Vegas, NV 89117', invite_sent: false, party_group: 'Friends', wedding_invited: true, wedding_plus_one: false, bach_invited: true, bach_plus_one: true, notes: '' },
-      { id: 9, slug: 'jeremy-and-naty', name: 'Jeremy & Naty', members: ['Jeremy', 'Naty'], email: 'jeremy@example.com', phone: '', address: '310 Briarwood Way\nLas Vegas, NV 89128', invite_sent: true, party_group: 'Friends', wedding_invited: true, wedding_plus_one: false, bach_invited: true, bach_plus_one: false, notes: 'Couple sharing one invite link' },
-      { id: 10, slug: 'giammalva-family', name: 'Jeff, Lisa, Jessica & Jenna Giammalva', members: ['Jeff Giammalva', 'Lisa Giammalva', 'Jessica Giammalva', 'Jenna Giammalva'], email: 'jeff.giammalva@example.com', phone: '', address: '715 Sunstone Terrace\nSummerlin, NV 89135', invite_sent: true, party_group: 'Family', wedding_invited: true, wedding_plus_one: false, bach_invited: false, bach_plus_one: false, notes: 'Family group invite' },
-      { id: 11, slug: 'sam-el-bard', name: 'Sam El Bard', members: [], email: '', phone: '', address: '', invite_sent: false, party_group: 'Family', wedding_invited: true, wedding_plus_one: false, bach_invited: false, bach_plus_one: false, notes: '' }
+      { id: 1, slug: 'tori-watson', name: 'Tori Watson', members: [], email: 'tori.watson@example.com', phone: '', address: '7155 Citrus Avenue Unit 348\nFontana California 92336', invite_sent: true, party_group: "Ethan's Friends", category: 'Friend', family_side: 'Ethan', save_the_date_sent: true, save_the_date_method: 'Text', wedding_invited: true, wedding_plus_one: true, bach_invited: true, bach_plus_one: true, rehearsal_invited: false, farewell_invited: true, slep_invited: true, slep_std_sent: true, slep_rsvp_status: 'Addressed', slep_likelihood: 3, notes: '' },
+      { id: 2, slug: 'olivia-el-bard', name: 'Olivia El Bard', members: [], email: 'olivia@example.com', phone: '', address: '6750 El Colegio Rd Apt 435\nGoleta CA 93117', invite_sent: true, party_group: "Ethan's Family", category: 'Family', family_side: 'Ethan', save_the_date_sent: true, save_the_date_method: 'Text', wedding_invited: true, wedding_plus_one: false, bach_invited: false, bach_plus_one: false, rehearsal_invited: true, farewell_invited: true, slep_invited: true, slep_std_sent: true, slep_rsvp_status: 'Addressed', slep_likelihood: 6, notes: '' },
+      { id: 3, slug: 'victoria-yu', name: 'Victoria Yu', members: [], email: 'victoria.yu@example.com', phone: '', address: '2725 Lily St\nPomona CA 91767', invite_sent: true, party_group: "Ethan's Friends", category: 'Friend', family_side: 'Ethan', save_the_date_sent: true, save_the_date_method: 'Text', wedding_invited: true, wedding_plus_one: true, bach_invited: true, bach_plus_one: true, rehearsal_invited: false, farewell_invited: true, slep_invited: true, slep_std_sent: true, slep_rsvp_status: 'Addressed', slep_likelihood: 7, notes: '' },
+      { id: 4, slug: 'joel-ruud', name: 'Joel Ruud', members: [], email: 'joel@example.com', phone: '', address: '4009 Miramia Dr, Las Vegas, NV 89108.', invite_sent: true, party_group: "Ethan's Friends", category: 'Friend', family_side: 'Ethan', save_the_date_sent: true, save_the_date_method: 'Text', wedding_invited: true, wedding_plus_one: true, bach_invited: false, bach_plus_one: false, rehearsal_invited: false, farewell_invited: false, slep_invited: false, slep_std_sent: false, slep_rsvp_status: '', slep_likelihood: null, notes: '' },
+      { id: 5, slug: 'grandma-randel', name: 'Grandma Randel', members: [], email: '', phone: '', address: '2414 Marilouise Way\nSan Diego, CA 92103', invite_sent: true, party_group: "Holly's Family", category: 'Family', family_side: 'Holly', save_the_date_sent: true, save_the_date_method: 'Text', wedding_invited: true, wedding_plus_one: false, bach_invited: false, bach_plus_one: false, rehearsal_invited: true, farewell_invited: false, slep_invited: false, slep_std_sent: false, slep_rsvp_status: '', slep_likelihood: null, notes: 'Confirmed by phone with Holly; prefers aisle seat.' },
+      { id: 6, slug: 'baron-leon', name: 'Baron Leon', members: [], email: 'baron@example.com', phone: '', address: '901 E Fremont St Apt 576\nLas Vegas NV 89101', invite_sent: true, party_group: 'Mutual Friends', category: 'Friend', family_side: 'Ethan & Holly', save_the_date_sent: true, save_the_date_method: 'Ethan, Text', wedding_invited: true, wedding_plus_one: true, bach_invited: true, bach_plus_one: true, rehearsal_invited: false, farewell_invited: true, slep_invited: true, slep_std_sent: true, slep_rsvp_status: 'Declined', slep_likelihood: 7, notes: '' },
+      { id: 7, slug: 'tug', name: 'Tug', members: [], email: 'tug@example.com', phone: '', address: '', invite_sent: false, party_group: "Ethan's Friends", category: 'Friend', family_side: 'Ethan', save_the_date_sent: true, save_the_date_method: 'Text', wedding_invited: true, wedding_plus_one: true, bach_invited: true, bach_plus_one: true, rehearsal_invited: false, farewell_invited: false, slep_invited: false, slep_std_sent: false, slep_rsvp_status: '', slep_likelihood: null, notes: '' },
+      { id: 8, slug: 'patrick-egbert', name: 'Patrick Egbert', members: [], email: 'patrick@example.com', phone: '', address: '8294 S Sorrel St\nLas Vegas NV 89139', invite_sent: false, party_group: 'Mutual Friends', category: 'Friend', family_side: 'Ethan & Holly', save_the_date_sent: true, save_the_date_method: 'Holly, Text', wedding_invited: true, wedding_plus_one: false, bach_invited: true, bach_plus_one: true, rehearsal_invited: false, farewell_invited: true, slep_invited: true, slep_std_sent: true, slep_rsvp_status: 'Addressed', slep_likelihood: 10, notes: '' },
+      { id: 9, slug: 'jeremy-and-naty', name: 'Jeremy & Naty', members: ['Jeremy', 'Naty'], email: 'jeremy@example.com', phone: '', address: '6374 Pear Valley Ln, Las Vegas, NV 89118', invite_sent: true, party_group: "Ethan's Friends", category: 'Friend', family_side: 'Ethan', save_the_date_sent: true, save_the_date_method: 'Discord', wedding_invited: true, wedding_plus_one: false, bach_invited: true, bach_plus_one: false, rehearsal_invited: false, farewell_invited: false, slep_invited: false, slep_std_sent: false, slep_rsvp_status: '', slep_likelihood: null, notes: 'Couple sharing one invite link' },
+      { id: 10, slug: 'giammalva-family', name: 'Jeff, Lisa, Jessica & Jenna Giammalva', members: ['Jeff Giammalva', 'Lisa Giammalva', 'Jessica Giammalva', 'Jenna Giammalva'], email: 'jeff.giammalva@example.com', phone: '', address: '2721 harbor hills lane, Las Vegas 89117', invite_sent: true, party_group: "Ethan's Family", category: 'Family', family_side: 'Ethan', save_the_date_sent: true, save_the_date_method: 'Family', wedding_invited: true, wedding_plus_one: false, bach_invited: false, bach_plus_one: false, rehearsal_invited: true, farewell_invited: false, slep_invited: false, slep_std_sent: false, slep_rsvp_status: '', slep_likelihood: null, notes: 'Family group invite' },
+      { id: 11, slug: 'sam-el-bard', name: 'Sam El Bard', members: [], email: '', phone: '', address: '', invite_sent: false, party_group: "Ethan's Family", category: 'Family', family_side: 'Ethan', save_the_date_sent: true, save_the_date_method: 'Text', wedding_invited: true, wedding_plus_one: false, bach_invited: false, bach_plus_one: false, rehearsal_invited: true, farewell_invited: false, slep_invited: false, slep_std_sent: false, slep_rsvp_status: '', slep_likelihood: null, notes: '' }
     ];
   }
 
@@ -3383,26 +4607,34 @@
     state.lastSyncedAt = data.serverTime || new Date().toISOString();
   }
 
+  const narrowViewportQuery = window.matchMedia('(max-width: 860px)');
+
   function updateConnectionUi() {
     btnExitPreview.hidden = !state.previewMode;
+    btnMobileExitPreview.hidden = !state.previewMode;
+    const compact = narrowViewportQuery.matches;
 
     if (state.previewMode) {
       connectionBadge.dataset.state = 'preview';
-      connectionText.textContent = 'Preview Mode · Sample Data';
+      connectionText.textContent = compact ? 'Preview' : 'Preview Mode · Sample Data';
       setupBanner.hidden = false;
     } else if (state.dbConfigured) {
       connectionBadge.dataset.state = 'live';
       const time = state.lastSyncedAt
         ? new Date(state.lastSyncedAt).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' })
         : '';
-      connectionText.textContent = `Live · Neon Postgres${time ? ` · Synced ${time}` : ''}`;
+      connectionText.textContent = compact
+        ? 'Live'
+        : `Live · Neon Postgres${time ? ` · Synced ${time}` : ''}`;
       setupBanner.hidden = true;
     } else {
       connectionBadge.dataset.state = 'offline';
-      connectionText.textContent = 'Database Not Connected';
+      connectionText.textContent = compact ? 'Offline' : 'Database Not Connected';
       setupBanner.hidden = false;
     }
   }
+
+  narrowViewportQuery.addEventListener?.('change', updateConnectionUi);
 
   // ---- ROSTER BUILDING ----
   function buildRoster(eventType) {
@@ -3521,6 +4753,7 @@
     const pct = invited.length ? Math.round((respondedInvited.length / invited.length) * 100) : 0;
 
     document.getElementById('count-wedding').textContent = `${respondedInvited.length} / ${invited.length}`;
+    document.getElementById('mobile-count-wedding').textContent = `${respondedInvited.length}/${invited.length}`;
 
     const kpiContainer = document.getElementById('wedding-kpis');
     kpiContainer.replaceChildren(
@@ -3548,7 +4781,7 @@
       createKpiCard({
         label: 'Awaiting Response',
         value: String(pendingRows.length),
-        sub: `${pendingPeople} ${pendingPeople === 1 ? 'guest' : 'guests'} pending · click to filter`,
+        sub: `${pendingPeople} ${pendingPeople === 1 ? 'guest' : 'guests'} pending · tap to filter`,
         onClick: () => setFilterPill('wedding', 'pending')
       })
     );
@@ -3577,7 +4810,7 @@
       ].join(' ').toLowerCase();
 
       // 1. Guest
-      const tdGuest = document.createElement('td');
+      const tdGuest = el('td', 'cell-primary');
       tdGuest.dataset.value = item.name;
       const nameWrap = el('div', 'guest-name');
       nameWrap.appendChild(el('span', null, item.name));
@@ -3599,7 +4832,7 @@
       }
 
       // 2. Status
-      const tdStatus = document.createElement('td');
+      const tdStatus = el('td', 'cell-status');
       tdStatus.dataset.value = String(getStatusSortRank(item.status));
       tdStatus.appendChild(createRsvpStatusBadge(item.status, item.rsvp));
       if (item.status === 'pending' && item.guest) {
@@ -3611,7 +4844,9 @@
       }
 
       // 3. Party
-      const tdParty = el('td', 'party-cell');
+      const hasPartyInfo = item.status === 'attending' || (item.status === 'declined' && isPartyRsvp(item.rsvp));
+      const tdParty = el('td', `party-cell cell-kv${hasPartyInfo ? '' : ' cell-empty'}`);
+      tdParty.dataset.label = 'Party';
       tdParty.dataset.value = String(item.partySize);
       if (item.status === 'attending') {
         tdParty.appendChild(el('strong', null, String(item.partySize)));
@@ -3624,18 +4859,22 @@
       }
 
       // 4. Email
-      const tdEmail = document.createElement('td');
       const emailText = item.rsvp?.email || '';
+      const tdEmail = el('td', `cell-kv${emailText ? '' : ' cell-empty'}`);
+      tdEmail.dataset.label = 'Email';
       tdEmail.dataset.value = emailText;
       if (emailText) {
-        tdEmail.textContent = emailText;
+        const mailLink = el('a', 'contact-link', emailText);
+        mailLink.href = `mailto:${emailText}`;
+        tdEmail.appendChild(mailLink);
       } else {
         tdEmail.appendChild(makeDash());
       }
 
       // 5. Notes
-      const tdNotes = el('td', 'notes-cell');
       const notesText = item.rsvp?.notes || '';
+      const tdNotes = el('td', `notes-cell cell-notes${notesText ? '' : ' cell-empty'}`);
+      tdNotes.dataset.label = 'Dietary & Notes';
       tdNotes.dataset.value = notesText;
       if (notesText) {
         tdNotes.textContent = notesText;
@@ -3644,13 +4883,14 @@
       }
 
       // 6. Updated
-      const tdUpdated = document.createElement('td');
+      const tdUpdated = el('td', `cell-kv${item.rsvp ? '' : ' cell-empty'}`);
+      tdUpdated.dataset.label = 'Updated';
       const updatedMs = item.rsvp?.updated_at ? new Date(item.rsvp.updated_at).getTime() : 0;
       tdUpdated.dataset.value = String(updatedMs);
       tdUpdated.textContent = item.rsvp ? formatTimestamp(item.rsvp.updated_at) : '—';
 
       // 7. Actions
-      const tdActions = document.createElement('td');
+      const tdActions = el('td', 'cell-actions');
       const actionsWrap = el('div', 'row-actions');
 
       const copyBtn = el('button', 'btn btn-sm', 'Copy Link');
@@ -3827,6 +5067,7 @@
     const combinedTicketCost = tokTotal + clubTotal;
 
     document.getElementById('count-bach').textContent = `${respondedInvited.length} / ${invited.length}`;
+    document.getElementById('mobile-count-bach').textContent = `${respondedInvited.length}/${invited.length}`;
 
     document.getElementById('bach-kpis').replaceChildren(
       createKpiCard({
@@ -3853,7 +5094,7 @@
       createKpiCard({
         label: 'Awaiting Response',
         value: String(pendingRows.length),
-        sub: `${pendingPeople} ${pendingPeople === 1 ? 'guest' : 'guests'} pending · click to filter`,
+        sub: `${pendingPeople} ${pendingPeople === 1 ? 'guest' : 'guests'} pending · tap to filter`,
         onClick: () => setFilterPill('bach', 'pending')
       })
     );
@@ -3875,6 +5116,12 @@
         renderBachStopDetail(stops);
         for (const elBtn of stopBarsEl.querySelectorAll('.stop-bar-btn')) {
           elBtn.setAttribute('aria-pressed', String(Number(elBtn.dataset.index) === state.selectedStopIndex));
+        }
+        if (window.innerWidth <= 860) {
+          document.getElementById('bach-stop-detail')?.scrollIntoView({
+            behavior: prefersReducedMotion ? 'auto' : 'smooth',
+            block: 'nearest'
+          });
         }
       });
       btn.dataset.index = String(s.stop.index);
@@ -3938,7 +5185,7 @@
       ].join(' ').toLowerCase();
 
       // 1. Guest
-      const tdGuest = document.createElement('td');
+      const tdGuest = el('td', 'cell-primary');
       tdGuest.dataset.value = item.name;
       const nameWrap = el('div', 'guest-name');
       nameWrap.appendChild(el('span', null, item.name));
@@ -3958,12 +5205,14 @@
       }
 
       // 2. Status
-      const tdStatus = document.createElement('td');
+      const tdStatus = el('td', 'cell-status');
       tdStatus.dataset.value = String(getStatusSortRank(item.status));
       tdStatus.appendChild(createRsvpStatusBadge(item.status, r));
 
       // 3. Party
-      const tdParty = el('td', 'party-cell');
+      const hasPartyInfo = item.status === 'attending' || (item.status === 'declined' && isPartyRsvp(r));
+      const tdParty = el('td', `party-cell cell-kv${hasPartyInfo ? '' : ' cell-empty'}`);
+      tdParty.dataset.label = 'Party';
       tdParty.dataset.value = String(item.partySize);
       if (item.status === 'attending') {
         tdParty.appendChild(el('strong', null, String(item.partySize)));
@@ -3976,7 +5225,8 @@
       }
 
       // 4. Selected Events
-      const tdSchedule = document.createElement('td');
+      const tdSchedule = el('td', `cell-kv${item.status === 'attending' ? '' : ' cell-empty'}`);
+      tdSchedule.dataset.label = 'Selected Events';
       tdSchedule.dataset.value = item.status === 'attending' ? `${stops.length}-${stops.join(',')}` : 'zzz';
       if (item.status === 'attending') {
         const pill = el('span', isPartial ? 'pill pill-lavender' : 'pill pill-yes', scheduleLabel);
@@ -3987,18 +5237,22 @@
       }
 
       // 5. Email
-      const tdEmail = document.createElement('td');
       const emailText = r?.email || '';
+      const tdEmail = el('td', `cell-kv${emailText ? '' : ' cell-empty'}`);
+      tdEmail.dataset.label = 'Email';
       tdEmail.dataset.value = emailText;
       if (emailText) {
-        tdEmail.textContent = emailText;
+        const mailLink = el('a', 'contact-link', emailText);
+        mailLink.href = `mailto:${emailText}`;
+        tdEmail.appendChild(mailLink);
       } else {
         tdEmail.appendChild(makeDash());
       }
 
       // 6. Notes
-      const tdNotes = el('td', 'notes-cell');
       const notesText = r?.notes || '';
+      const tdNotes = el('td', `notes-cell cell-notes${notesText ? '' : ' cell-empty'}`);
+      tdNotes.dataset.label = 'Dietary & Notes';
       tdNotes.dataset.value = notesText;
       if (notesText) {
         tdNotes.textContent = notesText;
@@ -4007,13 +5261,14 @@
       }
 
       // 7. Updated
-      const tdUpdated = document.createElement('td');
+      const tdUpdated = el('td', `cell-kv${r ? '' : ' cell-empty'}`);
+      tdUpdated.dataset.label = 'Updated';
       const updatedMs = r?.updated_at ? new Date(r.updated_at).getTime() : 0;
       tdUpdated.dataset.value = String(updatedMs);
       tdUpdated.textContent = r ? formatTimestamp(r.updated_at) : '—';
 
       // 8. Actions
-      const tdActions = document.createElement('td');
+      const tdActions = el('td', 'cell-actions');
       const actionsWrap = el('div', 'row-actions');
 
       const copyBtn = el('button', 'btn btn-sm', 'Copy Link');
@@ -4260,6 +5515,7 @@
   function renderGuestsTab() {
     const guests = state.guestList || [];
     document.getElementById('count-guests').textContent = String(guests.length);
+    document.getElementById('mobile-count-guests').textContent = String(guests.length);
 
     const uniqueGroups = [...new Set(guests.map((g) => (g.party_group || '').trim()).filter(Boolean))]
       .sort((a, b) => collator.compare(a, b));
@@ -4295,14 +5551,14 @@
       createKpiCard({
         label: 'Invites Sent',
         value: `${sentCount} / ${guests.length}`,
-        sub: `${guests.length - sentCount} not sent yet · click to filter`,
+        sub: `${guests.length - sentCount} not sent yet · tap to filter`,
         progressPct: sentPct,
         onClick: () => setFilterPill('guests', 'not-sent')
       }),
       createKpiCard({
         label: 'Addresses',
         value: `${guests.length - missingAddressCount} / ${guests.length}`,
-        sub: `${missingAddressCount} missing address · click to filter`,
+        sub: `${missingAddressCount} missing address · tap to filter`,
         onClick: () => setFilterPill('guests', 'missing-address')
       }),
       createKpiCard({
@@ -4332,6 +5588,17 @@
       const bRsvp = bachRsvps.get(guest.slug) || null;
       const both = Boolean(guest.wedding_invited && guest.bach_invited);
       const unassigned = !guest.wedding_invited && !guest.bach_invited;
+      const sideLower = String(guest.family_side || '').toLowerCase();
+      const catLower = String(guest.category || '').toLowerCase();
+      const stdSent = Boolean(guest.save_the_date_sent);
+      const hasExtraEvents = Boolean(
+        guest.rehearsal_invited ||
+        guest.farewell_invited ||
+        guest.slep_invited ||
+        guest.slep_std_sent ||
+        guest.slep_rsvp_status ||
+        guest.slep_likelihood
+      );
 
       tr.dataset.slug = guest.slug;
       tr.dataset.groupInvite = String(isGroup);
@@ -4342,20 +5609,35 @@
       tr.dataset.bach = String(Boolean(guest.bach_invited));
       tr.dataset.both = String(both);
       tr.dataset.unassigned = String(unassigned);
+      tr.dataset.rehearsal = String(Boolean(guest.rehearsal_invited));
+      tr.dataset.farewell = String(Boolean(guest.farewell_invited));
+      tr.dataset.slep = String(Boolean(guest.slep_invited));
+      tr.dataset.sideEthan = String(sideLower.includes('ethan'));
+      tr.dataset.sideHolly = String(sideLower.includes('holly'));
+      tr.dataset.category = catLower;
+      tr.dataset.stdSent = String(stdSent);
       tr.dataset.search = [
         guest.name,
         ...members,
         guest.slug,
         guest.party_group || '',
+        guest.category || '',
+        guest.family_side || '',
         guest.address || '',
         isSent ? 'sent' : 'not sent',
+        stdSent ? 'save the date std sent' : 'no std',
+        guest.save_the_date_method || '',
+        guest.rehearsal_invited ? 'rehearsal dinner' : '',
+        guest.farewell_invited ? 'farewell party' : '',
+        guest.slep_invited ? 'slep engagement party' : '',
+        guest.slep_rsvp_status || '',
         guest.email || '',
         guest.phone || '',
         guest.notes || ''
       ].join(' ').toLowerCase();
 
       // 1. Guest
-      const tdGuest = document.createElement('td');
+      const tdGuest = el('td', 'cell-primary');
       tdGuest.dataset.value = guest.name;
       const nameWrap = el('div', 'guest-name');
       nameWrap.appendChild(el('span', null, guest.name));
@@ -4368,19 +5650,27 @@
       }
       tdGuest.appendChild(el('div', 'guest-meta', `?guest=${guest.slug}`));
 
-      // 2. Group
-      const tdGroup = document.createElement('td');
-      tdGroup.dataset.value = guest.party_group || 'zzz';
+      // 2. Group / Side / Category
+      const hasGroupInfo = Boolean(guest.party_group || guest.category || guest.family_side);
+      const tdGroup = el('td', `cell-group${hasGroupInfo ? '' : ' cell-empty'}`);
+      tdGroup.dataset.value = guest.party_group || guest.family_side || 'zzz';
       if (guest.party_group) {
         tdGroup.appendChild(el('span', 'pill pill-neutral', guest.party_group));
-      } else {
+      }
+      if (guest.family_side && !String(guest.party_group || '').toLowerCase().includes(guest.family_side.toLowerCase())) {
+        tdGroup.appendChild(el('span', 'pill pill-gold pill-mini', guest.family_side));
+      }
+      if (guest.category && !String(guest.party_group || '').toLowerCase().includes(guest.category.toLowerCase())) {
+        tdGroup.appendChild(el('span', 'pill pill-neutral pill-mini', guest.category));
+      }
+      if (!hasGroupInfo) {
         tdGroup.appendChild(makeDash());
       }
 
       const rowSwitches = [];
 
-      // 3. Invite Status (Sent / Not Sent)
-      const tdSent = document.createElement('td');
+      // 3. Invite Status (Sent / Not Sent + Save the Date)
+      const tdSent = el('td', 'cell-sent');
       tdSent.dataset.value = isSent ? '1' : '0';
       const sentStack = el('div', 'switch-stack');
       sentStack.appendChild(el('span', isSent ? 'pill pill-yes' : 'pill pill-pending', isSent ? '✉ Sent' : 'Not Sent'));
@@ -4394,10 +5684,17 @@
       });
       rowSwitches.push(sentCtrl.input);
       sentStack.appendChild(sentCtrl.label);
+      if (stdSent || guest.save_the_date_method) {
+        const stdText = stdSent
+          ? `STD ✓${guest.save_the_date_method ? ` (${guest.save_the_date_method})` : ''}`
+          : `STD not sent${guest.save_the_date_method ? ` (${guest.save_the_date_method})` : ''}`;
+        sentStack.appendChild(el('div', 'std-meta-line', stdText));
+      }
       tdSent.appendChild(sentStack);
 
       // 4. Wedding switches
-      const tdWedding = document.createElement('td');
+      const tdWedding = el('td', 'cell-wedding');
+      tdWedding.dataset.label = 'Wedding';
       const wRank = guest.wedding_invited ? (guest.wedding_plus_one ? 2 : 1) : 0;
       tdWedding.dataset.value = String(wRank);
       const wStack = el('div', 'switch-stack');
@@ -4429,7 +5726,8 @@
       tdWedding.appendChild(wStack);
 
       // 5. Bach Weekend switches
-      const tdBach = document.createElement('td');
+      const tdBach = el('td', 'cell-bach');
+      tdBach.dataset.label = 'Bach Weekend';
       const bRank = guest.bach_invited ? (guest.bach_plus_one ? 2 : 1) : 0;
       tdBach.dataset.value = String(bRank);
       const bStack = el('div', 'switch-stack');
@@ -4460,34 +5758,82 @@
       bStack.append(bInvCtrl.label, bPlusCtrl.label);
       tdBach.appendChild(bStack);
 
-      // 6. Address & Contact
-      const tdContact = el('td', 'contact-cell');
+      // 6. Address, Events & Contact
       const contactParts = [guest.address, guest.email, guest.phone, guest.notes].filter(Boolean);
+      const hasContactSection = contactParts.length > 0 || hasExtraEvents;
+      const tdContact = el('td', `contact-cell cell-contact${hasContactSection ? '' : ' cell-empty'}`);
+      tdContact.dataset.label = 'Address, Events & Contact';
       tdContact.dataset.value = contactParts.join(' ') || 'zzz';
-      if (contactParts.length === 0) {
+      if (!hasContactSection) {
         tdContact.appendChild(makeDash());
       } else {
-        if (guest.address) tdContact.appendChild(el('div', 'address-line', guest.address));
-        if (guest.email) tdContact.appendChild(el('div', 'guest-meta', guest.email));
-        if (guest.phone) tdContact.appendChild(el('div', 'guest-meta', guest.phone));
+        if (guest.address) {
+          const addrRow = el('div', 'address-row');
+          addrRow.appendChild(el('div', 'address-line', guest.address));
+          const copyAddrBtn = el('button', 'btn-copy-inline', 'Copy');
+          copyAddrBtn.type = 'button';
+          copyAddrBtn.title = `Copy address for ${guest.name}`;
+          copyAddrBtn.setAttribute('aria-label', `Copy mailing address for ${guest.name}`);
+          copyAddrBtn.addEventListener('click', () => copyText(guest.address, `Copied address for ${guest.name}`));
+          addrRow.appendChild(copyAddrBtn);
+          tdContact.appendChild(addrRow);
+        }
+        if (guest.email) {
+          const emailWrap = el('div', 'guest-meta');
+          const mailLink = el('a', 'contact-link', guest.email);
+          mailLink.href = `mailto:${guest.email}`;
+          emailWrap.appendChild(mailLink);
+          tdContact.appendChild(emailWrap);
+        }
+        if (guest.phone) {
+          const phoneWrap = el('div', 'guest-meta');
+          const telLink = el('a', 'contact-link', guest.phone);
+          telLink.href = `tel:${guest.phone.replace(/[^\d+]/g, '')}`;
+          phoneWrap.appendChild(telLink);
+          tdContact.appendChild(phoneWrap);
+        }
+        if (hasExtraEvents) {
+          const extraWrap = el('div', 'extra-events-pills');
+          if (guest.rehearsal_invited) {
+            extraWrap.appendChild(el('span', 'pill pill-gold pill-mini', 'Rehearsal'));
+          }
+          if (guest.farewell_invited) {
+            extraWrap.appendChild(el('span', 'pill pill-neutral pill-mini', 'Farewell'));
+          }
+          if (guest.slep_invited || guest.slep_rsvp_status || guest.slep_likelihood) {
+            const slepBits = ['SLEP'];
+            if (guest.slep_rsvp_status) slepBits.push(guest.slep_rsvp_status);
+            else if (guest.slep_std_sent) slepBits.push('STD');
+            if (guest.slep_likelihood) slepBits.push(`${guest.slep_likelihood}/10`);
+            const slepCls = guest.slep_rsvp_status === 'Declined'
+              ? 'pill pill-no pill-mini'
+              : guest.slep_rsvp_status === 'Sent' || guest.slep_rsvp_status === 'Attending'
+                ? 'pill pill-yes pill-mini'
+                : 'pill pill-lavender pill-mini';
+            extraWrap.appendChild(el('span', slepCls, slepBits.join(' · ')));
+          }
+          tdContact.appendChild(extraWrap);
+        }
         if (guest.notes) tdContact.appendChild(el('div', 'guest-meta', guest.notes));
       }
 
       // 7. RSVPs
-      const tdRsvps = document.createElement('td');
+      const wPill = createGuestRsvpPill('W', guest.wedding_invited, wRsvp);
+      const bPill = createGuestRsvpPill('B', guest.bach_invited, bRsvp);
+      const hasRsvpPills = Boolean(wPill || bPill);
+      const tdRsvps = el('td', `cell-rsvps${hasRsvpPills ? '' : ' cell-empty'}`);
+      tdRsvps.dataset.label = 'RSVP Status';
       const wScore = guest.wedding_invited ? (wRsvp ? (wRsvp.attending === 'yes' ? 3 : 1) : 2) : 0;
       const bScore = guest.bach_invited ? (bRsvp ? (bRsvp.attending === 'yes' ? 3 : 1) : 2) : 0;
       tdRsvps.dataset.value = String(wScore * 10 + bScore);
       const rsvpStack = el('div', 'rsvp-status-stack');
-      const wPill = createGuestRsvpPill('W', guest.wedding_invited, wRsvp);
-      const bPill = createGuestRsvpPill('B', guest.bach_invited, bRsvp);
       if (wPill) rsvpStack.appendChild(wPill);
       if (bPill) rsvpStack.appendChild(bPill);
       if (!wPill && !bPill) rsvpStack.appendChild(makeDash());
       tdRsvps.appendChild(rsvpStack);
 
       // 8. Actions
-      const tdActions = document.createElement('td');
+      const tdActions = el('td', 'cell-actions');
       const actionsWrap = el('div', 'row-actions');
 
       if (guest.wedding_invited) {
@@ -4543,6 +5889,14 @@
       else if (match && pill === 'wedding') match = tr.dataset.wedding === 'true';
       else if (match && pill === 'wedding-plusone') match = tr.dataset.weddingPlusone === 'true';
       else if (match && pill === 'bach') match = tr.dataset.bach === 'true';
+      else if (match && pill === 'rehearsal') match = tr.dataset.rehearsal === 'true';
+      else if (match && pill === 'farewell') match = tr.dataset.farewell === 'true';
+      else if (match && pill === 'slep') match = tr.dataset.slep === 'true';
+      else if (match && pill === 'side-ethan') match = tr.dataset.sideEthan === 'true';
+      else if (match && pill === 'side-holly') match = tr.dataset.sideHolly === 'true';
+      else if (match && pill === 'cat-family') match = tr.dataset.category === 'family';
+      else if (match && pill === 'cat-friend') match = tr.dataset.category === 'friend';
+      else if (match && pill === 'no-std') match = tr.dataset.stdSent === 'false';
       else if (match && pill === 'both') match = tr.dataset.both === 'true';
       else if (match && pill === 'unassigned') match = tr.dataset.unassigned === 'true';
 
@@ -4577,6 +5931,7 @@
   function renderNotesTab() {
     const totalNotes = state.rsvps.filter((r) => r.notes && r.notes.trim()).length;
     document.getElementById('count-notes').textContent = String(totalNotes);
+    document.getElementById('mobile-count-notes').textContent = String(totalNotes);
 
     const records = getFilteredNotesRecords();
     const grid = document.getElementById('notes-grid');
@@ -4626,6 +5981,7 @@
   // ---- RENDERING: ALL ACTIVITY TAB ----
   function renderActivityTab() {
     document.getElementById('count-activity').textContent = String(state.rsvps.length);
+    document.getElementById('mobile-count-activity').textContent = String(state.rsvps.length);
     const tbody = document.getElementById('activity-tbody');
     const frag = document.createDocumentFragment();
 
@@ -4651,19 +6007,21 @@
         r.source
       ].join(' ').toLowerCase();
 
-      const tdEvent = document.createElement('td');
+      const tdEvent = el('td', 'cell-event-badge');
       tdEvent.dataset.value = r.event;
       tdEvent.appendChild(el('span', r.event === 'bach' ? 'pill pill-lavender' : 'pill pill-neutral', r.event === 'bach' ? 'Bach Weekend' : 'Wedding'));
 
-      const tdGuest = document.createElement('td');
+      const tdGuest = el('td', 'cell-primary');
       tdGuest.dataset.value = r.name;
       tdGuest.append(el('div', 'guest-name', r.name), el('div', 'guest-meta', r.email || `?guest=${r.guest_slug}`));
 
-      const tdStatus = document.createElement('td');
+      const tdStatus = el('td', 'cell-status');
       tdStatus.dataset.value = String(getStatusSortRank(status));
       tdStatus.appendChild(createRsvpStatusBadge(status, r));
 
-      const tdParty = el('td', 'party-cell');
+      const hasPartyInfo = status === 'attending' || isPartyRsvp(r);
+      const tdParty = el('td', `party-cell cell-kv${hasPartyInfo ? '' : ' cell-empty'}`);
+      tdParty.dataset.label = 'Party';
       tdParty.dataset.value = String(partySize);
       if (status === 'attending') {
         tdParty.appendChild(el('strong', null, String(partySize)));
@@ -4675,23 +6033,27 @@
         tdParty.appendChild(makeDash());
       }
 
-      const tdDetail = document.createElement('td');
+      const tdDetail = el('td', `cell-kv${detail && detail !== '—' ? '' : ' cell-empty'}`);
+      tdDetail.dataset.label = 'Details';
       tdDetail.textContent = detail;
 
-      const tdNotes = el('td', 'notes-cell');
+      const tdNotes = el('td', `notes-cell cell-notes${r.notes ? '' : ' cell-empty'}`);
+      tdNotes.dataset.label = 'Dietary & Notes';
       tdNotes.dataset.value = r.notes || '';
       if (r.notes) tdNotes.textContent = r.notes;
       else tdNotes.appendChild(makeDash());
 
-      const tdSource = document.createElement('td');
+      const tdSource = el('td', 'cell-kv');
+      tdSource.dataset.label = 'Source';
       tdSource.dataset.value = r.source || 'form';
       tdSource.appendChild(el('span', 'pill pill-neutral', r.source === 'admin' ? 'Admin' : 'Form'));
 
-      const tdUpdated = document.createElement('td');
+      const tdUpdated = el('td', 'cell-kv');
+      tdUpdated.dataset.label = 'Updated';
       tdUpdated.dataset.value = String(new Date(r.updated_at).getTime() || 0);
       tdUpdated.textContent = formatTimestamp(r.updated_at);
 
-      const tdActions = document.createElement('td');
+      const tdActions = el('td', 'cell-actions');
       const actionsWrap = el('div', 'row-actions');
       const editBtn = el('button', 'btn btn-sm', 'Edit');
       editBtn.type = 'button';
@@ -4741,7 +6103,11 @@
     state.filters[scope].pill = pillValue;
     const group = document.getElementById(`${scope}-filters`);
     for (const btn of group.querySelectorAll('.filter-chip')) {
-      btn.setAttribute('aria-pressed', String(btn.dataset.filter === pillValue));
+      const pressed = btn.dataset.filter === pillValue;
+      btn.setAttribute('aria-pressed', String(pressed));
+      if (pressed && window.innerWidth <= 860) {
+        btn.scrollIntoView({ block: 'nearest', inline: 'center', behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+      }
     }
     if (scope === 'wedding') applyWeddingFilters();
     else if (scope === 'bach') applyBachFilters();
@@ -4950,7 +6316,11 @@
         'Party Members',
         'Slug',
         'Group',
+        'Category',
+        'Side',
         'Invite Sent',
+        'Save the Date Sent',
+        'Save the Date Method',
         'Address',
         'Email',
         'Phone',
@@ -4958,6 +6328,12 @@
         'Wedding +1',
         'Bach Invited',
         'Bach +1',
+        'Rehearsal Dinner',
+        'Farewell Party',
+        'SLEP Invited',
+        'SLEP STD Sent',
+        'SLEP RSVP Status',
+        'SLEP Likelihood',
         'Setup Notes',
         'Wedding Link',
         'Bach Link'
@@ -4970,7 +6346,11 @@
           members.join('; '),
           g.slug,
           g.party_group || '',
+          g.category || '',
+          g.family_side || '',
           g.invite_sent ? 'Yes' : 'No',
+          g.save_the_date_sent ? 'Yes' : 'No',
+          g.save_the_date_method || '',
           g.address || '',
           g.email || '',
           g.phone || '',
@@ -4978,6 +6358,12 @@
           g.wedding_invited && g.wedding_plus_one ? 'Yes' : 'No',
           g.bach_invited ? 'Yes' : 'No',
           g.bach_invited && g.bach_plus_one ? 'Yes' : 'No',
+          g.rehearsal_invited ? 'Yes' : 'No',
+          g.farewell_invited ? 'Yes' : 'No',
+          g.slep_invited ? 'Yes' : 'No',
+          g.slep_std_sent ? 'Yes' : 'No',
+          g.slep_rsvp_status || '',
+          g.slep_likelihood ?? '',
           g.notes || '',
           g.wedding_invited ? getInviteUrl('wedding', g.slug) : '',
           g.bach_invited ? getInviteUrl('bach', g.slug) : ''
@@ -6014,6 +7400,7 @@
     guestModalBachPlusLabel.classList.toggle('is-disabled', !bInvited);
 
     guestModalInviteSentText.textContent = guestModalInviteSent.checked ? '✉ Invite Sent' : 'Invite Not Sent Yet';
+    guestModalStdSentText.textContent = guestModalStdSent.checked ? '✓ Save the Date Sent' : 'Save the Date Not Sent';
 
     renderGuestLinkPreview();
   }
@@ -6031,7 +7418,23 @@
     renderGuestLinkPreview();
   });
 
+  function maybeAutoFillPartyGroup() {
+    if (guestModalGroup.value.trim()) return;
+    const cat = guestModalCategory.value;
+    const side = guestModalSide.value;
+    if (cat === 'Family' && side === 'Ethan') guestModalGroup.value = "Ethan's Family";
+    else if (cat === 'Family' && side === 'Holly') guestModalGroup.value = "Holly's Family";
+    else if (cat === 'Family') guestModalGroup.value = 'Family';
+    else if (cat === 'Friend' && side === 'Ethan') guestModalGroup.value = "Ethan's Friends";
+    else if (cat === 'Friend' && side === 'Holly') guestModalGroup.value = "Holly's Friends";
+    else if (cat === 'Friend' && side === 'Ethan & Holly') guestModalGroup.value = 'Mutual Friends';
+  }
+
+  guestModalCategory.addEventListener('change', maybeAutoFillPartyGroup);
+  guestModalSide.addEventListener('change', maybeAutoFillPartyGroup);
+
   guestModalInviteSent.addEventListener('change', syncGuestModalSwitches);
+  guestModalStdSent.addEventListener('change', syncGuestModalSwitches);
   guestModalWedding.addEventListener('change', syncGuestModalSwitches);
   guestModalBach.addEventListener('change', () => {
     if (guestModalBach.checked && state.guestModalType !== 'party') {
@@ -6063,17 +7466,35 @@
     guestModalId.value = '';
     guestModalName.value = prefill.name || '';
     guestModalGroup.value = prefill.party_group || '';
+    guestModalCategory.value = prefill.category || '';
+    guestModalSide.value = prefill.family_side || '';
     guestModalSlug.value = prefill.slug || (prefill.name ? slugify(prefill.name) : '');
     guestModalEmail.value = prefill.email || '';
     guestModalPhone.value = prefill.phone || '';
     guestModalAddress.value = prefill.address || '';
     guestModalInviteSent.checked = Boolean(prefill.invite_sent);
+    guestModalStdSent.checked = Boolean(prefill.save_the_date_sent);
+    guestModalStdMethod.value = prefill.save_the_date_method || '';
     guestModalWedding.checked = prefill.wedding_invited !== undefined ? Boolean(prefill.wedding_invited) : true;
     guestModalWeddingPlusOne.checked = Boolean(prefill.wedding_plus_one);
     guestModalBach.checked = Boolean(prefill.bach_invited);
     guestModalBachPlusOne.checked = prefill.bach_invited
       ? (prefill.bach_plus_one !== undefined ? Boolean(prefill.bach_plus_one) : initialType !== 'party')
       : false;
+    guestModalRehearsal.checked = Boolean(prefill.rehearsal_invited);
+    guestModalFarewell.checked = Boolean(prefill.farewell_invited);
+    guestModalSlep.checked = Boolean(prefill.slep_invited);
+    guestModalSlepStd.checked = Boolean(prefill.slep_std_sent);
+    guestModalSlepStatus.value = prefill.slep_rsvp_status || '';
+    guestModalSlepLikelihood.value = prefill.slep_likelihood ? String(prefill.slep_likelihood) : '';
+    guestModalExtraDetails.open = Boolean(
+      prefill.rehearsal_invited ||
+      prefill.farewell_invited ||
+      prefill.slep_invited ||
+      prefill.slep_std_sent ||
+      prefill.slep_rsvp_status ||
+      prefill.slep_likelihood
+    );
     guestModalNotes.value = prefill.notes || '';
 
     populateGuestMemberSuggestions();
@@ -6106,15 +7527,33 @@
     guestModalId.value = String(guest.id);
     guestModalName.value = guest.name || '';
     guestModalGroup.value = guest.party_group || '';
+    guestModalCategory.value = guest.category || '';
+    guestModalSide.value = guest.family_side || '';
     guestModalSlug.value = guest.slug || '';
     guestModalEmail.value = guest.email || '';
     guestModalPhone.value = guest.phone || '';
     guestModalAddress.value = guest.address || '';
     guestModalInviteSent.checked = Boolean(guest.invite_sent);
+    guestModalStdSent.checked = Boolean(guest.save_the_date_sent);
+    guestModalStdMethod.value = guest.save_the_date_method || '';
     guestModalWedding.checked = Boolean(guest.wedding_invited);
     guestModalWeddingPlusOne.checked = Boolean(guest.wedding_invited && guest.wedding_plus_one);
     guestModalBach.checked = Boolean(guest.bach_invited);
     guestModalBachPlusOne.checked = Boolean(guest.bach_invited && guest.bach_plus_one);
+    guestModalRehearsal.checked = Boolean(guest.rehearsal_invited);
+    guestModalFarewell.checked = Boolean(guest.farewell_invited);
+    guestModalSlep.checked = Boolean(guest.slep_invited);
+    guestModalSlepStd.checked = Boolean(guest.slep_std_sent);
+    guestModalSlepStatus.value = guest.slep_rsvp_status || '';
+    guestModalSlepLikelihood.value = guest.slep_likelihood ? String(guest.slep_likelihood) : '';
+    guestModalExtraDetails.open = Boolean(
+      guest.rehearsal_invited ||
+      guest.farewell_invited ||
+      guest.slep_invited ||
+      guest.slep_std_sent ||
+      guest.slep_rsvp_status ||
+      guest.slep_likelihood
+    );
     guestModalNotes.value = guest.notes || '';
 
     populateGuestMemberSuggestions();
@@ -6224,14 +7663,24 @@
       members,
       slug: guestModalSlug.value.trim().toLowerCase() || slugify(displayName),
       party_group: guestModalGroup.value.trim(),
+      category: guestModalCategory.value,
+      family_side: guestModalSide.value,
       email: guestModalEmail.value.trim(),
       phone: guestModalPhone.value.trim(),
       address: guestModalAddress.value.trim(),
       invite_sent: guestModalInviteSent.checked,
+      save_the_date_sent: guestModalStdSent.checked,
+      save_the_date_method: guestModalStdMethod.value.trim(),
       wedding_invited: guestModalWedding.checked,
       wedding_plus_one: guestModalWedding.checked && guestModalWeddingPlusOne.checked,
       bach_invited: guestModalBach.checked,
       bach_plus_one: guestModalBach.checked && guestModalBachPlusOne.checked,
+      rehearsal_invited: guestModalRehearsal.checked,
+      farewell_invited: guestModalFarewell.checked,
+      slep_invited: guestModalSlep.checked,
+      slep_std_sent: guestModalSlepStd.checked,
+      slep_rsvp_status: guestModalSlepStatus.value,
+      slep_likelihood: guestModalSlepLikelihood.value ? Number(guestModalSlepLikelihood.value) : null,
       notes: guestModalNotes.value.trim()
     };
 
@@ -6366,13 +7815,54 @@
     }
   });
 
+  // ---- MOBILE TOPBAR OVERFLOW MENU ----
+  function closeMobileMoreMenu() {
+    mobileMoreMenu.hidden = true;
+    btnMobileMore.setAttribute('aria-expanded', 'false');
+  }
+
+  btnMobileMore.addEventListener('click', (event) => {
+    event.stopPropagation();
+    const nextOpen = mobileMoreMenu.hidden;
+    mobileMoreMenu.hidden = !nextOpen;
+    btnMobileMore.setAttribute('aria-expanded', String(nextOpen));
+  });
+
+  document.addEventListener('click', (event) => {
+    if (!mobileMoreMenu.hidden && !mobileMoreMenu.contains(event.target) && event.target !== btnMobileMore) {
+      closeMobileMoreMenu();
+    }
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && !mobileMoreMenu.hidden) {
+      closeMobileMoreMenu();
+      btnMobileMore.focus();
+    }
+  });
+
   // ---- HEADER & SETUP CONTROLS ----
   btnAddGuest.addEventListener('click', () => openGuestModalForAdd());
   btnPanelAddGuest.addEventListener('click', () => openGuestModalForAdd());
+  btnMobileAddGuest.addEventListener('click', () => {
+    closeMobileMoreMenu();
+    openGuestModalForAdd();
+  });
 
-  btnAddRsvp.addEventListener('click', () => {
+  const openDefaultAddRsvp = () => {
     const defaultEvent = state.activeTab === 'bach' ? 'bach' : 'wedding';
     openRsvpModalForAdd(defaultEvent);
+  };
+
+  btnAddRsvp.addEventListener('click', openDefaultAddRsvp);
+  btnMobileAddRsvp.addEventListener('click', () => {
+    closeMobileMoreMenu();
+    openDefaultAddRsvp();
+  });
+
+  btnMobileExportCsv.addEventListener('click', () => {
+    closeMobileMoreMenu();
+    exportActiveTabCsv();
   });
 
   btnPreviewSample.addEventListener('click', () => {
@@ -6385,17 +7875,28 @@
     showToast('Loaded sample RSVP data for preview.', 'info');
   });
 
-  btnExitPreview.addEventListener('click', async () => {
+  const handleExitPreview = async () => {
     state.previewMode = false;
     state.guestList = [];
     await refreshDashboard(true);
+  };
+
+  btnExitPreview.addEventListener('click', handleExitPreview);
+  btnMobileExitPreview.addEventListener('click', () => {
+    closeMobileMoreMenu();
+    handleExitPreview();
   });
 
   btnRetryDb.addEventListener('click', () => refreshDashboard(true));
   btnRefresh.addEventListener('click', () => refreshDashboard(true));
+  btnMobileRefresh.addEventListener('click', () => {
+    closeMobileMoreMenu();
+    refreshDashboard(true);
+  });
 
   async function refreshDashboard(notify = false) {
     btnRefresh.disabled = true;
+    btnMobileRefresh.disabled = true;
     try {
       await Promise.all([loadGuestsFromServer(), fetchRsvpsFromServer()]);
       renderAll();
@@ -6407,6 +7908,7 @@
       showToast(err.message || 'Unable to refresh data.', 'error');
     } finally {
       btnRefresh.disabled = false;
+      btnMobileRefresh.disabled = false;
     }
   }
 

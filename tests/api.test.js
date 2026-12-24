@@ -15,6 +15,12 @@ import {
 } from '../lib/quest-stops.js';
 import { INITIAL_GUESTS } from '../lib/seed-guests.js';
 import {
+  cleanMultilineAddress,
+  derivePartyGroup,
+  parseNotionCsv,
+  planNotionGuestImport
+} from '../lib/notion-import.js';
+import {
   ValidationError,
   formatPartyDisplayName,
   normalizeGuestPayload,
@@ -34,6 +40,16 @@ function createInMemorySql(initialRows = [], initialGuests = []) {
     members: [],
     address: '',
     invite_sent: false,
+    category: '',
+    family_side: '',
+    save_the_date_sent: false,
+    save_the_date_method: '',
+    rehearsal_invited: false,
+    farewell_invited: false,
+    slep_invited: false,
+    slep_std_sent: false,
+    slep_rsvp_status: '',
+    slep_likelihood: null,
     ...g
   }));
   const meta = new Map();
@@ -75,10 +91,20 @@ function createInMemorySql(initialRows = [], initialGuests = []) {
             address: '',
             invite_sent: false,
             party_group: '',
+            category: '',
+            family_side: '',
+            save_the_date_sent: false,
+            save_the_date_method: '',
             wedding_invited: Boolean(rec.wedding_invited),
             wedding_plus_one: Boolean(rec.wedding_plus_one),
             bach_invited: Boolean(rec.bach_invited),
             bach_plus_one: Boolean(rec.bach_plus_one),
+            rehearsal_invited: false,
+            farewell_invited: false,
+            slep_invited: false,
+            slep_std_sent: false,
+            slep_rsvp_status: '',
+            slep_likelihood: null,
             notes: '',
             created_at: now,
             updated_at: now
@@ -306,10 +332,20 @@ function createInMemorySql(initialRows = [], initialGuests = []) {
         address,
         invite_sent,
         party_group,
+        category,
+        family_side,
+        save_the_date_sent,
+        save_the_date_method,
         wedding_invited,
         wedding_plus_one,
         bach_invited,
         bach_plus_one,
+        rehearsal_invited,
+        farewell_invited,
+        slep_invited,
+        slep_std_sent,
+        slep_rsvp_status,
+        slep_likelihood,
         notes
       ] = values;
 
@@ -330,10 +366,20 @@ function createInMemorySql(initialRows = [], initialGuests = []) {
         address,
         invite_sent: Boolean(invite_sent),
         party_group,
+        category,
+        family_side,
+        save_the_date_sent: Boolean(save_the_date_sent),
+        save_the_date_method,
         wedding_invited,
         wedding_plus_one,
         bach_invited,
         bach_plus_one,
+        rehearsal_invited: Boolean(rehearsal_invited),
+        farewell_invited: Boolean(farewell_invited),
+        slep_invited: Boolean(slep_invited),
+        slep_std_sent: Boolean(slep_std_sent),
+        slep_rsvp_status,
+        slep_likelihood,
         notes,
         created_at: now,
         updated_at: now
@@ -352,10 +398,20 @@ function createInMemorySql(initialRows = [], initialGuests = []) {
         address,
         invite_sent,
         party_group,
+        category,
+        family_side,
+        save_the_date_sent,
+        save_the_date_method,
         wedding_invited,
         wedding_plus_one,
         bach_invited,
         bach_plus_one,
+        rehearsal_invited,
+        farewell_invited,
+        slep_invited,
+        slep_std_sent,
+        slep_rsvp_status,
+        slep_likelihood,
         notes,
         id
       ] = values;
@@ -378,10 +434,20 @@ function createInMemorySql(initialRows = [], initialGuests = []) {
         address,
         invite_sent: Boolean(invite_sent),
         party_group,
+        category,
+        family_side,
+        save_the_date_sent: Boolean(save_the_date_sent),
+        save_the_date_method,
         wedding_invited,
         wedding_plus_one,
         bach_invited,
         bach_plus_one,
+        rehearsal_invited: Boolean(rehearsal_invited),
+        farewell_invited: Boolean(farewell_invited),
+        slep_invited: Boolean(slep_invited),
+        slep_std_sent: Boolean(slep_std_sent),
+        slep_rsvp_status,
+        slep_likelihood,
         notes,
         updated_at: new Date().toISOString()
       });
@@ -1665,5 +1731,209 @@ test('rsvp-mxmtoon.html has valid script, complete wedding info, fan note, and l
   const standardRsvpHtml = await fs.readFile(new URL('../public/rsvp.html', import.meta.url), 'utf8');
   assert.equal(standardRsvpHtml.includes("window.location.replace('/rsvp/mxmtoon')"), true);
 });
+
+test('normalizeGuestPayload validates Notion people fields and SLEP likelihood bounds', () => {
+  const full = normalizeGuestPayload({
+    name: 'Patrick Egbert',
+    category: 'Friend',
+    familySide: 'Ethan & Holly',
+    saveTheDateSent: true,
+    saveTheDateMethod: 'Holly, Text',
+    rehearsalInvited: false,
+    farewellInvited: true,
+    slepInvited: true,
+    slepStdSent: true,
+    slepRsvpStatus: 'Addressed',
+    slepLikelihood: 10
+  });
+  assert.equal(full.category, 'Friend');
+  assert.equal(full.family_side, 'Ethan & Holly');
+  assert.equal(full.save_the_date_sent, true);
+  assert.equal(full.save_the_date_method, 'Holly, Text');
+  assert.equal(full.rehearsal_invited, false);
+  assert.equal(full.farewell_invited, true);
+  assert.equal(full.slep_invited, true);
+  assert.equal(full.slep_std_sent, true);
+  assert.equal(full.slep_rsvp_status, 'Addressed');
+  assert.equal(full.slep_likelihood, 10);
+
+  for (const bad of [0, 11, 4.5, 'high', true]) {
+    assert.throws(
+      () => normalizeGuestPayload({ name: 'Bad Likelihood', slep_likelihood: bad }),
+      ValidationError
+    );
+  }
+});
+
+test('planNotionGuestImport merges Notion CSV while ensuring site data always wins on conflicts', () => {
+  assert.equal(
+    cleanMultilineAddress('1070 Whitacre Ct.\nLas Vegas, NV. 89123\n '),
+    '1070 Whitacre Ct.\nLas Vegas, NV. 89123'
+  );
+  assert.equal(derivePartyGroup('Family', 'Ethan'), "Ethan's Family");
+  assert.equal(derivePartyGroup('Family', 'Holly'), "Holly's Family");
+  assert.equal(derivePartyGroup('Friend', 'Ethan, Holly'), 'Mutual Friends');
+
+  const sampleCsv = [
+    'Name,Address,Category,Invited To,Likelihood of Coming to SLEP,Plus One?,SLEP RSVP Status,SLEP STD Sent,Save the Date Method of Sending,Sent Save the Date?,Side of Family',
+    'Julie El Bard,"7372 Greenbriar Pl, Rancho Cucamonga, CA 91730",Family,,,,,No,Text,Yes,Ethan',
+    'Anessa Lambert,"2208 Club Pacific Way\nBldg 9 #205\nLas Vegas NV 89128",Friend,"Bachelor(ette) Party, Farewell Party, Super Late Engagement Party",8,Yes,Addressed,Yes,"Holly, Text",Yes,"Ethan, Holly"',
+    'Hristo Dahlke,"2907 Delano Dr.\nHenderson, NV. 89074\n",Family,"Farewell Party, Rehearsal Dinner, Super Late Engagement Party",1,,,No,Text,Yes,Holly',
+    'Jason Dahlke,"2907 Delano Dr.\nHenderson, NV. 89074\n",Family,Rehearsal Dinner,,,,No,Text,Yes,Holly',
+    'Brand New Pal,"100 Castle Way, Las Vegas, NV 89101",Friend,"Bachelor(ette) Party, Farewell Party",9,Yes,Sent,Yes,Text,Yes,Ethan'
+  ].join('\n');
+
+  assert.equal(parseNotionCsv(sampleCsv).length, 5);
+
+  const existingGuests = [
+    {
+      id: 3,
+      slug: 'julie-giammalva',
+      name: 'Julie Giammalva',
+      members: [],
+      email: 'julie@example.com',
+      phone: '',
+      address: '',
+      invite_sent: true,
+      party_group: '',
+      category: '',
+      family_side: '',
+      save_the_date_sent: false,
+      save_the_date_method: '',
+      wedding_invited: true,
+      wedding_plus_one: false,
+      bach_invited: false,
+      bach_plus_one: false,
+      rehearsal_invited: false,
+      farewell_invited: false,
+      slep_invited: false,
+      slep_std_sent: false,
+      slep_rsvp_status: '',
+      slep_likelihood: null,
+      notes: 'Mom'
+    },
+    {
+      id: 31,
+      slug: 'anessa-lambert',
+      name: 'Anessa Lambert',
+      members: [],
+      email: '',
+      phone: '',
+      address: '',
+      invite_sent: false,
+      party_group: '',
+      category: '',
+      family_side: '',
+      save_the_date_sent: false,
+      save_the_date_method: '',
+      wedding_invited: false,
+      wedding_plus_one: false,
+      bach_invited: false,
+      bach_plus_one: false,
+      rehearsal_invited: false,
+      farewell_invited: false,
+      slep_invited: false,
+      slep_std_sent: false,
+      slep_rsvp_status: '',
+      slep_likelihood: null,
+      notes: ''
+    },
+    {
+      id: 19,
+      slug: 'dahlkes',
+      name: 'Dahlke Family',
+      members: ['Charity Dahlke', 'Jason Dahlke', 'Hristo Dahlke', 'Gwyneth Dahlke'],
+      email: '',
+      phone: '',
+      address: '',
+      invite_sent: true,
+      party_group: '',
+      category: '',
+      family_side: '',
+      save_the_date_sent: false,
+      save_the_date_method: '',
+      wedding_invited: true,
+      wedding_plus_one: false,
+      bach_invited: false,
+      bach_plus_one: false,
+      rehearsal_invited: false,
+      farewell_invited: false,
+      slep_invited: false,
+      slep_std_sent: false,
+      slep_rsvp_status: '',
+      slep_likelihood: null,
+      notes: ''
+    }
+  ];
+
+  const plan = planNotionGuestImport(sampleCsv, existingGuests);
+  assert.equal(plan.updates.length, 3);
+  assert.equal(plan.creates.length, 1);
+
+  // 1. Julie: site married name & notes preserved; address/group/STD filled from Notion
+  const julie = plan.updates.find((u) => u.slug === 'julie-giammalva').record;
+  assert.equal(julie.name, 'Julie Giammalva');
+  assert.equal(julie.address, '7372 Greenbriar Pl, Rancho Cucamonga, CA 91730');
+  assert.equal(julie.party_group, "Ethan's Family");
+  assert.equal(julie.category, 'Family');
+  assert.equal(julie.family_side, 'Ethan');
+  assert.equal(julie.save_the_date_sent, true);
+  assert.equal(julie.save_the_date_method, 'Text');
+  assert.equal(julie.notes, 'Mom');
+
+  // 2. Anessa: site uninvited flags win; non-conflicting address/SLEP/metadata imported
+  const anessa = plan.updates.find((u) => u.slug === 'anessa-lambert').record;
+  assert.equal(anessa.wedding_invited, false);
+  assert.equal(anessa.wedding_plus_one, false);
+  assert.equal(anessa.bach_invited, false);
+  assert.equal(anessa.bach_plus_one, false);
+  assert.equal(anessa.invite_sent, false);
+  assert.equal(anessa.farewell_invited, false);
+  assert.equal(anessa.address, '2208 Club Pacific Way\nBldg 9 #205\nLas Vegas NV 89128');
+  assert.equal(anessa.party_group, 'Mutual Friends');
+  assert.equal(anessa.slep_invited, true);
+  assert.equal(anessa.slep_likelihood, 8);
+  assert.equal(anessa.slep_rsvp_status, 'Addressed');
+
+  // 3. Dahlkes: household merged cleanly and per-member event nuance preserved in notes
+  const dahlkes = plan.updates.find((u) => u.slug === 'dahlkes').record;
+  assert.equal(dahlkes.address, '2907 Delano Dr.\nHenderson, NV. 89074');
+  assert.equal(dahlkes.party_group, "Holly's Family");
+  assert.equal(dahlkes.rehearsal_invited, true);
+  assert.equal(dahlkes.farewell_invited, true);
+  assert.equal(dahlkes.slep_invited, true);
+  assert.equal(dahlkes.slep_likelihood, 1);
+  assert.equal(dahlkes.notes.includes('Hristo Dahlke'), true);
+
+  // 4. Unmatched Notion person queued as a new guest
+  assert.equal(plan.creates[0].record.slug, 'brand-new-pal');
+  assert.equal(plan.creates[0].record.wedding_plus_one, true);
+  assert.equal(plan.creates[0].record.bach_invited, true);
+});
+
+test('admin.html includes mobile navigation, mobile sort bars, card layout, and Notion guest fields', async () => {
+  const html = await fs.readFile(new URL('../public/admin.html', import.meta.url), 'utf8');
+
+  const scriptMatch = html.match(/<script>([\s\S]*)<\/script>/);
+  assert.ok(scriptMatch, 'admin.html should contain an inline script');
+  assert.doesNotThrow(() => new Function(scriptMatch[1]));
+
+  assert.equal(html.includes('id="mobile-bottom-nav"'), true);
+  assert.equal(html.includes('id="btn-mobile-more"'), true);
+  assert.equal(html.includes('id="mobile-more-menu"'), true);
+  assert.equal(html.includes('id="wedding-mobile-sort"'), true);
+  assert.equal(html.includes('id="bach-mobile-sort"'), true);
+  assert.equal(html.includes('id="guests-mobile-sort"'), true);
+  assert.equal(html.includes('id="activity-mobile-sort"'), true);
+  assert.equal(html.includes('id="guest-modal-category"'), true);
+  assert.equal(html.includes('id="guest-modal-side"'), true);
+  assert.equal(html.includes('id="guest-modal-std-sent"'), true);
+  assert.equal(html.includes('id="guest-modal-rehearsal"'), true);
+  assert.equal(html.includes('id="guest-modal-farewell"'), true);
+  assert.equal(html.includes('id="guest-modal-slep"'), true);
+  assert.equal(html.includes('id="guest-modal-slep-likelihood"'), true);
+});
+
+
 
 
